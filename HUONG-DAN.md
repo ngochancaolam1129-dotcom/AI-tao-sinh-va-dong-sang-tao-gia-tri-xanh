@@ -10,7 +10,8 @@ Web là trang tĩnh (HTML + JS), không cần cài gì. Mở `index.html` bằng
 | Đầu việc, trạng thái, mốc (master plan) | `data/tien-do-ke-hoach.js` (tạo lại từ Excel bằng `tools/build_tien_do.py`) |
 | Lý thuyết, khái niệm, giả thuyết, phương pháp | `data/kien-thuc.js` |
 | Thang đo, câu hỏi khảo sát, trình tự bảng hỏi, video | `data/thang-do.js` |
-| Nội dung 4 chương + danh mục tài liệu + ma trận gợi ý | `data/noi-dung.js`, `data/tai-lieu.js` (tạo lại từ file Word bằng `tools/build_data.py`) |
+| Nội dung đề cương (giữ đúng mục như file Word) + danh mục tài liệu + ma trận gợi ý | `data/de-cuong.js`, `data/tai-lieu.js` (tạo lại từ file Word bằng `tools/build_data.py`) |
+| Slide ở trang Tổng quan, khung chương Khóa luận | `data/tong-quan.js` |
 | Mức liên quan / nhóm / link PDF / ghi chú cố định cho ma trận | `data/ma-tran-ghi-chu.js` (script không ghi đè file này) |
 | Câu hỏi phản biện, trắc nghiệm, thuật ngữ | `data/on-tap.js` |
 | Điểm cần rà soát | `data/ra-soat.js` |

@@ -164,10 +164,8 @@ const NAV = [
   ['ma-tran', 'Ma trận nghiên cứu', 'list'],
   ['thang-do', 'Thang đo & khảo sát', 'doc'],
   ['#Bài làm'],
-  ['noi-dung/1', 'Chương 1 · Mở đầu', 'book'],
-  ['noi-dung/2', 'Chương 2 · Tổng quan', 'book'],
-  ['noi-dung/3', 'Chương 3 · Cơ sở lý thuyết', 'book'],
-  ['noi-dung/4', 'Chương 4 · Phương pháp', 'book'],
+  ['de-cuong', 'Đề cương (bản 12.12)', 'doc'],
+  ['khoa-luan', 'Khóa luận (theo chương)', 'book'],
   ['#Ôn tập'],
   ['on-tap', 'Ôn tập & phản biện', 'star'],
   ['ra-soat', 'Điểm cần rà soát', 'flag']
@@ -198,20 +196,23 @@ function renderNav(cur) {
 function head(title, sub, crumb) {
   return `<div class="pagehead">${crumb ? `<div class="crumb">${crumb}</div>` : ''}<h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>`;
 }
-const secLink = (s, label) => `<a class="num" href="#/noi-dung/${s.split('.')[0]}?muc=${s}" title="Mở đoạn gốc trong bài">${label || 'Mục ' + s}</a>`;
+const secLink = (s, label) => `<a class="num" href="#/de-cuong/${s.split('.')[0]}?muc=${s}" title="Mở đoạn gốc trong đề cương">${label || 'Mục ' + s}</a>`;
 
 /* ---------- router ---------- */
 function route() {
   hidePop();
-  document.body.classList.remove('menu');
+  document.body.classList.remove('menu', 'present');
+  const pb = $('.pbar'); if (pb) pb.remove();
+  window.onscroll = null;
   const h = location.hash.replace(/^#\/?/, '');
   const [path, qs] = h.split('?');
   const params = new URLSearchParams(qs || '');
   renderNav(path);
   const app = $('#app');
-  const views = { '': vHome, 'timeline': vTimeline, 'tien-do': vProgress, 'ma-tran': vMatrix, 'thang-do': vScales, 'on-tap': vStudy, 'ra-soat': vReview };
+  const views = { '': vHome, 'khoa-luan': vThesis, 'timeline': vTimeline, 'tien-do': vProgress, 'ma-tran': vMatrix, 'thang-do': vScales, 'on-tap': vStudy, 'ra-soat': vReview };
   if (path.startsWith('kien-thuc')) vKnow(app, path.split('/')[1] || 'ly-thuyet', params);
-  else if (path.startsWith('noi-dung')) vChapter(app, path.split('/')[1] || '1', params);
+  else if (path.startsWith('de-cuong')) vOutline(app, path.split('/')[1] || '1', params);
+  else if (path.startsWith('noi-dung')) vOutline(app, '1', params);
   else (views[path] || vHome)(app, params);
   if (!params.get('muc') && !params.get('r')) window.scrollTo(0, 0);
 }
@@ -258,47 +259,98 @@ function modelSVG() {
   </svg></div>`;
 }
 function vHome(app) {
+  const T = D.tongQuan;
   const p = progress();
-  const ms = milestones().filter(m => parseD(m.to) >= TODAY).slice(0, 6);
-  const curMonth = TODAY.getFullYear() + '-' + String(TODAY.getMonth() + 1).padStart(2, '0');
-  const kMonth = D.timelineKhoa.thang.find(m => m.thang === curMonth) || D.timelineKhoa.thang.find(m => m.thang > curMonth);
-  const openIss = D.raSoat.filter(i => !(store.get('rs', {})[i.id]));
-  const doing = allTasks().filter(t => ['Đang thực hiện', 'Chờ kết quả'].includes(statusOf(t)));
-  const todoScales = D.thangDo.filter(s => s.trangThai === 'todo').length;
+  const nextK = milestones().filter(m => m.src === 'Khoa' && parseD(m.to) >= TODAY)[0];
+  const nextMine = milestones().filter(m => m.src !== 'Khoa' && parseD(m.from) >= TODAY)[0];
+  const openIss = D.raSoat.filter(i => !(store.get('rs', {})[i.id])).length;
+  const cd = m => { const d = days(parseD(m.from)); return d <= 0 ? 'đang diễn ra' : 'còn ' + d + ' ngày'; };
+  const kicker = (n, t, sec) => `<div class="kick"><span>${String(n).padStart(2, '0')}</span>${t}${sec ? `<span class="sp"></span>${secLink(sec)}` : ''}</div>`;
+  const firstSentence = t => { const x = String(t).split(/(?<=\.)\s/)[0]; return x.length > 220 ? x.slice(0, 210).replace(/\s\S*$/, '') + '…' : x; };
+  const S = [];
+  S.push(`<section class="slide s-title">
+    <div class="org">${T.donVi}</div>
+    <h1>${T.tieuDe}</h1>
+    <p class="hook">${T.cauHoiMo}</p>
+    <div class="who"><div><small>Sinh viên</small><b>${T.sinhVien}</b></div><div><small>Giảng viên hướng dẫn</small><b>${T.gvhd}</b></div><div><small>Thiết kế</small><b>Thí nghiệm 2x2 · N ≥ 250</b></div></div>
+  </section>`);
+  S.push(`<section class="slide">${kicker(1, 'Bối cảnh thực tiễn', T.boiCanh.sec)}<h2>${T.boiCanh.y}</h2>
+    <div class="stats">${T.boiCanh.so.map(x => `<div><b>${x.n}</b><span>${esc(x.t)} ${linkCites(x.nguon)}</span></div>`).join('')}</div>
+    <p class="take">${T.boiCanh.ketLuan}</p></section>`);
+  S.push(`<section class="slide">${kicker(2, 'Bối cảnh lý luận', T.luanDiem.sec)}<h2>${T.luanDiem.y}</h2>
+    <div class="eras">${T.luanDiem.giaiDoan.map((g, i) => `<div><span class="dot">${i + 1}</span><b>${g[0]}</b><p>${linkCites(g[1])}</p></div>`).join('')}</div></section>`);
+  S.push(`<section class="slide">${kicker(3, 'Tổng quan nghiên cứu', T.khoangTrong.sec)}<h2>${T.khoangTrong.y}</h2>
+    <div class="cols3">${T.khoangTrong.ds.map((g, i) => `<div class="gap"><span class="big">${i + 1}</span><h3>${g[0]}</h3><p>${linkCites(g[1])}</p></div>`).join('')}</div></section>`);
+  S.push(`<section class="slide">${kicker(4, 'Mục tiêu, câu hỏi, phạm vi', T.mucTieu.sec)}<h2>Đề tài muốn trả lời điều gì?</h2>
+    <p class="lead">${T.mucTieu.chung}</p>
+    <div class="cols2"><ol class="rq">${T.mucTieu.cauHoi.map(q => `<li>${q}</li>`).join('')}</ol>
+    <dl class="scope">${T.mucTieu.phamVi.map(x => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl></div></section>`);
+  S.push(`<section class="slide">${kicker(5, 'Các khái niệm', '2.3')}<h2>Bảy khái niệm cần nắm</h2>
+    <div class="tiles">${D.khaiNiem.map(k => `<a href="#/kien-thuc/khai-niem?k=${k.id}"><b>${k.ten.split(' (')[0]}</b><small>${k.vaiTro}</small><span>${esc(firstSentence(k.dinhNghia))}</span></a>`).join('')}</div></section>`);
+  S.push(`<section class="slide">${kicker(6, 'Lý thuyết nền tảng', '2.4')}<h2>Ba lý thuyết, mỗi cái giữ một vai</h2>
+    <div class="cols3">${D.lyThuyet.map(t => `<div class="th ${t.id}"><small>${t.vaiTro}</small><h3>${t.ten.replace(/ \(.*\)$/, '')}</h3><div class="soft" style="font-size:13px">${linkCites(t.tacGia)}</div><p>${t.tomTat}</p></div>`).join('')}</div></section>`);
+  S.push(`<section class="slide">${kicker(7, 'Mô hình và giả thuyết', '4.1')}<h2>Mô hình nghiên cứu</h2>${modelSVG()}
+    <div class="hyp">${D.giaThuyet.map(h => `<div><span class="tag ${h.ma === 'H2' ? 'ai' : h.ma === 'H4' ? 'v' : 'g'}">${h.ma}</span> ${esc(h.noiDung)}</div>`).join('')}</div></section>`);
+  S.push(`<section class="slide">${kicker(8, 'Thiết kế thí nghiệm', T.thietKe.sec)}<h2>${T.thietKe.y}</h2>
+    <div class="cols2"><div><table class="x22"><tr><th></th><th>Khung Lợi ích</th><th>Khung Mất mát</th></tr>
+      <tr><th>Có nhãn AI</th><td><b>C1</b>${T.thietKe.o.C1}</td><td><b>C3</b>${T.thietKe.o.C3}</td></tr>
+      <tr><th>Không nhãn</th><td><b>C2</b>${T.thietKe.o.C2}</td><td><b>C4</b>${T.thietKe.o.C4}</td></tr></table>
+      <p style="margin-top:14px">${T.thietKe.moTa}</p></div>${videosHTML()}</div></section>`);
+  S.push(`<section class="slide">${kicker(9, 'Quy trình nghiên cứu', T.quyTrinh.sec)}<h2>Hai giai đoạn: hoàn thiện công cụ, rồi thí nghiệm thật</h2>
+    <div class="cols2"><div><h3>Giai đoạn sơ bộ</h3><ol class="steps">${T.quyTrinh.soBo.map(x => `<li><b>${x[0]}</b><span>${linkCites(x[1])}</span></li>`).join('')}</ol></div>
+    <div><h3>Giai đoạn chính thức</h3><div class="stats one">${T.quyTrinh.chinhThuc.map(x => `<div><b>${x[0]}</b><span>${linkCites(x[1])}</span></div>`).join('')}</div></div></div></section>`);
+  S.push(`<section class="slide">${kicker(10, 'Hành trình của một đáp viên', '5.3.5')}<h2>Bảng hỏi đi theo trình tự</h2>
+    <div class="journey">${D.bangHoi.map((b, i) => `<div><span>${i + 1}</span><b>${b.buoc}</b></div>`).join('')}</div>
+    <p class="take">Câu kiểm tra thao túng đặt sau phần đo biến trung gian và phụ thuộc, để người xem không chú ý tới khung và nhãn AI trước khi đánh giá ${linkCites('(Hauser và cộng sự, 2018)')}.</p></section>`);
+  S.push(`<section class="slide">${kicker(11, 'Phân tích dữ liệu', T.phanTich.sec)}<h2>Năm bước phân tích</h2>
+    <table class="t steps-t"><thead><tr><th>Bước</th><th>Kỹ thuật và ngưỡng</th><th>Phần mềm</th></tr></thead><tbody>${T.phanTich.buoc.map(b => `<tr><td><b>${b[0]}</b></td><td>${linkCites(b[1])}</td><td>${b[2]}</td></tr>`).join('')}</tbody></table></section>`);
+  S.push(`<section class="slide">${kicker(12, 'Ý nghĩa của nghiên cứu', T.yNghia.sec)}<h2>Ai được lợi từ kết quả?</h2>
+    <div class="cols2"><div><h3>Đóng góp khoa học</h3><ul>${T.yNghia.khoaHoc.map(x => `<li>${linkCites(x)}</li>`).join('')}</ul></div>
+    <div><h3>Ý nghĩa thực tiễn</h3>${T.yNghia.thucTien.map(x => `<p><b>${x[0]}:</b> ${x[1]}</p>`).join('')}</div></div></section>`);
+
   app.innerHTML = `
-  <div class="hero">
-    <div style="font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.8">Khóa luận tốt nghiệp · Truyền thông đa phương tiện · ĐH Văn Lang</div>
-    <h1>Thông điệp môi trường trong video ngắn do AI tạo sinh thúc đẩy ý định đồng sáng tạo giá trị xanh của Gen Z tại Thành phố Hồ Chí Minh</h1>
-    <div class="meta">Cao Lâm Ngọc Hân · GVHD: ThS. Trần Ngọc Anh Vũ</div>
-    <div class="chips"><span>Thí nghiệm 2x2</span><span>S-O-R + Đóng khung + Bản sắc xã hội</span><span>N ≥ 250 Gen Z</span><span>4 giả thuyết</span></div>
+  <div class="status">
+    <a href="#/tien-do"><b>${p.pct}%</b><span>việc đã xong (${p.done}/${p.total})</span><i class="bar"><i style="width:${p.pct}%"></i></i></a>
+    ${nextK ? `<a href="#/timeline"><b>${cd(nextK)}</b><span>Khoa: ${esc(nextK.text)}</span></a>` : ''}
+    ${nextMine ? `<a href="#/tien-do"><b>${fmtD(nextMine.from).slice(0, 5)}</b><span>${esc(nextMine.text)}</span></a>` : ''}
+    <a href="#/ra-soat"><b style="color:var(--bad)">${openIss}</b><span>điểm cần rà soát</span></a>
   </div>
-  <div class="grid g4 mt">
-    <a class="card stat" href="#/tien-do" style="text-decoration:none;color:inherit"><div class="n">${p.pct}%</div><div class="l">đầu việc đã xong (${p.done}/${p.total})</div><div class="bar" style="margin-top:8px"><i style="width:${p.pct}%"></i></div></a>
-    <a class="card stat" href="#/tien-do" style="text-decoration:none;color:inherit"><div class="n">${doing.length}</div><div class="l">việc đang làm / chờ kết quả</div></a>
-    <a class="card stat" href="#/thang-do" style="text-decoration:none;color:inherit"><div class="n" style="color:var(--warn)">${todoScales}</div><div class="l">phần thang đo còn thiếu</div></a>
-    <a class="card stat" href="#/ra-soat" style="text-decoration:none;color:inherit"><div class="n" style="color:var(--bad)">${openIss.length}</div><div class="l">điểm cần rà soát trong đề cương</div></a>
-  </div>
-  <div class="grid g2 mt">
-    <div class="card"><div class="row"><h3 class="mb0">Mốc sắp tới</h3><span class="sp"></span><a class="btn sm" href="#/timeline">Xem timeline</a></div>
-      <ul class="list-plain mt" style="margin-top:10px">${ms.map(m => { const d = days(parseD(m.from)); return `<li class="next"><div class="d">${fmtD(m.from).slice(0, 5)}<small>${d <= 0 ? 'đang diễn ra' : 'còn ' + d + ' ngày'}</small></div><div><div style="font-weight:600">${esc(m.text)}</div><small>${m.src}${m.to !== m.from ? ' · đến ' + fmtD(m.to) : ''}</small></div></li>`; }).join('') || '<li class="empty">Không còn mốc nào.</li>'}</ul></div>
-    <div class="card"><div class="row"><h3 class="mb0">Tháng này theo Khoa</h3><span class="sp"></span><span class="tag g">${kMonth ? kMonth.thang.split('-').reverse().join('/') : ''}</span></div>
-      <ul style="margin:10px 0 0;padding-left:18px">${kMonth ? kMonth.viec.map(v => `<li style="margin:5px 0${v.quanTrong ? ';font-weight:600' : ''}">${esc(v.viec)}</li>`).join('') : ''}</ul>
-      <h3 class="mt" style="margin-top:18px">Đang làm</h3>
-      <ul style="margin:0;padding-left:18px">${doing.map(t => `<li style="margin:4px 0">${esc(t.name)} <span class="tag ${statusOf(t) === 'Chờ kết quả' ? 'b' : 'w'}">${statusOf(t)}</span></li>`).join('')}</ul>
-    </div>
-  </div>
-  <div class="card mt"><div class="row"><h3 class="mb0">Mô hình nghiên cứu</h3><span class="sp"></span><a class="btn sm" href="#/kien-thuc/ly-thuyet">Hiểu lý thuyết đằng sau</a></div>
-    ${modelSVG()}
-    <div class="grid g2" style="margin-top:6px">${D.giaThuyet.map(h => `<div style="font-size:14px"><span class="tag ${h.ma === 'H2' ? 'ai' : h.ma === 'H4' ? 'v' : 'g'}">${h.ma}</span> ${esc(h.noiDung)} ${secLink(h.sec)}</div>`).join('')}</div>
-  </div>
-  <div class="card mt"><div class="row"><h3 class="mb0">Bốn video kích thích (bản minh họa)</h3><span class="sp"></span><a class="btn sm" href="#/thang-do">Xem trong quy trình khảo sát</a></div>
-    <p class="soft" style="margin-top:6px;font-size:14px">Bản minh họa dựng bằng code để hình dung 4 điều kiện, không phải video thí nghiệm chính thức. Nhớ bật tiếng.</p>${videosHTML()}</div>
-  <div class="grid g3 mt">
-    ${[['kien-thuc/khai-niem', 'Ôn khái niệm', '7 khái niệm, mỗi cái có định nghĩa của các nghiên cứu trước và định nghĩa bài dùng.'],
-       ['ma-tran', 'Nắm tài liệu tham khảo', D.taiLieu.refs.length + ' tài liệu, phân nhóm theo chủ đề, xếp theo mức liên quan.'],
-       ['on-tap', 'Luyện trước khi bảo vệ', 'Flashcard, trắc nghiệm và ' + D.phanBien.length + ' câu hội đồng có thể hỏi.']].map(c => `<a class="card" href="#/${c[0]}" style="text-decoration:none;color:inherit"><h3>${c[1]} →</h3><p class="soft mb0" style="font-size:14px">${c[2]}</p></a>`).join('')}
-  </div>`;
+  <div class="row deckbar"><h2 class="mb0">Tóm tắt đề tài</h2><span class="soft" style="font-size:13.5px">${S.length} slide, tóm gọn từ đề cương; bấm số mục để mở đoạn gốc</span><span class="sp"></span><button class="btn pri" id="present">${icon('play')} Trình chiếu</button></div>
+  <nav class="dots" id="dots">${S.map((_, i) => `<a href="#" data-i="${i}" title="Slide ${i + 1}">${i + 1}</a>`).join('')}</nav>
+  <div class="deck" id="deck">${S.join('')}</div>`;
+
+  const slides = $$('.slide', app);
+  $$('#dots a').forEach(a => a.onclick = e => { e.preventDefault(); go(+a.dataset.i); });
+  let cur = 0;
+  function go(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    if (document.body.classList.contains('present')) { const z = Math.max(1, Math.min(innerWidth / 1150, innerHeight / 720)); slides.forEach((s, k) => { s.classList.toggle('cur', k === cur); s.style.zoom = k === cur ? z : ''; }); $('#pcount').textContent = (cur + 1) + ' / ' + slides.length; }
+    else slides[cur].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function present(on) {
+    document.body.classList.toggle('present', on);
+    if (on) {
+      const bar = document.createElement('div'); bar.className = 'pbar';
+      bar.innerHTML = `<button class="btn" id="pprev">←</button><span id="pcount"></span><button class="btn" id="pnext">→</button><button class="btn" id="pexit">Thoát (Esc)</button>`;
+      document.body.appendChild(bar);
+      $('#pprev').onclick = () => go(cur - 1); $('#pnext').onclick = () => go(cur + 1); $('#pexit').onclick = () => present(false);
+      document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {});
+      go(cur);
+    } else {
+      const b = $('.pbar'); b && b.remove(); slides.forEach(s => { s.classList.remove('cur'); s.style.zoom = ''; });
+      document.fullscreenElement && document.exitFullscreen().catch(() => {});
+    }
+  }
+  $('#present').onclick = () => { cur = 0; present(true); };
+  document.onkeydown = e => {
+    if (!document.body.classList.contains('present')) return;
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+    else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Escape') present(false);
+  };
+  document.onfullscreenchange = () => { if (!document.fullscreenElement && document.body.classList.contains('present')) present(false); };
 }
+
 function videosHTML() {
   return `<div class="vids">${D.videos.map(v => `<figure class="${v.nhan ? 'lab' : ''}"><video controls playsinline preload="metadata" src="${v.file}"></video><figcaption><b>${v.ma}</b>Khung ${v.khung}, ${v.nhan ? 'có nhãn AI' : 'không nhãn'}</figcaption></figure>`).join('')}</div>`;
 }
@@ -340,7 +392,7 @@ const DEFAULT_CHECK = [
   { t: 'Thống nhất phạm vi TP.HCM / Việt Nam trong toàn bài (xem Rà soát)', due: '2026-12-18' },
   { t: 'Thống nhất tên biến trung gian (Niềm tin xanh / GMT)', due: '2026-12-18' },
   { t: 'Viết lại H2 cho rõ chiều điều tiết', due: '2026-12-18' },
-  { t: 'Chốt nguồn thang đo GMT, GVCI, GSI cho khớp giữa mục 4.2.1 và bảng thang đo', due: '2026-12-20' },
+  { t: 'Chốt nguồn thang đo GMT, GVCI, GSI cho khớp giữa mục 5.2.1 và bảng thang đo', due: '2026-12-20' },
   { t: 'Tìm thang đo gốc cho câu hỏi kiểm tra thao túng Khung thông điệp', due: '2026-12-20' },
   { t: 'Tìm câu hỏi kiểm tra nhận biết nhãn AI', due: '2026-12-20' },
   { t: 'Sửa các trích dẫn lệch năm / thiếu trong danh mục (xem Rà soát)', due: '2026-12-20' },
@@ -477,7 +529,7 @@ function vKnow(app, tab, params) {
 /* =========================================================
    MA TRẬN NGHIÊN CỨU
    ========================================================= */
-const KW = [['tdmt', 'Thông điệp MT / Khung'], ['video', 'Video ngắn do AI'], ['tietlo', 'Sự tiết lộ AI'], ['niemtin', 'Niềm tin xanh'], ['gvci', 'Ý định đồng sáng tạo'], ['gsi', 'Bản sắc xanh'], ['genz', 'Gen Z']];
+const KW = [['tdmt', 'Thông điệp MT / Khung'], ['video', 'Video ngắn do AI'], ['tietlo', 'Sự tiết lộ AI'], ['niemtin', 'Niềm tin vào TĐ xanh'], ['gvci', 'Ý định đồng sáng tạo'], ['gsi', 'Bản sắc xanh'], ['genz', 'Gen Z']];
 function vMatrix(app, params) {
   const S = store.get('mtView', { view: 'bang', grp: '', kw: '', lv: '', q: '', sort: 'asc', read: '' });
   const notes = mtNotes();
@@ -495,7 +547,7 @@ function vMatrix(app, params) {
     <button class="btn sm" id="mcsv">Xuất CSV (Excel)</button><button class="btn sm" id="mjs">Xuất ghi chú</button></div></div>
   <div id="mv"></div>
   <details class="acc mt"><summary>Cách gợi ý tự động hoạt động & cách thêm PDF</summary><div class="in" style="font-size:14px">
-    <p><b>Từ khóa:</b> ● khi tên bài/tạp chí chứa từ khóa của khái niệm (ví dụ "disclosure", "label" → Sự tiết lộ AI); ○ khi bài được trích trong mục bàn về khái niệm đó (ví dụ trích ở 3.1.6 → Bản sắc xanh).</p>
+    <p><b>Từ khóa:</b> ● khi tên bài/tạp chí chứa từ khóa của khái niệm (ví dụ "disclosure", "label" → Sự tiết lộ AI); ○ khi bài được trích trong mục bàn về khái niệm đó (ví dụ trích ở 2.3.6 → Bản sắc xanh).</p>
     <p><b>Mức liên quan:</b> tính từ số từ khóa khớp, số chỗ được trích, có được trích trong phần giả thuyết hay không, và có phải nguồn thang đo / lý thuyết nền hay không; rồi chia thành 5 mức. Tài liệu có trong danh mục nhưng không được trích ở đâu thì là mức 1.</p>
     <p><b>Thêm PDF:</b> dán link Google Drive vào ô "Link PDF" của từng dòng, hoặc bỏ file vào thư mục <code>tai-lieu/</code> trong repo rồi ghi <code>tai-lieu/ten-file.pdf</code>. Lưu ý repo đang công khai: PDF bài báo có bản quyền nên để trên Drive (chế độ riêng tư) thay vì đưa lên repo.</p>
     <p><b>Lưu vĩnh viễn:</b> ghi chú bạn nhập lưu trên máy này. Bấm "Xuất ghi chú" rồi gửi cho Claude (hoặc dán vào <code>data/ma-tran-ghi-chu.js</code>) để thành mặc định.</p></div></details>`;
@@ -585,16 +637,19 @@ function vMatrix(app, params) {
    ========================================================= */
 function vScales(app, params) {
   const tab = params.get('xem') || 'thang';
-  app.innerHTML = head('Thang đo & bảng khảo sát', 'Thang đo lấy từ sheet THANG ĐO trong file master plan; quy trình khảo sát theo mục 4.3.5. Phần còn thiếu được đánh dấu <span class="tag w">CẦN BỔ SUNG</span>. Muốn sửa câu chữ: sửa file <code>data/thang-do.js</code> hoặc nhắn Claude.') +
+  app.innerHTML = head('Thang đo & bảng khảo sát', 'Thang đo lấy từ sheet THANG ĐO trong file master plan; quy trình khảo sát theo mục 5.3.5. Phần còn thiếu được đánh dấu <span class="tag w">CẦN BỔ SUNG</span>. Muốn sửa câu chữ: sửa file <code>data/thang-do.js</code> hoặc nhắn Claude.') +
     `<div class="tabs">${[['thang', 'Thang đo (bảng)'], ['xem-thu', 'Xem thử như người trả lời'], ['quy-trinh', 'Trình tự bảng hỏi'], ['so-sanh', 'So sánh với bản cũ']].map(t => `<a href="#/thang-do?xem=${t[0]}" class="${tab === t[0] ? 'on' : ''}">${t[1]}</a>`).join('')}</div><div id="sv"></div>`;
   const sv = $('#sv');
   const badge = s => s.trangThai === 'todo' ? '<span class="tag w">CẦN BỔ SUNG</span>' : '<span class="tag g">Đã có câu hỏi</span>';
   if (tab === 'thang') {
-    sv.innerHTML = `<div class="row" style="margin-bottom:12px"><button class="btn" id="cp">Sao chép toàn bộ (dán vào Excel/Google Sheets)</button><span class="soft" style="font-size:13.5px">Thang Likert 5 mức: ${D.likert.map((l, i) => (i + 1) + ' = ' + l).join(' · ')} (Likert, 1932)</span></div>` +
+    let q = 0; const qn = {};
+    D.thangDo.forEach(s => s.cau.forEach(c => { if (!c.todo) qn[c.ma] = ++q; }));
+    sv.innerHTML = `<div class="note" style="margin-bottom:12px">Sắp theo đúng trình tự bảng hỏi ở ${secLink('5.3.5', 'mục 5.3.5')}: xem video → <b>Niềm tin vào thông điệp xanh</b> → <b>Bản sắc xanh cá nhân</b> → <b>Ý định đồng sáng tạo giá trị xanh</b> → kiểm tra thao túng và đánh giá video → nhân khẩu học. Số tròn xanh là thứ tự câu trong bảng hỏi.</div>
+    <div class="row" style="margin-bottom:12px"><button class="btn" id="cp">Sao chép toàn bộ (dán vào Excel/Google Sheets)</button><span class="soft" style="font-size:13.5px">Thang Likert 5 mức: ${D.likert.map((l, i) => (i + 1) + ' = ' + l).join(' · ')} (Likert, 1932)</span></div>` +
       D.thangDo.map(s => `<div class="card sc ${s.trangThai === 'todo' ? 'todo' : ''}"><h3>${s.ma} · ${s.ten} <span class="tag">${s.en}</span> ${badge(s)}</h3>
       <dl class="kv"><dt>Vai trò</dt><dd>${s.vaiTro}</dd><dt>Nguồn (Excel)</dt><dd>${linkCites(s.nguonExcel)}</dd><dt>Nguồn (đề cương)</dt><dd>${linkCites(s.nguonDeCuong)}</dd>${s.ghiChuThay ? `<dt>Thầy góp ý</dt><dd>${esc(s.ghiChuThay)}</dd>` : ''}</dl>
       ${s.luuY ? `<div class="warnbox">${linkCites(s.luuY)}</div>` : ''}${s.canLam ? `<div class="warnbox"><b>Cần làm:</b> ${linkCites(s.canLam)}</div>` : ''}
-      <div style="margin-top:10px">${s.cau.map(c => `<div class="item ${c.todo ? 'todo' : c.nhap ? 'nhap' : ''}"><div class="c">${c.ma}</div><div><div>${esc(c.cauHoi)}</div>${c.en ? `<div class="en">${esc(c.en)}</div>` : ''}${c.vi && c.vi !== c.cauHoi ? `<div class="en" style="font-style:normal">Dịch sát: ${esc(c.vi)}</div>` : ''}</div></div>`).join('')}</div></div>`).join('');
+      <div style="margin-top:10px">${s.cau.map(c => `<div class="item ${c.todo ? 'todo' : c.nhap ? 'nhap' : ''}"><div class="c">${qn[c.ma] ? `<span class="thu-tu">${qn[c.ma]}</span>` : ''}${c.ma}</div><div><div>${esc(c.cauHoi)}</div>${c.en ? `<div class="en">${esc(c.en)}</div>` : ''}${c.vi && c.vi !== c.cauHoi ? `<div class="en" style="font-style:normal">Dịch sát: ${esc(c.vi)}</div>` : ''}</div></div>`).join('')}</div></div>`).join('');
     $('#cp').onclick = () => { const t = ['Biến\tMã\tCâu hỏi khảo sát\tBản tiếng Anh\tNguồn'].concat(D.thangDo.flatMap(s => s.cau.map(c => [s.ten, c.ma, c.cauHoi, c.en, s.nguonExcel].join('\t')))).join('\n'); navigator.clipboard.writeText(t).then(() => toast('Đã sao chép, dán vào Excel nhé')); };
   } else if (tab === 'xem-thu') {
     const v = D.videos[Math.floor(Math.random() * 4)];
@@ -617,28 +672,46 @@ function vScales(app, params) {
 /* =========================================================
    NỘI DUNG 4 CHƯƠNG
    ========================================================= */
-function vChapter(app, n, params) {
-  const ch = D.noiDung.chapters.find(c => c.num === n) || D.noiDung.chapters[0];
-  const idx = D.noiDung.chapters.indexOf(ch);
+function vOutline(app, n, params) {
+  const P = D.deCuong.parts;
+  const part = P.find(p => p.num === n) || P[0];
+  const idx = P.indexOf(part);
   const hq = params.get('tim') || '';
   const sid = s => 'm-' + s.replace(/\./g, '-');
-  const body = ch.sections.map(s => {
-    const lv = Math.min(4, s.level + 1);
-    let html = s.html;
-    if (hq) { const re = new RegExp('(' + hq.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'); html = html.split(/(<[^>]+>)/).map(x => x.startsWith('<') ? x : x.replace(re, '<mark>$1</mark>')).join(''); }
-    return `<h${lv} id="${sid(s.num)}">${s.num}. ${esc(s.title)}${s.note ? `<span class="tag b secnote">${s.note}</span>` : ''}${s.orig !== s.num ? `<span class="soft secnote" title="Số mục trong file 12.12">(12.12: ${s.orig})</span>` : ''}</h${lv}>${html}`;
+  const mark = html => { if (!hq) return html; const re = new RegExp('(' + hq.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'); return html.split(/(<[^>]+>)/).map(x => x.startsWith('<') ? x : x.replace(re, '<mark>$1</mark>')).join(''); };
+  const intro = [].concat(part.intro).join('');
+  const body = (intro ? mark(intro) : '') + part.sections.map(s => {
+    const lv = Math.min(5, s.level);
+    return `<h${lv} id="${sid(s.num)}">${s.num}. ${esc(s.title)}</h${lv}>${mark([].concat(s.html).join(''))}`;
   }).join('');
-  app.innerHTML = head(`Chương ${ch.num}: ${ch.title}`, `Nội dung đề cương bản 12.12, sắp lại theo bố cục 4 chương của bản 09.12. Bấm vào trích dẫn để xem tài liệu. Số mục bản 12.12 ghi mờ bên cạnh để đối chiếu.`, 'Bài làm') + `
-  <div class="read"><nav class="toc" id="toc"><div class="row" style="padding:4px 8px 8px"><input type="search" id="cq" placeholder="Tìm trong chương…" value="${esc(hq)}" style="width:100%"></div>${ch.sections.map(s => `<a href="#/noi-dung/${ch.num}?muc=${s.num}" data-s="${sid(s.num)}" class="l${s.level + 1}">${s.num} ${esc(s.title)}</a>`).join('')}</nav>
-  <div><article class="doc">${body}</article>
-  <div class="chnav">${idx > 0 ? `<a class="btn" href="#/noi-dung/${D.noiDung.chapters[idx - 1].num}">← Chương ${D.noiDung.chapters[idx - 1].num}</a>` : '<span></span>'}${idx < 3 ? `<a class="btn pri" href="#/noi-dung/${D.noiDung.chapters[idx + 1].num}">Chương ${D.noiDung.chapters[idx + 1].num} →</a>` : `<a class="btn" href="#/ma-tran">Tài liệu tham khảo →</a>`}</div></div></div>`;
-  $('#cq').onchange = e => location.hash = `#/noi-dung/${ch.num}` + (e.target.value ? '?tim=' + encodeURIComponent(e.target.value) : '');
+  const short = t => t.replace(/, đối tượng và phạm vi nghiên cứu$/, ', phạm vi').replace(/^Cách tiếp cận, phương pháp nghiên cứu$/, 'Phương pháp nghiên cứu');
+  app.innerHTML = head('Đề cương', `Nội dung file <b>${esc(D.deCuong.source)}</b>, giữ nguyên các mục như trong file Word. Bấm vào trích dẫn (gạch chân chấm) để xem tài liệu.`, 'Bài làm') + `
+  <div class="tabs">${P.map(p => `<a href="#/de-cuong/${p.num}" class="${p === part ? 'on' : ''}">${p.num}. ${esc(short(p.title))}</a>`).join('')}</div>
+  <div class="read"><nav class="toc" id="toc"><div class="row" style="padding:4px 8px 8px"><input type="search" id="cq" placeholder="Tìm trong phần này…" value="${esc(hq)}" style="width:100%"></div>
+    ${part.sections.map(s => `<a href="#/de-cuong/${part.num}?muc=${s.num}" data-s="${sid(s.num)}" class="l${s.level}">${s.num} ${esc(s.title)}</a>`).join('')}</nav>
+  <div><article class="doc"><h1 class="parth" id="top">${part.num}. ${esc(part.title)}</h1>${body}</article>
+  <div class="chnav">${idx > 0 ? `<a class="btn" href="#/de-cuong/${P[idx - 1].num}">← Phần ${P[idx - 1].num}</a>` : '<span></span>'}${idx < P.length - 1 ? `<a class="btn pri" href="#/de-cuong/${P[idx + 1].num}">Phần ${P[idx + 1].num}: ${esc(short(P[idx + 1].title))} →</a>` : `<a class="btn" href="#/ma-tran">Tài liệu tham khảo →</a>`}</div></div></div>`;
+  $('#cq').onchange = e => location.hash = `#/de-cuong/${part.num}` + (e.target.value ? '?tim=' + encodeURIComponent(e.target.value) : '');
   const m = params.get('muc');
-  if (m) setTimeout(() => { const el = document.getElementById(sid(m)); if (el) { el.scrollIntoView({ block: 'start' }); el.style.background = '#fff1a8'; setTimeout(() => el.style.background = '', 1600); } }, 30);
+  if (m && m !== part.num) setTimeout(() => { const el = document.getElementById(sid(m)); if (el) { el.scrollIntoView({ block: 'start' }); el.style.background = '#fff1a8'; setTimeout(() => el.style.background = '', 1600); } }, 30);
   else if (hq) setTimeout(() => { const mk = $('.doc mark'); mk && mk.scrollIntoView({ block: 'center' }); }, 30);
-  const heads = $$('.doc h2,.doc h3,.doc h4'); const links = $$('#toc a');
-  const spy = () => { let cur = heads[0]; for (const h of heads) if (h.getBoundingClientRect().top < 120) cur = h; links.forEach(a => a.classList.toggle('on', cur && a.dataset.s === cur.id)); };
-  window.onscroll = location.hash.includes('noi-dung') ? spy : null; spy();
+  const heads = $$('.doc h2,.doc h3,.doc h4,.doc h5'); const links = $$('#toc a');
+  const spy = () => { let cur = null; for (const h of heads) if (h.getBoundingClientRect().top < 120) cur = h; links.forEach(a => a.classList.toggle('on', !!cur && a.dataset.s === cur.id)); };
+  window.onscroll = spy; spy();
+}
+
+function vThesis(app) {
+  const K = D.khoaLuan;
+  const pt = Object.fromEntries(D.deCuong.parts.map(p => [p.num, p.title]));
+  const secT = n => pt[n] || D.taiLieu.secTitles[n] || '';
+  app.innerHTML = head('Khóa luận', K.ghiChu, 'Bài làm') + `
+  <div class="note" style="margin-bottom:16px">Mỗi chương sẽ phát triển từ các phần đề cương ghi bên dưới. Nội dung đề cương đầy đủ xem ở mục <a href="#/de-cuong">Đề cương</a>. Tên và số chương sửa trong <code>data/tong-quan.js</code> khi Khoa có mẫu chính thức.</div>
+  <div class="grid">${K.chuong.map(c => `<div class="card chap">
+    <div class="row"><span class="chn">Chương ${c.so}</span><h2 class="mb0">${esc(c.ten)}</h2><span class="sp"></span><span class="tag ${c.noiDung ? 'g' : 'w'}">${c.noiDung ? 'Đã có nội dung' : 'Chưa viết'}</span></div>
+    <div class="grid g2" style="margin-top:12px"><div><h4>Dự kiến gồm</h4><ul class="mb0" style="padding-left:18px">${c.muc.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div><h4>Phát triển từ đề cương</h4>${c.tuDeCuong.length ? c.tuDeCuong.map(n => `<div style="margin:4px 0"><a class="num" href="#/de-cuong/${n.split('.')[0]}${n.includes('.') ? '?muc=' + n : ''}">${n}. ${esc(secT(n))}</a></div>`).join('') : '<span class="soft">Phần mới, viết sau khi có dữ liệu khảo sát.</span>'}</div></div>
+    ${c.noiDung ? `<details class="acc mt"><summary>Đọc nội dung chương</summary><div class="in doc">${linkCites(c.noiDung)}</div></details>` : ''}
+  </div>`).join('')}</div>`;
 }
 
 /* =========================================================
@@ -660,9 +733,9 @@ function vStudy(app, params) {
   const ov = $('#ov');
   if (tab === 'phan-bien') {
     const c = params.get('ch') || '';
-    ov.innerHTML = `<div class="row" style="margin-bottom:12px"><div class="seg">${[['', 'Tất cả'], ['1', 'Chương 1'], ['2', 'Chương 2'], ['3', 'Chương 3'], ['4', 'Chương 4']].map(x => `<button data-c="${x[0]}" class="${c === x[0] ? 'on' : ''}">${x[1]}</button>`).join('')}</div><span class="sp"></span><button class="btn sm" id="oa">Mở tất cả</button></div>
+    ov.innerHTML = `<div class="row" style="margin-bottom:12px"><div class="seg">${[['', 'Tất cả'], ['1', 'Phần 1'], ['2', 'Phần 2'], ['3', 'Phần 3'], ['4', 'Phần 4'], ['5', 'Phần 5']].map(x => `<button data-c="${x[0]}" class="${c === x[0] ? 'on' : ''}">${x[1]}</button>`).join('')}</div><span class="sp"></span><button class="btn sm" id="oa">Mở tất cả</button></div>
     <p class="note">Thử tự trả lời thành tiếng trước khi mở đáp án. Dòng cam là điểm nên chủ động thừa nhận hoặc bổ sung.</p>
-    <div class="qa">${D.phanBien.map((q, i) => ({ q, i })).filter(x => !c || x.q.chuong == c).map(({ q, i }) => `<details><summary><span class="n">${i + 1}</span><span>${esc(q.hoi)}</span><span class="tag">Chương ${q.chuong}</span></summary><div class="a"><p>${linkCites(esc(q.dap).replace(/&amp;/g, '&'))}</p><div class="row">${q.muc.split(/,\s*/).map(s => { const m = s.match(/\d+(\.\d+)+/); return m ? secLink(m[0]) : ''; }).join(' ')}</div>${q.luuY ? `<div class="warnbox">${esc(q.luuY)}</div>` : ''}</div></details>`).join('')}</div>`;
+    <div class="qa">${D.phanBien.map((q, i) => ({ q, i })).filter(x => !c || x.q.chuong == c).map(({ q, i }) => `<details><summary><span class="n">${i + 1}</span><span>${esc(q.hoi)}</span><span class="tag">Phần ${q.chuong}</span></summary><div class="a"><p>${linkCites(esc(q.dap).replace(/&amp;/g, '&'))}</p><div class="row">${q.muc.split(/,\s*/).map(s => { const m = s.match(/\d+(\.\d+)+/); return m ? secLink(m[0]) : ''; }).join(' ')}</div>${q.luuY ? `<div class="warnbox">${esc(q.luuY)}</div>` : ''}</div></details>`).join('')}</div>`;
     $$('.seg button', ov).forEach(b => b.onclick = () => location.hash = '#/on-tap?xem=phan-bien' + (b.dataset.c ? '&ch=' + b.dataset.c : ''));
     $('#oa').onclick = () => $$('.qa details', ov).forEach(d => d.open = true);
   } else if (tab === 'flashcard') {
@@ -739,7 +812,7 @@ let SIDX;
 function buildIndex() {
   const L = [];
   const strip = h => String(h).replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
-  D.noiDung.chapters.forEach(c => c.sections.forEach(s => L.push({ k: 'Bài làm · Chương ' + c.num, t: s.num + ' ' + s.title, x: strip(s.html), h: `#/noi-dung/${c.num}?muc=${s.num}` })));
+  D.deCuong.parts.forEach(p => [{ num: p.num, title: p.title, html: [].concat(p.intro).join('') }].concat(p.sections).forEach(s => L.push({ k: 'Đề cương · Phần ' + p.num, t: s.num + '. ' + s.title, x: strip([].concat(s.html).join('')), h: `#/de-cuong/${p.num}?muc=${s.num}` })));
   D.khaiNiem.forEach(k => L.push({ k: 'Khái niệm', t: k.ten + ' (' + k.en + ')', x: strip(k.dinhNghia + ' ' + k.giaiDoan.map(g => g[1]).join(' ')), h: '#/kien-thuc/khai-niem?k=' + k.id }));
   D.lyThuyet.forEach(t => L.push({ k: 'Lý thuyết', t: t.ten, x: strip(t.en + ' ' + t.tacGia + ' ' + t.goc.join(' ') + t.apDung.map(a => a[1]).join(' ')), h: '#/kien-thuc/ly-thuyet' }));
   D.phuongPhap.forEach(g => g.items.forEach(m => L.push({ k: 'Phương pháp', t: m.ten, x: strip(m.en + ' ' + m.la + ' ' + m.cach + ' ' + m.apDung), h: '#/kien-thuc/phuong-phap' })));
@@ -761,7 +834,7 @@ function setupSearch() {
     const words = q.split(/\s+/);
     const hits = SIDX.map(o => { let s = 0; for (const w of words) { if (o.ft.includes(w)) s += 3; else if (o.fx.includes(w)) s += 1; else return null; } return { o, s }; }).filter(Boolean).sort((a, b) => b.s - a.s).slice(0, 30);
     box.innerHTML = `<div class="sres">${hits.map(({ o }, i) => { let snip = ''; const p = o.fx.indexOf(words[0]); if (p >= 0) snip = '…' + o.x.slice(Math.max(0, p - 40), p + 90) + '…';
-      const href = o.h.startsWith('#/noi-dung') ? o.h + '&tim=' + encodeURIComponent(inp.value.trim()) : o.h;
+      const href = o.h.startsWith('#/de-cuong') ? o.h + '&tim=' + encodeURIComponent(inp.value.trim()) : o.h;
       return `<a href="${href}" class="${i === sel ? 'on' : ''}"><span class="k">${o.k}</span><div>${esc(o.t)}</div>${snip ? `<small>${esc(snip)}</small>` : ''}</a>`; }).join('') || '<div class="empty">Không tìm thấy</div>'}</div>`;
     $$('a', box).forEach(a => a.onclick = () => { box.innerHTML = ''; inp.blur(); });
   };

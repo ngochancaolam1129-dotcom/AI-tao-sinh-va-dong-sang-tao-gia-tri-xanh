@@ -5,7 +5,7 @@ Cách chạy (cần pandoc + python3 có bs4, lxml):
     python3 tools/build_data.py "duong-dan/12.12 - ĐỀ CƯƠNG CHÍNH THỨC.docx"
 
 Script sinh ra:
-    data/noi-dung.js   nội dung bài, sắp lại theo 4 chương (cấu trúc file 09.12)
+    data/de-cuong.js   nội dung đề cương, giữ đúng các mục như trong file Word
     data/tai-lieu.js   danh mục tài liệu tham khảo + gợi ý ma trận (từ khóa, nhóm, mức liên quan)
     assets/img/mo-hinh.png  hình mô hình nghiên cứu trong file Word
 
@@ -149,8 +149,8 @@ def parse_piece(piece):
 # ---------- 3. Nội dung: cắt theo đề mục, ghép lại theo 4 chương ----------
 NUM = re.compile(r'^(\d+(?:\.\d+)*)\.?\s+(.*)$')
 
-def renumber(n):
-    """số mục bản 12.12 (5 phần) -> số mục bản 09.12 (4 chương)"""
+def renumber_09_12(n):
+    """(không dùng nữa) số mục bản 12.12 cũ (5 phần) -> số mục bản 09.12 (4 chương)"""
     p = n.split('.')
     head = p[0]
     if head == '1':
@@ -170,23 +170,16 @@ def renumber(n):
         return '4' + n[1:]
     return n
 
-CHAPTERS = [
-    dict(num='1', title='Mở đầu'),
-    dict(num='2', title='Tổng quan nghiên cứu'),
-    dict(num='3', title='Cơ sở lý thuyết'),
-    dict(num='4', title='Phương pháp nghiên cứu'),
-]
-
 sections = []
 cur = None
 for el in blocks[start:iref]:
-    if el.name in ('h1', 'h2', 'h3', 'h4'):
+    if el.name in ('h1', 'h2', 'h3', 'h4', 'h5'):
         t = htext(el)
         m = NUM.match(t)
         if not m:
             continue
         orig, title = m.group(1), m.group(2)
-        cur = dict(orig=orig, num=renumber(orig), title=title, level=orig.count('.') + 1, html=[], text=[])
+        cur = dict(orig=orig, num=orig, title=title, level=orig.count('.') + 1, html=[], text=[])
         sections.append(cur)
     elif cur is not None:
         h = el.decode() if el.name != 'p' else '<p>' + el.decode_contents() + '</p>'
@@ -194,28 +187,23 @@ for el in blocks[start:iref]:
             h = '<figure><img src="assets/img/mo-hinh.png" alt="Mô hình nghiên cứu"><figcaption>' + htext(el) + '</figcaption></figure>'
         cur['html'].append(h)
         cur['text'].append(htext(el))
-
-# phần 2 (Tổng quan) và phần 1 không có đề mục cấp 1 riêng trong bản 4 chương
 for s in sections:
-    s['chapter'] = s['num'].split('.')[0]
-    s['level'] = s['num'].count('.') + 1 if s['orig'] not in ('2', '3', '4', '5') else 0
-    if s['orig'] == '3.2':
-        s['note'] = 'Mục có trong bản 12.12, bản 09.12 chưa có'
+    s['part'] = s['num'].split('.')[0]
 
 def sortkey(s):
     return [int(x) for x in s['num'].split('.')]
 
-body_sections = [s for s in sections if s['level'] > 0]
+body_sections = list(sections)
 body_sections.sort(key=sortkey)
 
 # ---------- 4. Trích dẫn trong bài ----------
 missing = {}
 cites_by_ref = {}
 SECTION_KW = {
-    '3.1.1': ['tdmt'], '3.1.2': ['video'], '3.1.3': ['gvci'], '3.1.4': ['genz'], '3.1.5': ['tietlo'], '3.1.6': ['gsi'],
+    '2.3.1': ['tdmt'], '2.3.2': ['video'], '2.3.3': ['gvci'], '2.3.4': ['genz'], '2.3.5': ['tietlo'], '2.3.6': ['gsi'],
     '2.1.1.1': ['video', 'tietlo'], '2.1.1.2': ['niemtin'], '2.1.1.3': ['gvci', 'gsi'], '2.1.2.1': ['video'],
-    '2.1.2.2': ['tdmt', 'genz'], '3.3.2.1': ['tdmt', 'niemtin'], '3.3.2.2': ['tietlo', 'niemtin'],
-    '3.3.2.3': ['niemtin', 'gvci'], '3.3.2.4': ['gsi', 'gvci'],
+    '2.1.2.2': ['tdmt', 'genz'], '4.2.1': ['tdmt', 'niemtin'], '4.2.2': ['tietlo', 'niemtin'],
+    '4.2.3': ['niemtin', 'gvci'], '4.2.4': ['gsi', 'gvci'],
 }
 
 def wrap_citations(html, secnum):
@@ -320,12 +308,12 @@ for r in refs:
     key = (fold(r['first']), r['year'])
     core = CORE.get(key, '')
     chs = [s.split('.')[0] for s in secs]
-    only_method = secs and all(c == '4' for c in chs)
+    only_method = secs and all(c == '5' for c in chs)
     if re.search(THEORY, fold(r['first'])) and (r['year'][:4] < '2005'):
         grp = 'Lý thuyết nền'
     elif core.startswith('Lý thuyết') or core.startswith('Thuyết'):
         grp = 'Lý thuyết nền'
-    elif only_method or (secs and chs.count('4') / len(chs) >= .6 and not kw):
+    elif only_method or (secs and chs.count('5') / len(chs) >= .6 and not kw):
         grp = 'Phương pháp & phân tích dữ liệu'
     elif not r['journal'] or re.search(r'report|báo cáo|news|vnexpress|tuổi trẻ|thanh niên|datareportal|statista|decision lab|nielseniq|bộ |diễn đàn', fold(r['authors'] + ' ' + r['title'] + ' ' + r['journal'])) and not any(v == 2 for v in kw.values()):
         grp = 'Bối cảnh, số liệu & báo cáo'
@@ -336,10 +324,10 @@ for r in refs:
         # ưu tiên khái niệm "chuyên biệt" hơn
         pref = ['tietlo', 'tdmt', 'niemtin', 'gvci', 'gsi', 'video', 'genz']
         g = next((k for k in pref if k in strong), None)
-        grp = GROUPS[pick[g]] if g else ('Phương pháp & phân tích dữ liệu' if chs and chs.count('4') >= len(chs) / 2 else 'Bối cảnh, số liệu & báo cáo')
+        grp = GROUPS[pick[g]] if g else ('Phương pháp & phân tích dữ liệu' if chs and chs.count('5') >= len(chs) / 2 else 'Bối cảnh, số liệu & báo cáo')
     nstrong = sum(1 for v in kw.values() if v == 2)
     score = nstrong * 1.2 + sum(1 for v in kw.values() if v == 1) * 0.4 + min(len(secs), 10) * 0.35 \
-        + (2.5 if core else 0) + (1 if any(s.startswith('3.3.2') for s in secs) else 0) \
+        + (2.5 if core else 0) + (1 if any(s.startswith('4.2') for s in secs) else 0) \
         + (1 if kw.get('video') == 2 and (kw.get('tdmt') == 2 or kw.get('niemtin') == 2 or kw.get('gvci') == 2) else 0)
     matrix.append(dict(id=r['id'], score=round(score, 2), kw=kw, group=grp, core=core,
                        sections=sorted(set(secs), key=lambda x: [int(i) for i in x.split('.')]), count=len(secs)))
@@ -360,15 +348,17 @@ uncited = [r['id'] for r in refs if r['id'] not in cited_ids]
 
 # ---------- 6. Ghi file ----------
 secmeta = {s['num']: s['title'] for s in body_sections}
-out = dict(
-    source=os.path.basename(docx),
-    chapters=[dict(c, sections=[dict(num=s['num'], orig=s['orig'], title=s['title'], level=s['level'], html=s['html'],
-                                     note=s.get('note', '')) for s in body_sections if s['chapter'] == c['num']])
-              for c in CHAPTERS])
+parts = []
+for s in body_sections:
+    if s['level'] == 1:
+        parts.append(dict(num=s['num'], title=s['title'], intro=s['html'], sections=[]))
+    elif parts:
+        parts[-1]['sections'].append(dict(num=s['num'], title=s['title'], level=s['level'], html=s['html']))
+out = dict(source=os.path.basename(docx), parts=parts)
 os.makedirs(os.path.join(ROOT, 'data'), exist_ok=True)
-with open(os.path.join(ROOT, 'data', 'noi-dung.js'), 'w', encoding='utf-8') as f:
+with open(os.path.join(ROOT, 'data', 'de-cuong.js'), 'w', encoding='utf-8') as f:
     f.write('// TỰ SINH bởi tools/build_data.py từ file Word — đừng sửa tay, hãy sửa Word rồi chạy lại script.\n')
-    f.write('window.KL = window.KL || {};\nKL.noiDung = ' + json.dumps(out, ensure_ascii=False) + ';\n')
+    f.write('window.KL = window.KL || {};\nKL.deCuong = ' + json.dumps(out, ensure_ascii=False) + ';\n')
 for r in refs:
     r.pop('first', None)
 with open(os.path.join(ROOT, 'data', 'tai-lieu.js'), 'w', encoding='utf-8') as f:

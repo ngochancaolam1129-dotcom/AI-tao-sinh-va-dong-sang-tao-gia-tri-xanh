@@ -33,6 +33,28 @@ KL.thangDo = [
     }
   },
   {
+    ma: 'GSI', ten: 'Bản sắc xanh cá nhân', en: 'Green Self-Identity', vaiTro: 'Biến điều tiết 2 (O → R)', trangThai: 'ok',
+    nguonExcel: 'Van der Werff và cộng sự (2013b); Whitmarsh & O\'Neill (2010); Becerra và cộng sự (2023)',
+    nguonDeCuong: 'Whitmarsh & O\'Neill (2010); Barbarossa và cộng sự (2015); Neves & Oliveira (2021); Ma và cộng sự (2026)',
+    ghiChuThay: '',
+    cau: [
+      { ma: 'GSI1', en: 'Acting environmentally friendly is an important part of who I am.', vi: 'Hành động thân thiện với môi trường là một phần quan trọng trong con người tôi.', cauHoi: 'Hành động thân thiện với môi trường là một phần quan trọng trong con người tôi.' },
+      { ma: 'GSI2', en: 'I am the type of person who acts environmentally friendly.', vi: 'Tôi là kiểu người hành động thân thiện với môi trường.', cauHoi: 'Tôi là kiểu người hành động thân thiện với môi trường.' },
+      { ma: 'GSI3', en: 'I see myself as an environmentally friendly person.', vi: 'Tôi xem bản thân mình là một người thân thiện với môi trường.', cauHoi: 'Tôi xem bản thân là một người thân thiện với môi trường.' },
+      { ma: 'GSI4', en: 'I think of myself as an environmentally friendly consumer.', vi: 'Tôi nghĩ về bản thân như một người tiêu dùng thân thiện với môi trường.', cauHoi: 'Tôi nghĩ mình là một người tiêu dùng thân thiện với môi trường.' },
+      { ma: 'GSI5', en: 'I think of myself as someone who is very concerned with environmental issues.', vi: 'Tôi nghĩ bản thân là người rất quan tâm đến các vấn đề môi trường.', cauHoi: 'Tôi nghĩ mình là người quan tâm đến các vấn đề môi trường.' }
+    ],
+    banCu: {
+      ten: 'Bản sắc xanh cá nhân', nguon: 'Whitmarsh & O\'Neill (2010); Neves & Oliveira (2021)',
+      cau: [
+        { ma: 'GSI1', en: 'Acting environmentally friendly is an important part of who I am.', cauHoi: 'Hành động thân thiện với môi trường là một phần quan trọng trong con người tôi.' },
+        { ma: 'GSI2', en: 'I am the type of person who acts environmentally friendly.', cauHoi: 'Tôi là kiểu người hành động thân thiện với môi trường.' },
+        { ma: 'GSI3', en: 'I see myself as an environmentally friendly person.', cauHoi: 'Tôi xem bản thân là một người thân thiện với môi trường.' },
+        { ma: 'GSI4', en: 'I think of myself as a \'green\' consumer.', cauHoi: 'Tôi nghĩ mình là một người tiêu dùng thân thiện với môi trường.' }
+      ]
+    }
+  },
+  {
     ma: 'GVCI', ten: 'Ý định đồng sáng tạo giá trị xanh', en: 'Green Value Co-Creation Intention', vaiTro: 'Biến phụ thuộc (R)', trangThai: 'ok',
     nguonExcel: 'Yi & Gong (2013); Zhang và cộng sự (2025); Lu (2026)',
     nguonDeCuong: 'Yi & Gong (2013); de Leeuw và cộng sự (2015); Zhang và cộng sự (2025)',
@@ -56,46 +78,24 @@ KL.thangDo = [
       ]
     }
   },
-  {
-    ma: 'GSI', ten: 'Bản sắc xanh cá nhân', en: 'Green Self-Identity', vaiTro: 'Biến điều tiết 2 (O → R)', trangThai: 'ok',
-    nguonExcel: 'Van der Werff và cộng sự (2013b); Whitmarsh & O\'Neill (2010); Becerra và cộng sự (2023)',
-    nguonDeCuong: 'Whitmarsh & O\'Neill (2010); Barbarossa và cộng sự (2015); Neves & Oliveira (2021); Ma và cộng sự (2026)',
-    ghiChuThay: '',
-    cau: [
-      { ma: 'GSI1', en: 'Acting environmentally friendly is an important part of who I am.', vi: 'Hành động thân thiện với môi trường là một phần quan trọng trong con người tôi.', cauHoi: 'Hành động thân thiện với môi trường là một phần quan trọng trong con người tôi.' },
-      { ma: 'GSI2', en: 'I am the type of person who acts environmentally friendly.', vi: 'Tôi là kiểu người hành động thân thiện với môi trường.', cauHoi: 'Tôi là kiểu người hành động thân thiện với môi trường.' },
-      { ma: 'GSI3', en: 'I see myself as an environmentally friendly person.', vi: 'Tôi xem bản thân mình là một người thân thiện với môi trường.', cauHoi: 'Tôi xem bản thân là một người thân thiện với môi trường.' },
-      { ma: 'GSI4', en: 'I think of myself as an environmentally friendly consumer.', vi: 'Tôi nghĩ về bản thân như một người tiêu dùng thân thiện với môi trường.', cauHoi: 'Tôi nghĩ mình là một người tiêu dùng thân thiện với môi trường.' },
-      { ma: 'GSI5', en: 'I think of myself as someone who is very concerned with environmental issues.', vi: 'Tôi nghĩ bản thân là người rất quan tâm đến các vấn đề môi trường.', cauHoi: 'Tôi nghĩ mình là người quan tâm đến các vấn đề môi trường.' }
-    ],
-    banCu: {
-      ten: 'Bản sắc xanh cá nhân', nguon: 'Whitmarsh & O\'Neill (2010); Neves & Oliveira (2021)',
-      cau: [
-        { ma: 'GSI1', en: 'Acting environmentally friendly is an important part of who I am.', cauHoi: 'Hành động thân thiện với môi trường là một phần quan trọng trong con người tôi.' },
-        { ma: 'GSI2', en: 'I am the type of person who acts environmentally friendly.', cauHoi: 'Tôi là kiểu người hành động thân thiện với môi trường.' },
-        { ma: 'GSI3', en: 'I see myself as an environmentally friendly person.', cauHoi: 'Tôi xem bản thân là một người thân thiện với môi trường.' },
-        { ma: 'GSI4', en: 'I think of myself as a \'green\' consumer.', cauHoi: 'Tôi nghĩ mình là một người tiêu dùng thân thiện với môi trường.' }
-      ]
-    }
-  },
 
   /* ---------- 2 BIẾN THÍ NGHIỆM: CÒN THIẾU CÂU HỎI ---------- */
   {
     ma: 'MC-KHUNG', ten: 'Kiểm tra thao túng: Khung thông điệp', en: 'Manipulation check – message frame', vaiTro: 'Biến thí nghiệm 1 (S): Lợi ích / Mất mát', trangThai: 'todo',
     nguonExcel: '(chưa có)',
-    nguonDeCuong: 'Perdue & Summers (1986); Lelo de Larrea (2025) — mục 4.2.1, 4.2.5, 4.3.6',
+    nguonDeCuong: 'Perdue & Summers (1986); Lelo de Larrea (2025) — mục 5.2.1, 5.2.5, 5.3.6',
     ghiChuThay: '',
     canLam: 'Tìm thang đo gốc (tiếng Anh) cho câu hỏi kiểm tra khung, dịch ngược như các thang đo khác. Theo đề cương: người xem Khung Mất mát phải chấm "nhấn mạnh hậu quả tiêu cực" cao hơn, người xem Khung Lợi ích chấm "nhấn mạnh kết quả tích cực" cao hơn; kiểm định bằng t-test hai mẫu độc lập.',
     cau: [
-      { ma: 'MCF1', en: '', vi: '', cauHoi: '[GỢI Ý NHÁP, lấy ý từ mục 4.2.5] Video này nhấn mạnh những kết quả tích cực có được khi hành động bảo vệ môi trường.', nhap: true },
-      { ma: 'MCF2', en: '', vi: '', cauHoi: '[GỢI Ý NHÁP, lấy ý từ mục 4.2.5] Video này nhấn mạnh những hậu quả tiêu cực nếu không hành động bảo vệ môi trường.', nhap: true },
+      { ma: 'MCF1', en: '', vi: '', cauHoi: '[GỢI Ý NHÁP, lấy ý từ mục 5.2.5] Video này nhấn mạnh những kết quả tích cực có được khi hành động bảo vệ môi trường.', nhap: true },
+      { ma: 'MCF2', en: '', vi: '', cauHoi: '[GỢI Ý NHÁP, lấy ý từ mục 5.2.5] Video này nhấn mạnh những hậu quả tiêu cực nếu không hành động bảo vệ môi trường.', nhap: true },
       { ma: 'MCF3', en: '', vi: '', cauHoi: '[TODO] Câu hỏi thứ ba (nếu thang đo gốc có)', todo: true }
     ]
   },
   {
     ma: 'MC-AI', ten: 'Kiểm tra thao túng: Sự tiết lộ AI', en: 'Manipulation check – AI disclosure', vaiTro: 'Biến thí nghiệm 2 (S): có / không nhãn AI', trangThai: 'todo',
     nguonExcel: '(chưa có)',
-    nguonDeCuong: 'Perdue & Summers (1986); Lelo de Larrea (2025) — mục 4.2.5, 4.3.6',
+    nguonDeCuong: 'Perdue & Summers (1986); Lelo de Larrea (2025) — mục 5.2.5, 5.3.6',
     ghiChuThay: '',
     canLam: 'Theo đề cương, thao túng đạt khi người tham gia nhận biết đúng video có hay không có nhãn "Nội dung do AI tạo ra"; kiểm định bằng Chi-bình phương nên câu hỏi dạng lựa chọn (Có / Không / Không nhớ), không phải Likert. Cần tìm câu hỏi gốc trong tài liệu về nhãn AI mà bài đã trích.',
     dangCau: 'lua-chon',
@@ -108,7 +108,7 @@ KL.thangDo = [
   {
     ma: 'DG-VIDEO', ten: 'Đánh giá kịch bản / video', en: 'Scenario realism & comprehension', vaiTro: 'Kiểm soát chất lượng kích thích', trangThai: 'todo',
     nguonExcel: '(chưa có)',
-    nguonDeCuong: 'Perdue & Summers (1986); Lelo de Larrea (2025) — mục 4.2.1, 4.2.5',
+    nguonDeCuong: 'Perdue & Summers (1986); Lelo de Larrea (2025) — mục 5.2.1, 5.2.5',
     ghiChuThay: '',
     canLam: 'Đề cương nêu đánh giá độ chân thực, mức độ dễ hiểu và độ đáng tin của kịch bản; điểm trung bình của cả 4 video phải cao hơn trung điểm thang đo. Cần câu hỏi gốc có nguồn.',
     cau: [
@@ -119,10 +119,10 @@ KL.thangDo = [
   }
 ];
 
-/* Các phần khác của bảng hỏi (theo trình tự ở mục 4.3.5). Câu nào là nháp thì ghi rõ. */
+/* Các phần khác của bảng hỏi (theo trình tự ở mục 5.3.5). Câu nào là nháp thì ghi rõ. */
 KL.bangHoi = [
-  { buoc: 'Giới thiệu và đồng thuận', moTa: 'Mục đích nghiên cứu, tự nguyện, quyền dừng bất cứ lúc nào, bảo mật, "không có câu trả lời đúng hay sai" (mục 4.3.5).', trangThai: 'todo' },
-  { buoc: 'Câu hỏi sàng lọc', moTa: 'Ba điều kiện ở mục 4.3.2.', trangThai: 'nhap',
+  { buoc: 'Giới thiệu và đồng thuận', moTa: 'Mục đích nghiên cứu, tự nguyện, quyền dừng bất cứ lúc nào, bảo mật, "không có câu trả lời đúng hay sai" (mục 5.3.5).', trangThai: 'todo' },
+  { buoc: 'Câu hỏi sàng lọc', moTa: 'Ba điều kiện ở mục 5.3.2.', trangThai: 'nhap',
     cau: ['[NHÁP] Bạn sinh năm nào? (chỉ nhận 1997–2008, đã đủ 18 tuổi)',
           '[NHÁP] Hiện bạn có sinh sống tại TP. Hồ Chí Minh không?',
           '[NHÁP] Bạn có thường xuyên dùng ít nhất một trong các mạng xã hội: TikTok, Facebook, Instagram, YouTube?',
@@ -132,10 +132,10 @@ KL.bangHoi = [
   { buoc: 'Niềm tin vào thông điệp xanh', moTa: 'GMT1–GMT4 (Likert 5 mức).', ma: 'GMT', trangThai: 'ok' },
   { buoc: 'Bản sắc xanh cá nhân', moTa: 'GSI1–GSI5 (Likert 5 mức).', ma: 'GSI', trangThai: 'ok' },
   { buoc: 'Ý định đồng sáng tạo giá trị xanh', moTa: 'GVCI1–GVCI5 (Likert 5 mức).', ma: 'GVCI', trangThai: 'ok' },
-  { buoc: 'Câu kiểm tra mức độ chú ý', moTa: 'Lồng trong bảng hỏi (attention check), mục 4.3.5.', trangThai: 'todo',
+  { buoc: 'Câu kiểm tra mức độ chú ý', moTa: 'Lồng trong bảng hỏi (attention check), mục 5.3.5.', trangThai: 'todo',
     cau: ['[TODO] Ví dụ dạng câu: "Với câu này, vui lòng chọn Đồng ý" — cần chốt cách đặt câu và vị trí.'] },
   { buoc: 'Kiểm tra thao túng và đánh giá video', moTa: 'Đặt sau phần đo biến trung gian và phụ thuộc (Hauser và cộng sự, 2018).', ma: 'MC-KHUNG MC-AI DG-VIDEO', trangThai: 'todo' },
-  { buoc: 'Thông tin nhân khẩu học', moTa: 'Ít nhất các biến dùng để theo dõi cơ cấu mẫu và kiểm tra cân bằng nhóm: giới tính, năm sinh, nghề nghiệp, khu vực sinh sống (mục 4.3.3, 4.3.6).', trangThai: 'todo' },
+  { buoc: 'Thông tin nhân khẩu học', moTa: 'Ít nhất các biến dùng để theo dõi cơ cấu mẫu và kiểm tra cân bằng nhóm: giới tính, năm sinh, nghề nghiệp, khu vực sinh sống (mục 5.3.3, 5.3.6).', trangThai: 'todo' },
   { buoc: 'Giải thích sau thí nghiệm (debrief)', moTa: 'Cho biết tổ chức, tài khoản là giả định và video do AI tạo ra (Saunders và cộng sự, 2019).', trangThai: 'todo' }
 ];
 
