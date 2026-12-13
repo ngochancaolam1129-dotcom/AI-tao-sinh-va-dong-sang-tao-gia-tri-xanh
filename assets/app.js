@@ -573,7 +573,7 @@ function vMatrix(app, params) {
   const lvBar = n => `<span class="lv" title="Mức ${n}/5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`;
   const short = r => { const a = r.authors.split(',')[0]; const many = (r.authors.match(/,/g) || []).length >= 3 || r.authors.includes('&') && (r.authors.match(/,/g) || []).length > 2; return a + (many ? ' và cộng sự' : r.authors.includes('&') ? ' & ' + r.authors.split('&')[1].trim().split(',')[0] : '') + ' (' + r.year + ')'; };
   const detail = r => { const m = MAT[r.id], n = notes[r.id] || {};
-    return `<div class="box"><div><div style="font-size:14px">${r.html}</div>
+    return `<div class="box"><div><div class="soft" style="font-size:12.5px;margin-bottom:4px">Tài liệu số ${r.id.slice(1)} trong danh mục tài liệu tham khảo (${r.lang === 'Việt' ? 'phần tiếng Việt' : 'phần tiếng Anh'})</div><div style="font-size:14px">${r.html}</div>
       ${m.core ? `<div class="tag g" style="margin-top:8px">${m.core}</div>` : ''}
       <div style="margin-top:10px;font-size:13.5px"><b>Được trích ở:</b> ${m.sections.length ? m.sections.map(s => secLink(s, s + ' ' + (D.taiLieu.secTitles[s] || '').slice(0, 40))).join(' ') : '<span class="soft">không được trích trong bài (chỉ có trong danh mục)</span>'}</div></div>
       <div class="grid" style="gap:8px;font-size:14px">
@@ -599,7 +599,7 @@ function vMatrix(app, params) {
       return;
     }
     mv.innerHTML = `<div class="tbl"><table class="t mx"><thead><tr><th style="width:62px">Mức</th><th>Tài liệu</th>${KW.map(k => `<th class="k">${k[1]}</th>`).join('')}<th>Nhóm</th><th>Trích</th></tr></thead><tbody>
-      ${L.map(r => { const m = MAT[r.id], n = notes[r.id] || {}; return `<tr class="r" data-id="${r.id}" id="row-${r.id}"><td>${lvBar(mucOf(r.id))}<div class="soft" style="font-size:11px">${r.id}</div></td>
+      ${L.map(r => { const m = MAT[r.id], n = notes[r.id] || {}; return `<tr class="r" data-id="${r.id}" id="row-${r.id}"><td>${lvBar(mucOf(r.id))}</td>
         <td><div class="ti">${esc(r.title)}</div><div class="au">${esc(short(r))} · ${esc(r.journal)} ${n.doc ? '<span class="tag g">đã đọc</span>' : ''}${n.pdf ? ' <span class="tag b">PDF</span>' : ''}</div></td>
         ${KW.map(k => `<td class="k">${m.kw[k[0]] === 2 ? '<span class="kw s">●</span>' : m.kw[k[0]] === 1 ? '<span class="kw w">○</span>' : ''}</td>`).join('')}
         <td style="font-size:12.5px">${esc(nhomOf(r.id))}</td><td style="text-align:center">${m.count}</td></tr>`; }).join('')}
@@ -618,9 +618,9 @@ function vMatrix(app, params) {
   [['#mg', 'grp'], ['#mk', 'kw'], ['#ml', 'lv'], ['#ms', 'sort'], ['#mr', 'read']].forEach(([s, k]) => $(s).onchange = e => { S[k] = e.target.value; save(); draw(); });
   $('#mcsv').onclick = () => {
     const L = rows(); const q = s => '"' + String(s ?? '').replace(/"/g, '""') + '"';
-    const head = ['Mã', 'Mức liên quan', 'Nhóm', 'Năm', 'Tác giả', 'Tên bài', 'Tạp chí/Nguồn', ...KW.map(k => k[1]), 'Số lần trích', 'Được trích ở mục', 'Vai trò', 'Link', 'PDF', 'Đã đọc', 'Ghi chú'];
+    const head = ['STT trong danh mục TLTK', 'Mức liên quan', 'Nhóm', 'Năm', 'Tác giả', 'Tên bài', 'Tạp chí/Nguồn', ...KW.map(k => k[1]), 'Số lần trích', 'Được trích ở mục', 'Vai trò', 'Link', 'PDF', 'Đã đọc', 'Ghi chú'];
     const lines = [head.map(q).join(',')].concat(L.map(r => { const m = MAT[r.id], n = notes[r.id] || {};
-      return [r.id, mucOf(r.id), nhomOf(r.id), r.year, r.authors, r.title, r.journal, ...KW.map(k => m.kw[k[0]] === 2 ? 'x' : m.kw[k[0]] === 1 ? '(x)' : ''), m.count, m.sections.join('; '), m.core, r.url, n.pdf || '', n.doc ? 'x' : '', n.note || ''].map(q).join(','); }));
+      return [r.id.slice(1), mucOf(r.id), nhomOf(r.id), r.year, r.authors, r.title, r.journal, ...KW.map(k => m.kw[k[0]] === 2 ? 'x' : m.kw[k[0]] === 1 ? '(x)' : ''), m.count, m.sections.join('; '), m.core, r.url, n.pdf || '', n.doc ? 'x' : '', n.note || ''].map(q).join(','); }));
     download('ma-tran-nghien-cuu.csv', '﻿' + lines.join('\n'), 'text/csv');
   };
   $('#mjs').onclick = () => { const t = 'KL.maTranGhiChu = ' + JSON.stringify(store.get('mt', {}), null, 1) + ';'; navigator.clipboard && navigator.clipboard.writeText(t); download('ma-tran-ghi-chu.txt', t); toast('Đã sao chép và tải file ghi chú'); };
