@@ -670,14 +670,14 @@ function vThesis(app) {
   const dc = n => `<a class="num" href="#/de-cuong/${n.split('.')[0]}${n.includes('.') ? '?muc=' + n : ''}" title="${esc(secT(n))}">${n}</a>`;
   app.innerHTML = head('Khóa luận', K.ghiChu, 'Bài làm') + `
   <div class="grid">${K.chuong.map(c => `<div class="card chap">
-    <div class="row"><span class="chn">Chương ${c.so}</span><h2 class="mb0">${esc(c.ten)}</h2><span class="sp"></span><span class="tag ${c.noiDung ? 'g' : 'w'}">${c.noiDung ? 'Đã có nội dung' : 'Chưa viết'}</span></div>
+    <div class="row"><span class="chn">${c.so === 'KL' ? 'Phần cuối' : 'Chương ' + c.so}</span><h2 class="mb0">${esc(c.ten)}</h2><span class="sp"></span><span class="tag ${c.noiDung ? 'g' : 'w'}">${c.noiDung ? 'Đã có nội dung' : 'Chưa viết'}</span></div>
     <p class="soft" style="margin:8px 0 12px">${esc(c.vaiTro)}</p>
     <div class="tbl"><table class="t"><thead><tr><th style="width:60px">Mục</th><th>Nội dung (theo mẫu của Khoa)</th><th style="width:220px">Lấy từ đề cương</th></tr></thead><tbody>
-      ${c.muc.map(m => `<tr><td><b>${m[0]}</b></td><td>${esc(m[1])}</td><td>${m[2].map(dc).join(', ')}</td></tr>`).join('')}</tbody></table></div>
-    <details class="acc mt" open><summary>Hướng dẫn viết chương ${c.so}</summary><div class="in"><ul style="margin:0;padding-left:18px">${c.huongDan.map(h => `<li style="margin:5px 0">${esc(h)}</li>`).join('')}</ul></div></details>
+      ${c.muc.map(m => `<tr><td><b>${m[0]}</b></td><td>${esc(m[1])}</td><td>${m[2].length ? m[2].map(dc).join(', ') : '<span class="soft">—</span>'}</td></tr>`).join('')}</tbody></table></div>
+    <details class="acc mt" open><summary>Hướng dẫn viết ${c.so === 'KL' ? 'phần Kết luận và kiến nghị' : 'chương ' + c.so}</summary><div class="in"><ul style="margin:0;padding-left:18px">${c.huongDan.map(h => `<li style="margin:5px 0">${esc(h)}</li>`).join('')}</ul></div></details>
     ${c.noiDung ? `<details class="acc mt"><summary>Đọc nội dung chương</summary><div class="in doc">${linkCites(c.noiDung)}</div></details>` : ''}
   </div>`).join('')}</div>
-  <p class="note mt">${esc(K.sau)}</p>`;
+  ${K.sau ? `<p class="note mt">${esc(K.sau)}</p>` : ''}`;
 }
 
 /* =========================================================

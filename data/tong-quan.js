@@ -111,8 +111,8 @@ KL.tongQuan = {
    Đây là khung GỢI Ý (bố cục thường gặp của khóa luận định lượng); khi Khoa có mẫu chính thức thì sửa lại tên chương ở đây.
    tuDeCuong = các mục đề cương có thể phát triển thành chương đó. noiDung = HTML, để '' khi chưa viết. */
 KL.khoaLuan = {
-  ghiChu: 'Khóa luận chia 4 chương theo hướng dẫn viết KLTN của Khoa. Mỗi mục ghi rõ lấy từ phần nào của đề cương.',
-  sau: 'Theo hướng dẫn của Khoa, sau 4 chương này còn Chương 5 (Kết quả & thảo luận) và phần Kết luận & kiến nghị, viết sau khi có dữ liệu thí nghiệm.',
+  ghiChu: 'Khóa luận gồm 5 chương và phần Kết luận & kiến nghị theo hướng dẫn viết KLTN của Khoa. Mỗi mục ghi rõ lấy từ phần nào của đề cương. Chương 5 và Kết luận viết sau khi có dữ liệu thí nghiệm.',
+  sau: '',
   chuong: [
     { so: 1, ten: 'Mở đầu', vaiTro: 'Vì sao phải nghiên cứu? Đặt nền móng, thuyết phục người đọc về tính cần thiết, mục tiêu và giá trị của nghiên cứu.',
       muc: [
@@ -166,6 +166,30 @@ KL.khoaLuan = {
         'Thang đo kế thừa phải qua sơ bộ định tính (chuyên gia, thảo luận nhóm) và định lượng (pilot). Bảng thang đo trình bày 4 cột: Mã hóa | Thang đo hiệu chỉnh | Thang đo gốc | Nguồn.',
         'Mục chọn mẫu trả lời đủ 4 nội dung: phương pháp chọn mẫu; tiêu chí, mô tả mẫu; cỡ mẫu và lý giải (có căn cứ, không cảm tính); cách tiếp cận mẫu. Phần hạn chế ghi rõ giới hạn tính đại diện.',
         'Đề cương hiện xếp theo giai đoạn (sơ bộ 5.2, chính thức 5.3); khi viết khóa luận cần sắp lại theo mẫu 4.1–4.4 của Khoa như cột bên cạnh.'
+      ] },
+    { so: 5, ten: 'Kết quả và thảo luận', vaiTro: 'Kết quả trả lời từng câu hỏi nghiên cứu; thảo luận giải thích vì sao, dựa trên lý thuyết và nghiên cứu trước.',
+      muc: [
+        ['5.1', 'Kết quả nghiên cứu (mô tả mẫu, độ tin cậy thang đo, kiểm tra thao túng, kiểm định giả thuyết)', ['5.3.6', '4.2']],
+        ['5.2', 'Thảo luận kết quả', ['4.2', '2.4']]
+      ],
+      huongDan: [
+        'Phần kết quả chỉ trình bày, chưa bình luận. Với nghiên cứu định lượng: mô tả mẫu (nhân khẩu học) → độ tin cậy thang đo (Cronbach\'s Alpha) → EFA, CFA (mô hình đo lường) → hồi quy / SEM, bảng kết quả kiểm định giả thuyết.',
+        'Với thiết kế thực nghiệm của bài: trình bày thêm kết quả kiểm tra thao túng và so sánh giữa 4 nhóm video theo đúng các bước phân tích đã nêu ở mục 5.3.6 của đề cương.',
+        'Thảo luận đi theo 4 bước cho từng câu hỏi / giả thuyết: nhắc lại phát hiện chính → so sánh với nghiên cứu trước (tương đồng, khác biệt) → giải thích bằng lý thuyết nền và bối cảnh đề tài → rút ra ý nghĩa làm cơ sở cho kiến nghị.',
+        'Câu mẫu của Khoa: "Kết quả cho thấy H1 được chấp nhận (β = 0,32; p < 0,05), tương đồng với Tác giả A (năm). Điều này có thể giải thích bởi [lý thuyết nền]…"',
+        'Câu hỏi nghiên cứu ở Chương 1 phải được trả lời ở Chương 5; câu hỏi nào chưa được trả lời là bài bị trừ điểm theo rubric.'
+      ] },
+    { so: 'KL', ten: 'Kết luận và kiến nghị', vaiTro: 'Khép lại lập luận: trả lời mục tiêu, đề xuất từ kết quả và nói rõ giới hạn.',
+      muc: [
+        ['1', 'Kết luận (tóm tắt kết quả theo từng mục tiêu, câu hỏi; đóng góp lý thuyết và thực tiễn)', ['3.1', '3.2', '1.3']],
+        ['2', 'Kiến nghị', ['1.3']],
+        ['3', 'Hạn chế và hướng nghiên cứu tiếp theo', []]
+      ],
+      huongDan: [
+        'Kết luận: tóm tắt kết quả theo từng mục tiêu, câu hỏi nghiên cứu; nêu đóng góp về lý thuyết và thực tiễn; không lặp lại bảng số liệu.',
+        'Kiến nghị: giải pháp xuất phát trực tiếp từ kết quả, ưu tiên yếu tố tác động mạnh nhất; nêu rõ đối tượng áp dụng, cách làm, nguồn lực, giới hạn và tính khả thi.',
+        'Hạn chế: mẫu (cỡ mẫu, chọn mẫu phi xác suất, địa bàn), đo lường và thiết kế, bối cảnh nghiên cứu; mỗi hạn chế gợi một hướng nghiên cứu tiếp theo.',
+        'Liền mạch với các chương trước: Mục tiêu (Chương 1) → Lý thuyết (Chương 3) → Kết quả (Chương 5) → Kết luận → Kiến nghị, cùng một vấn đề và cùng hệ khái niệm. Giải pháp không có căn cứ từ kết quả thì không đưa vào.'
       ] }
   ]
 };
