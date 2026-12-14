@@ -21,7 +21,7 @@ Mỗi file là một đoạn `KL.xxx = ...` dạng JSON, sửa trực tiếp b�
 ## Cập nhật khi có bản Word / Excel mới
 
 ```
-python3 tools/build_data.py "12.12 - ĐỀ CƯƠNG CHÍNH THỨC.docx"
+python3 tools/build_data.py "13.12 - ĐỀ CƯƠNG CHÍNH THỨC.docx"
 python3 tools/build_tien_do.py "THỦ KHOA KHÓA LUẬN.xlsx"
 ```
 Cần `pandoc`, `pip install beautifulsoup4 lxml openpyxl`.
@@ -36,4 +36,4 @@ Repo đang công khai, nên đừng đưa PDF bài báo có bản quyền lên �
 
 ## Trang cũ
 
-Trang giới thiệu đề tài cũ vẫn ở `ban-trinh-bay.html`. Bản Quarto (web-khoa-luan.zip) không còn được cập nhật; repo GitHub này là bản gốc.
+Trang Tổng quan (dạng thuyết trình giống web cũ) nằm ở `tong-quan.html`, được nhúng vào mục Tổng quan của web; nó được sinh lại từ `ban-trinh-bay.html` bằng script `tools/build_tong_quan.py` (sửa chữ trong script đó rồi chạy lại). Bản Quarto (web-khoa-luan.zip) không còn được cập nhật; repo GitHub này là bản gốc.

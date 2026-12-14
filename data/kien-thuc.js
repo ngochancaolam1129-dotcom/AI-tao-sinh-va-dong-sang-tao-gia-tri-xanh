@@ -1,6 +1,6 @@
 /* =====================================================================
    KIẾN THỨC NỀN: lý thuyết, khái niệm, phương pháp
-   - Mọi trích dẫn lấy đúng như trong đề cương 12.12 (tác giả, năm).
+   - Mọi trích dẫn lấy đúng như trong đề cương 13.12 (tác giả, năm).
    - Đoạn nào là "Giải thích thêm" (field extra) = kiến thức chung để bạn
      dễ hiểu, KHÔNG có trong đề cương; nếu đưa vào bài phải tự tìm nguồn.
    - "sec" = số mục trong bản 4 chương (09.12) để bấm mở đoạn gốc.
@@ -131,14 +131,14 @@ KL.lyThuyetLienQuan = [
 
 KL.khaiNiem = [
   {
-    id: 'tdmt', ten: 'Thông điệp môi trường (trong video ngắn do AI tạo sinh)', en: 'Environmental message', ma: 'Khung thông điệp (nhân tố thao túng 1)',
+    id: 'tdmt', ten: 'Thông điệp môi trường', en: 'Environmental message', ma: 'Khung thông điệp (nhân tố thao túng 1)',
     vaiTro: 'Kích thích (S)', sec: '2.3.1', lyThuyet: ['framing', 'sor'],
     giaiDoan: [
       ['1990–2010', 'Bất kỳ hình thức truyền thông tiếp thị nào đề cập trực tiếp hoặc gián tiếp đến mối quan hệ giữa sản phẩm, dịch vụ, doanh nghiệp với môi trường tự nhiên (Carlson và cộng sự, 1993; Coddington, 1993; Peattie, 1995, 2001). Banerjee và cộng sự (1995) cùng Menon và Menon (1997): nội dung quảng cáo đáp ứng ít nhất một trong ba mục đích (thông tin đặc tính xanh của sản phẩm; trách nhiệm xã hội; hình ảnh thương hiệu gắn lối sống bền vững). Trọng tâm: tính xác thực, hạn chế tẩy xanh (Chen & Chang, 2012; D\'Souza & Taghian, 2005; Polonsky, 1994).'],
       ['2010–2022', 'Mở rộng qua Lý thuyết Đóng khung và Thuyết Triển vọng (Entman, 1993; Kahneman & Tversky, 1979): hiệu quả phụ thuộc cách thông tin được chọn, sắp xếp, trình bày (Spence & Pidgeon, 2010; Yan và cộng sự, 2010). Hai khung được quan tâm là Lợi ích và Mất mát (Nabi và cộng sự, 2018; Salih và cộng sự, 2026; Zhao và cộng sự, 2023). Mạng xã hội chuyển thông điệp sang tương tác hai chiều (Confente và cộng sự, 2020; Neves & Oliveira, 2021; Sharma và cộng sự, 2022).'],
       ['2023–2026', 'GenAI + video ngắn: thông điệp kết hợp kịch bản, lời thuyết minh tự động, hình ảnh 3D chuyển động, hiệu ứng âm thanh (Usiña-Báscones và cộng sự, 2026; Chen & Cheng, 2023; Lu, 2026; Shi & Jiang, 2026; Xiao và cộng sự, 2026); thêm yếu tố tiết lộ việc dùng AI (Do và cộng sự, 2026b; Gu và cộng sự, 2026; Qadri và cộng sự, 2026; Singu và cộng sự, 2026; Wulf & Seizov, 2024).']
     ],
-    dinhNghia: 'Nội dung truyền thông về môi trường kết hợp nhiều yếu tố như kịch bản, hình ảnh chuyển động và âm thanh được tạo ra toàn bộ hoặc chủ yếu bằng công nghệ AI tạo sinh, được xây dựng theo Khung Lợi ích hoặc Khung Mất mát, và có thể có hoặc không có nhãn thông báo về việc sử dụng AI.',
+    dinhNghia: 'Thông điệp môi trường trong video ngắn do AI tạo sinh được hiểu là nội dung truyền thông về môi trường kết hợp nhiều yếu tố như kịch bản, hình ảnh chuyển động và âm thanh được tạo ra toàn bộ hoặc chủ yếu bằng công nghệ AI tạo sinh. Nội dung được xây dựng theo Khung Lợi ích hoặc Khung Mất mát. Ngoài ra, video có thể có hoặc không có nhãn thông báo về việc sử dụng AI.',
     keThua: 'Entman (1993); Spence & Pidgeon (2010); Yan và cộng sự (2010); Chen và cộng sự (2025); Do và cộng sự (2026b); Zhao và cộng sự (2026)'
   },
   {
@@ -149,31 +149,8 @@ KL.khaiNiem = [
       ['2021–2024: AI tạo sinh', 'Nhóm công nghệ dùng mô hình học sâu, học máy để tạo nội dung mới như văn bản, hình ảnh, âm thanh, kịch bản, video (Hermann & Puntoni, 2025; Smith & Hutson, 2024); tự động hóa, tiết kiệm chi phí, cá nhân hóa ở quy mô lớn (Fan và cộng sự, 2024; McCarthy, 2024; Wortel và cộng sự, 2024).'],
       ['2024–2026: kết hợp', 'Video ngắn 15–60 giây mà một phần hoặc phần lớn quá trình sản xuất (ý tưởng, kịch bản, hình 3D, chuyển động, nhân vật ảo, giọng thuyết minh, hiệu ứng) làm bằng công cụ AI tạo sinh (Usiña-Báscones và cộng sự, 2026; Chan, 2027; Chen và cộng sự, 2025; Cui và cộng sự, 2025; Hartmann và cộng sự, 2025; Lu, 2026; Pawar và cộng sự, 2026; Xiao và cộng sự, 2026). Có thể khiến người xem đặt câu hỏi về độ chân thực (Do và cộng sự, 2026b; Israfilzade, 2026; Qadri và cộng sự, 2026).']
     ],
-    dinhNghia: 'Định dạng nội dung truyền thông có thời lượng ngắn, từ 15 đến 60 giây, được sản xuất toàn bộ hoặc chủ yếu bằng công nghệ AI tạo sinh thông qua việc kết hợp hình ảnh, âm thanh, lời thuyết minh và kịch bản do máy tính tạo ra, đăng trên đa nền tảng nhằm truyền tải nội dung liên quan đến môi trường; được phân biệt theo khung thông điệp (Lợi ích / Mất mát) và việc tiết lộ AI (có / không nhãn).',
+    dinhNghia: 'Video ngắn do AI tạo sinh về thông điệp môi trường được hiểu là định dạng nội dung truyền thông có thời lượng ngắn, từ 15 đến 60 giây, được sản xuất toàn bộ hoặc chủ yếu bằng công nghệ AI tạo sinh thông qua việc kết hợp hình ảnh, âm thanh, lời thuyết minh và kịch bản do máy tính tạo ra. Các video này được đăng tải trên đa nền tảng nhằm truyền tải nội dung liên quan đến môi trường.',
     keThua: 'Chen & Cheng (2023); Nabi và cộng sự (2018); Park & Jung (2023); Hermann & Puntoni (2025); Smith & Hutson (2024); Chen và cộng sự (2025); Duong & Vo (2025); Lu (2026); Pawar và cộng sự (2026); Xiao và cộng sự (2026)'
-  },
-  {
-    id: 'tietlo', ten: 'Sự tiết lộ AI', en: 'AI Disclosure', ma: 'Nhân tố thao túng 2 (có / không nhãn)',
-    vaiTro: 'Kích thích (S) + biến điều tiết S → O (H2)', sec: '2.3.5', lyThuyet: ['framing', 'sor'],
-    giaiDoan: [
-      ['Giai đoạn đầu', 'Bắt nguồn từ nghiên cứu về minh bạch trong truyền thông tiếp thị và cách người tiêu dùng nhận diện nội dung có mục đích thuyết phục (Friestad & Wright, 1994; Wulf & Seizov, 2024); tiết lộ là việc nhà quảng cáo cung cấp dấu hiệu nhận biết nguồn tài trợ, quan hệ thương mại (Federal Trade Commission [FTC], 2015).'],
-      ['Từ giữa 2010s', 'Mở rộng sang công khai sự tham gia của mô hình học máy trong cá nhân hóa, phân phối quảng cáo (Hermann & Puntoni, 2025; Smith & Hutson, 2024; Amrollahi và cộng sự, 2026; Cui và cộng sự, 2025; Hartmann và cộng sự, 2025).'],
-      ['2023–2026', 'Gắn nhãn chủ động như "Nội dung do AI tạo ra" trên văn bản, hình ảnh, video ngắn (Baek và cộng sự, 2026; Do và cộng sự, 2026b; Singu và cộng sự, 2026; Wulf & Seizov, 2024). Nhãn vừa là thông tin kỹ thuật vừa là dấu hiệu minh bạch (Singu và cộng sự, 2026; Qadri và cộng sự, 2026), liên quan kiến thức thuyết phục (Do và cộng sự, 2026b; Israfilzade, 2026; Wang và cộng sự, 2026). Tác động hai chiều: tăng minh bạch, củng cố niềm tin (Babu và cộng sự, 2026; Chen và cộng sự, 2025; Salman và cộng sự, 2026) hoặc làm giảm cảm nhận tự nhiên, chân thực (Israfilzade, 2026; Qadri và cộng sự, 2026; Wang và cộng sự, 2026).']
-    ],
-    dinhNghia: 'Việc công khai thông tin về sự tham gia của công nghệ AI tạo sinh trong quá trình sản xuất video ngắn về môi trường thông qua nhãn thông báo trực quan, như "Nội dung do AI tạo ra" hoặc "Video do AI tạo ra", hiển thị rõ ràng trên màn hình. Hai trạng thái: (1) có tiết lộ AI và (2) không tiết lộ AI.',
-    keThua: 'Do và cộng sự (2026b); Qadri và cộng sự (2026); Wulf & Seizov (2024)'
-  },
-  {
-    id: 'niemtin', ten: 'Niềm tin vào thông điệp xanh', en: 'Green Message Trust (GMT)', ma: 'GMT1–GMT4',
-    vaiTro: 'Chủ thể (O) – biến trung gian duy nhất', sec: '2.4.2', lyThuyet: ['sor'],
-    giaiDoan: [
-      ['Green Trust (gốc)', 'Chen (2010): sự sẵn lòng dựa vào một sản phẩm, dịch vụ hoặc thương hiệu trên cơ sở kỳ vọng về độ tin cậy, lòng tốt và năng lực liên quan đến hiệu quả môi trường. Chen và Chang (2012) cho thấy vai trò của Green Trust trong hình thành ý định mua xanh.'],
-      ['Chuyển sang thông điệp', 'Israfilzade (2026) xét ảnh hưởng của tiết lộ nguồn nội dung và mức độ mạnh của tuyên bố môi trường đến cảm nhận tẩy xanh và niềm tin xanh của Gen Z; Pho Nguyen và cộng sự (2026) xét vai trò trung gian của niềm tin giữa tiết lộ AI và ý định mua tại Việt Nam.'],
-      ['Lưu ý', 'Li và cộng sự (2025) không thấy khác biệt niềm tin giữa hai khung khi nội dung tương đương, gợi ý tác động của khung lên niềm tin phụ thuộc điều kiện khác như mức minh bạch về nguồn gốc.']
-    ],
-    dinhNghia: 'Mức độ người xem tin tưởng vào tính đáng tin cậy và xác thực của thông điệp môi trường (đối tượng đánh giá là chính thông điệp trong video do AI tạo ra, không phải thương hiệu hay sản phẩm).',
-    keThua: 'Chen (2010); Chen & Chang (2012, 2013); Israfilzade (2026); Pho Nguyen và cộng sự (2026)',
-    canhBao: 'Đề cương chưa có mục khái niệm riêng (2.3.x) cho biến này; định nghĩa đang nằm ở 2.4.2 và 4.1. Bản 13/12 đã dùng "Niềm tin vào thông điệp xanh" trong H1–H4 nhưng nhiều chỗ khác vẫn ghi "Niềm tin xanh".'
   },
   {
     id: 'gvci', ten: 'Ý định đồng sáng tạo giá trị xanh', en: 'Green Value Co-Creation Intention (GVCI)', ma: 'GVCI1–GVCI5',
@@ -187,6 +164,29 @@ KL.khaiNiem = [
     keThua: 'Prahalad & Ramaswamy (2004); Vargo & Lusch (2004); Becerra và cộng sự (2023); Zhang và cộng sự (2025); Nguyen & Dinh (2026)'
   },
   {
+    id: 'genz', ten: 'Gen Z', en: 'Generation Z', ma: 'Khách thể khảo sát',
+    vaiTro: 'Đối tượng tiếp nhận (khách thể)', sec: '2.3.4', lyThuyet: ['sit'],
+    giaiDoan: [
+      ['Lý thuyết thế hệ', 'Thuyết Tập hợp Thế hệ (Mannheim, 1952); Howe và Strauss (1991, 2000), Twenge (2017): Gen Z (iGen, Centennials) nối tiếp Millennials, sinh giữa thập niên 1990 đến đầu 2010. Pew (Dimock, 2019): sinh 1997–2012; trưởng thành cùng Internet, thiết bị thông minh, mạng xã hội (Francis & Hoefel, 2018; Prensky, 2001; Twenge, 2017).'],
+      ['Thập niên 2020', 'Tiếp nhận thông tin qua hình ảnh, âm thanh; ít thời gian cho mỗi nội dung, đánh giá kỹ thông điệp áp đặt (Chan, 2027; Duong & Vo, 2025; Xiao và cộng sự, 2026). Quan tâm tiêu dùng có trách nhiệm (NielsenIQ, 2024; Ewe & Tjiptono, 2023; Mason và cộng sự, 2025), phản hồi khi thấy tẩy xanh (Do và cộng sự, 2026b; Israfilzade, 2026; Pho Nguyen và cộng sự, 2026; Nguyen-Viet, 2023).'],
+      ['2023–2026', 'Quan tâm việc nội dung có được thông báo là do AI tạo ra không và mức chân thực của thông điệp (Baek và cộng sự, 2026; Gu và cộng sự, 2026; Qadri và cộng sự, 2026; Singu và cộng sự, 2026; Wulf & Seizov, 2024).']
+    ],
+    dinhNghia: 'Gen Z là nhóm công chúng trẻ sinh trong khoảng thời gian từ năm 1997 đến năm 2008 tại TP.HCM, tương ứng với độ tuổi từ 18 đến 29 tại thời điểm nghiên cứu. Đây là nhóm trưởng thành trong môi trường công nghệ số, thường xuyên sử dụng các nền tảng mạng xã hội có định dạng video ngắn như TikTok, Facebook Reels và YouTube Shorts.',
+    keThua: 'Dimock (2019); Do và cộng sự (2026b); Duong & Vo (2025); Nguyen & Dinh (2026); NielsenIQ (2024); Nguyen & Tran (2025)',
+    canhBao: 'Người sinh đầu năm 1997 sẽ tròn 30 tuổi khi khảo sát chính thức (02/2027), nên cụm "18 đến 29 tuổi" cần xem lại (xem Rà soát).'
+  },
+  {
+    id: 'tietlo', ten: 'Sự tiết lộ AI', en: 'AI Disclosure', ma: 'Nhân tố thao túng 2 (có / không nhãn)',
+    vaiTro: 'Kích thích (S) + biến điều tiết S → O (H2)', sec: '2.3.5', lyThuyet: ['framing', 'sor'],
+    giaiDoan: [
+      ['Giai đoạn đầu', 'Bắt nguồn từ nghiên cứu về minh bạch trong truyền thông tiếp thị và cách người tiêu dùng nhận diện nội dung có mục đích thuyết phục (Friestad & Wright, 1994; Wulf & Seizov, 2024); tiết lộ là việc nhà quảng cáo cung cấp dấu hiệu nhận biết nguồn tài trợ, quan hệ thương mại (Federal Trade Commission [FTC], 2015).'],
+      ['Từ giữa 2010s', 'Mở rộng sang công khai sự tham gia của mô hình học máy trong cá nhân hóa, phân phối quảng cáo (Hermann & Puntoni, 2025; Smith & Hutson, 2024; Amrollahi và cộng sự, 2026; Cui và cộng sự, 2025; Hartmann và cộng sự, 2025).'],
+      ['2023–2026', 'Gắn nhãn chủ động như "Nội dung do AI tạo ra" trên văn bản, hình ảnh, video ngắn (Baek và cộng sự, 2026; Do và cộng sự, 2026b; Singu và cộng sự, 2026; Wulf & Seizov, 2024). Nhãn vừa là thông tin kỹ thuật vừa là dấu hiệu minh bạch (Singu và cộng sự, 2026; Qadri và cộng sự, 2026), liên quan kiến thức thuyết phục (Do và cộng sự, 2026b; Israfilzade, 2026; Wang và cộng sự, 2026). Tác động hai chiều: tăng minh bạch, củng cố niềm tin (Babu và cộng sự, 2026; Chen và cộng sự, 2025; Salman và cộng sự, 2026) hoặc làm giảm cảm nhận tự nhiên, chân thực (Israfilzade, 2026; Qadri và cộng sự, 2026; Wang và cộng sự, 2026).']
+    ],
+    dinhNghia: 'Việc công khai thông tin về sự tham gia của công nghệ trí tuệ nhân tạo tạo sinh trong quá trình sản xuất video ngắn về môi trường thông qua nhãn thông báo trực quan, chẳng hạn như "Nội dung do AI tạo ra" hoặc "Video do AI tạo ra", được hiển thị rõ ràng trên màn hình. Hai trạng thái: (1) Có tiết lộ AI và (2) Không tiết lộ AI.',
+    keThua: 'Do và cộng sự (2026b); Qadri và cộng sự (2026); Wulf & Seizov (2024)'
+  },
+  {
     id: 'gsi', ten: 'Bản sắc xanh cá nhân', en: 'Green Self-Identity (GSI)', ma: 'GSI1–GSI5',
     vaiTro: 'Biến điều tiết O → R (H4), được đo lường (không thao túng)', sec: '2.3.6', lyThuyet: ['sit'],
     giaiDoan: [
@@ -196,18 +196,6 @@ KL.khaiNiem = [
     ],
     dinhNghia: 'Mức độ người tiêu dùng trẻ thuộc Gen Z tự nhìn nhận bản thân như một cá nhân có trách nhiệm với môi trường, trong đó các giá trị sinh thái và hành vi bảo vệ môi trường trở thành một phần trong nhận thức về bản thân.',
     keThua: 'Whitmarsh & O\'Neill (2010); Van der Werff và cộng sự (2013a); Becerra và cộng sự (2023)'
-  },
-  {
-    id: 'genz', ten: 'Gen Z', en: 'Generation Z', ma: 'Khách thể khảo sát',
-    vaiTro: 'Đối tượng tiếp nhận (khách thể)', sec: '2.3.4', lyThuyet: ['sit'],
-    giaiDoan: [
-      ['Lý thuyết thế hệ', 'Thuyết Tập hợp Thế hệ (Mannheim, 1952); Howe và Strauss (1991, 2000), Twenge (2017): Gen Z (iGen, Centennials) nối tiếp Millennials, sinh giữa thập niên 1990 đến đầu 2010. Pew (Dimock, 2019): sinh 1997–2012; trưởng thành cùng Internet, thiết bị thông minh, mạng xã hội (Francis & Hoefel, 2018; Prensky, 2001; Twenge, 2017).'],
-      ['Thập niên 2020', 'Tiếp nhận thông tin qua hình ảnh, âm thanh; ít thời gian cho mỗi nội dung, đánh giá kỹ thông điệp áp đặt (Chan, 2027; Duong & Vo, 2025; Xiao và cộng sự, 2026). Quan tâm tiêu dùng có trách nhiệm (NielsenIQ, 2024; Ewe & Tjiptono, 2023; Mason và cộng sự, 2025), phản hồi khi thấy tẩy xanh (Do và cộng sự, 2026b; Israfilzade, 2026; Pho Nguyen và cộng sự, 2026; Nguyen-Viet, 2023).'],
-      ['2023–2026', 'Quan tâm việc nội dung có được thông báo là do AI tạo ra không và mức chân thực của thông điệp (Baek và cộng sự, 2026; Gu và cộng sự, 2026; Qadri và cộng sự, 2026; Singu và cộng sự, 2026; Wulf & Seizov, 2024).']
-    ],
-    dinhNghia: 'Nhóm công chúng trẻ sinh từ năm 1997 đến năm 2008, tương ứng độ tuổi 18–29 tại thời điểm nghiên cứu, trưởng thành trong môi trường số, thường xuyên dùng mạng xã hội có video ngắn (TikTok, Facebook Reels, YouTube Shorts), có mức quan tâm nhất định đến vấn đề môi trường.',
-    keThua: 'Dimock (2019); Do và cộng sự (2026b); Duong & Vo (2025); Nguyen & Dinh (2026); NielsenIQ (2024); Nguyen & Tran (2025)',
-    canhBao: 'Định nghĩa ghi "tại Việt Nam" trong khi phạm vi khảo sát là TP.HCM. Ngoài ra, người sinh đầu năm 1997 sẽ tròn 30 tuổi khi khảo sát chính thức (02/2027), nên "18–29 tuổi" cần xem lại.'
   }
 ];
 
@@ -262,7 +250,7 @@ KL.phuongPhap = [
     { id: 'pilot', ten: 'Khảo sát thử nghiệm (Pilot test)', en: 'Pilot study', sec: '5.2.5',
       la: 'Một thí nghiệm thu nhỏ trực tuyến dùng cùng công cụ, nền tảng và quy trình phân nhóm ngẫu nhiên như nghiên cứu chính thức; mục tiêu là tính khả thi và phát hiện vấn đề, không kiểm định giả thuyết (Julious, 2005; Hertzog, 2008; Whitehead và cộng sự, 2016).',
       cach: 'Đánh giá 4 mặt: (1) thao túng khung; (2) thao túng nhãn AI (Perdue & Summers, 1986); (3) chất lượng video: điểm dễ hiểu và chân thực > trung điểm thang đo, độ dài và chất lượng tương đương (Cohen, 1988; Lelo de Larrea, 2025); (4) độ tin cậy: Cronbach\'s Alpha ≥ 0,70, tương quan biến – tổng ≥ 0,30 (Nunnally & Bernstein, 1994; Hair, Black và cộng sự, 2019); nếu đủ mẫu thì EFA: KMO ≥ 0,50, Bartlett có ý nghĩa, phương sai trích > 50%, hệ số tải ≥ 0,50, không tải chéo (Hair, Black và cộng sự, 2019).',
-      apDung: '60–100 đáp viên Gen Z (15–25 người/điều kiện), có câu hỏi mở về chỗ khó hiểu, lỗi kỹ thuật, thời gian làm bài. Kiểm tra thao túng chủ yếu ở pilot để hạn chế đưa vào nghiên cứu chính thức (Aguinis & Bradley, 2014; Hauser và cộng sự, 2018).',
+      apDung: '60–100 đáp viên Gen Z (15–25 người/điều kiện), có câu hỏi mở về chỗ khó hiểu, lỗi kỹ thuật, thời gian làm bài. Câu hỏi kiểm tra thao túng dùng ở CẢ pilot và nghiên cứu chính thức, với vai trò khác nhau: ở pilot để xác định 4 video có tạo đúng khác biệt về Khung và nhãn AI không, từ đó chỉnh video trước khi chạy mẫu lớn (Hauser và cộng sự, 2018).',
       so: ['60–100 mẫu', 'α ≥ 0,70', 'Tương quan biến–tổng ≥ 0,30', 'KMO ≥ 0,50', 'Phương sai trích > 50%', 'Hệ số tải ≥ 0,50'],
       extra: 'Cronbach\'s Alpha đo mức các câu trong cùng một thang đo "nói cùng một chuyện". EFA (phân tích nhân tố khám phá) xem các câu có tự gom thành đúng các nhóm khái niệm dự kiến hay không. Lưu ý: "Hair, Black và cộng sự (2019)" chưa có trong danh mục tài liệu tham khảo (xem Rà soát).' }
   ]},
@@ -293,7 +281,7 @@ KL.phuongPhap = [
     { id: 'mc', ten: 'Kiểm tra hiệu quả thao túng', en: 'Manipulation check', sec: '5.3.6',
       la: 'Kiểm tra kích thích có tạo ra khác biệt nhận thức đúng như thiết kế trước khi kiểm định giả thuyết (Perdue & Summers, 1986; Lelo de Larrea, 2025).',
       cach: 'Khung: kiểm định t hai mẫu độc lập (nhóm Lợi ích vs Mất mát). Nhãn AI: Chi-bình phương (nhóm có nhãn vs không nhãn). So sánh thêm độ dễ hiểu, chân thực, chất lượng cảm nhận giữa 4 video.',
-      apDung: 'Bảo đảm khác biệt Niềm tin xanh đến từ khung và nhãn, không phải từ chất lượng trình bày video.',
+      apDung: 'Dùng ở cả hai giai đoạn: pilot (kiểm tra 4 video tạo đúng khác biệt, chỉnh trước khi chạy mẫu lớn; Hauser và cộng sự, 2018) và chính thức (xác nhận thao túng trên toàn mẫu, nhận diện đáp viên không chú ý video; Kane & Barabas, 2019). Vị trí: ngay sau phần đo Niềm tin vào thông điệp xanh, Bản sắc xanh cá nhân và Ý định đồng sáng tạo, không đặt ngay sau video và không để cuối bảng hỏi. Mục đích: bảo đảm khác biệt Niềm tin vào thông điệp xanh đến từ khung và nhãn, không phải từ chất lượng trình bày video.',
       so: ['t-test (khung)', 'χ² (nhãn AI)'] },
     { id: 'dolUong', ten: 'Đánh giá mô hình đo lường', en: 'Measurement model assessment', sec: '5.3.6',
       la: 'Đánh giá độ tin cậy, giá trị hội tụ và giá trị phân biệt của các khái niệm phản ánh trước khi kiểm định quan hệ.',
@@ -303,14 +291,14 @@ KL.phuongPhap = [
       extra: 'CR (độ tin cậy tổng hợp) giống Alpha nhưng cho phép mỗi câu có trọng số khác nhau. AVE là trung bình phần phương sai của các câu mà khái niệm giải thích được. HTMT so sánh tương quan giữa hai khái niệm với tương quan bên trong mỗi khái niệm: thấp nghĩa là hai khái niệm khác nhau thật.' },
     { id: 'anova', ten: 'Two-way ANOVA / ANCOVA (H1, H2)', en: 'Two-way analysis of variance', sec: '5.3.6',
       la: 'Phân tích phương sai hai yếu tố, phù hợp thiết kế 2x2 giữa các nhóm; ANCOVA khi cần thêm biến kiểm soát (Tabachnick và cộng sự, 2019).',
-      cach: 'H1 = hiệu ứng chính của Khung lên Niềm tin xanh; H2 = hiệu ứng tương tác Khung × Nhãn AI. Nếu tương tác có ý nghĩa: phân tích hiệu ứng đơn giản (simple effects) với hiệu chỉnh Bonferroni. Báo cáo partial eta squared theo quy ước Cohen (1988). Kiểm tra giả định bằng skewness, kurtosis, kiểm định Levene; nếu vi phạm dùng ước lượng vững hoặc kiểm định thay thế (Tabachnick và cộng sự, 2019).',
-      apDung: 'Biến phụ thuộc: điểm Niềm tin xanh; hai yếu tố: Khung (2 mức) và Nhãn AI (2 mức).',
+      cach: 'H1 = hiệu ứng chính của Khung lên Niềm tin vào thông điệp xanh; H2 = hiệu ứng tương tác Khung × Nhãn AI. Nếu tương tác có ý nghĩa: phân tích hiệu ứng đơn giản (simple effects) với hiệu chỉnh Bonferroni. Báo cáo partial eta squared theo quy ước Cohen (1988). Kiểm tra giả định bằng skewness, kurtosis, kiểm định Levene; nếu vi phạm dùng ước lượng vững hoặc kiểm định thay thế (Tabachnick và cộng sự, 2019).',
+      apDung: 'Biến phụ thuộc: điểm Niềm tin vào thông điệp xanh; hai yếu tố: Khung (2 mức) và Nhãn AI (2 mức).',
       so: ['H1: main effect', 'H2: interaction', 'Bonferroni', 'partial η²'],
       extra: 'Hiệu ứng tương tác nghĩa là "tác động của khung thay đổi tùy có nhãn hay không". Simple effects là so sánh Lợi ích vs Mất mát riêng trong nhóm có nhãn và riêng trong nhóm không nhãn.' },
     { id: 'plssem', ten: 'PLS-SEM và kiểm định điều tiết (H3, H4)', en: 'Partial least squares SEM; moderation', sec: '5.3.6',
       la: 'Mô hình cấu trúc tuyến tính bình phương tối thiểu riêng phần, phù hợp mô hình định hướng dự báo, nhiều khái niệm, có trung gian và điều tiết, không đòi hỏi nghiêm ngặt phân phối chuẩn đa biến (Hair và cộng sự, 2022; Sarstedt và cộng sự, 2022).',
       cach: 'Bootstrapping 5.000 mẫu; Khung và Nhãn AI đưa vào như biến ngoại sinh nhị phân. Đánh giá VIF < 3,3, R², f² (Cohen, 1988); có ý nghĩa khi t > 1,96 và p < 0,05 (hai phía). Điều tiết của GSI bằng phương pháp chỉ báo tích (product indicator); hiệu ứng gián tiếp có điều kiện qua khoảng tin cậy bootstrap (Hair và cộng sự, 2022). Kiểm tra độ vững bằng PROCESS, chuẩn hóa trung bình trước khi tạo biến tương tác (Hayes, 2018).',
-      apDung: 'H3: Niềm tin xanh → GVCI. H4: Niềm tin × Bản sắc xanh → GVCI. Đối chiếu kết quả PLS-SEM và PROCESS.',
+      apDung: 'H3: Niềm tin vào thông điệp xanh → GVCI. H4: Niềm tin vào thông điệp xanh × Bản sắc xanh cá nhân → GVCI. Đối chiếu kết quả PLS-SEM và PROCESS.',
       so: ['Bootstrap 5.000', 't > 1,96', 'p < 0,05', 'VIF < 3,3'],
       extra: 'Bootstrapping: lấy mẫu lặp lại có hoàn lại từ chính dữ liệu hàng nghìn lần để ước lượng sai số chuẩn, không cần giả định phân phối chuẩn. Chuẩn hóa trung bình (mean-centering) là trừ đi giá trị trung bình trước khi nhân hai biến để tạo biến tương tác.' }
   ]}

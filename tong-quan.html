@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="vi" xml:lang="vi"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Tổng quan đề tài (đề cương 13.12)</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1411);--ink:light-dark(#0f1f19,#e6eee9);--soft:light-dark(#4a5c54,#a9bab1);
+--deep:light-dark(#0c4634,#0a2e22);--deep2:light-dark(#0f5a43,#0f3b2c);--leaf:light-dark(#1d8a5a,#3cbf85);
+--mist:light-dark(#ecf5f0,#13211b);--line:light-dark(#d6e3dc,#24362e);--ai:#ff3d6e;--sun:#ffd23f;--card:light-dark(#fff,#111c17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0 0 .5em}
+h2{font-size:clamp(28px,3.6vw,44px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 1em}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--soft);max-width:68ch}
+.tag{display:inline-block;font-size:14px;font-weight:600;color:var(--leaf);margin-bottom:10px}
+.dark{background:var(--deep);color:#eef6f1}.dark .lead,.dark .soft{color:#bfd8cb}.dark .tag{color:var(--sun)}
+.mist{background:var(--mist)}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.dark .card{background:var(--deep2);border-color:#1f6b52;color:#eef6f1}
+.src{font-size:13px;color:var(--soft)}.dark .src{color:#9fc2b1}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--deep);border-bottom:1px solid #1f6b52}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px);white-space:nowrap}
+nav a{flex:none;color:#d6ebe0;text-decoration:none;font-size:14.5px;font-weight:500;padding:10px 12px;border-radius:999px}
+nav a:hover{background:#ffffff1a;color:#fff}
+.scroll{overflow-x:auto}
+
+/* hero */
+.hero{background:var(--deep);color:#f1f8f4;padding-top:clamp(28px,4vw,56px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(30px,4vw,50px);font-weight:800;line-height:1.08;letter-spacing:-.015em;margin-bottom:18px}
+.school{font-size:14.5px;color:#a8cdbb;margin-bottom:16px}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:15.5px;margin:22px 0 0;color:#d7ebe1}
+.meta b{color:#fff;font-weight:600}
+.sum{font-size:18px;color:#cfe5d9;max-width:60ch}
+@media(max-width:860px){.hero .in{grid-template-columns:1fr}}
+
+/* phone demo */
+.demo{display:flex;flex-direction:column;align-items:center;gap:16px}
+.phone{width:min(300px,78vw);aspect-ratio:9/18.5;border-radius:38px;background:#0a0f0d;padding:10px;box-shadow:0 30px 60px #00000055,inset 0 0 0 2px #2a3a33;position:relative}
+.screen{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;background:#000}
+.screen svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:80px;height:20px;border-radius:12px;background:#0a0f0d;z-index:3}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:#fff;z-index:2;background:linear-gradient(180deg,#0000 45%,#000a)}
+.cap{font-weight:800;font-size:clamp(16px,4.6vw,19px);line-height:1.2;text-shadow:0 2px 8px #0008;margin-bottom:8px}
+.acct{font-size:13.5px;font-weight:600}
+.desc{font-size:13px;opacity:.9}
+.cta{display:inline-block;margin-top:8px;background:#ffffffe6;color:#0f1f19;font-weight:700;font-size:13px;padding:6px 10px;border-radius:8px;align-self:flex-start}
+.ailab{position:absolute;top:38px;left:12px;z-index:3;background:var(--ai);color:#fff;font-size:13px;font-weight:700;padding:5px 10px;border-radius:6px;transition:opacity .25s}
+.rail{position:absolute;right:10px;bottom:120px;z-index:3;display:flex;flex-direction:column;gap:14px;align-items:center;color:#fff;font-size:12.5px;font-weight:600;text-align:center}
+.rail i{display:block;width:34px;height:34px;border-radius:50%;background:#ffffff2e;margin:0 auto 3px}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(360px,100%)}
+.seg{display:flex;background:#ffffff14;border-radius:12px;padding:4px;grid-column:span 2}
+.seg button{flex:1;min-height:44px;border:0;border-radius:9px;background:transparent;color:#d7ebe1;font-weight:600;font-size:15px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--deep)}
+.seg.ai button[aria-pressed=true]{background:var(--ai);color:#fff}
+.cond{font-size:15px;color:#d7ebe1;text-align:center}.cond b{color:var(--sun)}
+.note{font-size:13px;color:#9fc2b1;text-align:center;max-width:36ch}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:28px}
+.stat .n{font-size:clamp(38px,4.4vw,54px);font-weight:800;line-height:1;color:var(--leaf);margin-bottom:8px}
+.stat p{margin:0 0 6px}
+.gap{margin-top:28px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:12px;align-items:center;margin:10px 0;font-size:15px}
+.bar .t{height:22px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar .t span{display:block;height:100%;background:var(--leaf);border-radius:6px}
+.bar.hot .t span{background:var(--ai)}
+.bar b{text-align:right}
+@media(max-width:520px){.bar{grid-template-columns:1fr 3em}.bar .l{grid-column:span 2}}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0;margin-top:26px;border-top:4px solid var(--leaf)}
+.tl div{padding:18px 20px 0 0;position:relative}
+.tl div::before{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--leaf)}
+.tl .yr{font-weight:800;font-size:22px;color:var(--leaf);margin:8px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{font-size:13px;font-weight:600;background:var(--mist);border:1px solid var(--line);padding:3px 9px;border-radius:999px}
+
+/* objectives */
+.obj{counter-reset:o;display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.obj li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.obj li::before{counter-increment:o;content:counter(o);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--leaf);color:#fff;font-weight:800;font-size:18px}
+.scope{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:18px}
+.scope div{border-left:4px solid var(--leaf);padding:4px 0 4px 14px}
+.scope b{display:block;font-size:14px;color:var(--soft);font-weight:600}
+.scope span{font-size:17px;font-weight:700}
+
+/* gaps */
+.gapc .k{font-size:44px;font-weight:800;color:var(--sun);line-height:1;margin-bottom:10px}
+
+/* concepts */
+.cc h3{display:flex;gap:10px;align-items:center}
+.cc .en{font-size:13.5px;color:var(--soft);font-weight:500;display:block;margin:-6px 0 10px}
+.dot{flex:none;width:14px;height:14px;border-radius:4px}
+
+/* model */
+.model{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:22px}
+.model .scroll svg{display:block;width:100%;min-width:620px;height:auto}
+.hbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hbtn button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--leaf);background:transparent;color:var(--ink);font-weight:700}
+.hbtn button[aria-pressed=true]{background:var(--leaf);color:#fff}
+.hyp{margin-top:14px;padding:18px;border-radius:14px;background:var(--mist);min-height:120px}
+.hyp .h{font-weight:800;color:var(--leaf);font-size:18px;margin-bottom:6px}
+.hyp p{margin:0 0 8px}
+svg .bx{fill:var(--card);stroke:var(--ink);stroke-width:2}
+svg .bx.on{stroke:var(--leaf);stroke-width:4;fill:var(--mist)}
+svg .tx{fill:var(--ink);font:700 15px "Be Vietnam Pro",sans-serif;text-anchor:middle}
+svg .sm{fill:var(--ai);font:600 13px "Be Vietnam Pro",sans-serif;text-anchor:middle}
+svg .ar{stroke:var(--soft);stroke-width:2.5;fill:none}
+svg .ar.dash{stroke-dasharray:5 5}
+svg .ar.on{stroke:var(--leaf);stroke-width:5}
+svg .hl{fill:var(--ink);font:800 17px "Be Vietnam Pro",sans-serif;text-anchor:middle}
+svg .hl.on{fill:var(--leaf)}
+svg .sor{fill:var(--mist);stroke:var(--line)}
+svg .sorx{fill:var(--soft);font:700 14px "Be Vietnam Pro",sans-serif;text-anchor:middle}
+
+/* theories */
+.th .who{font-size:14px;color:var(--soft);margin:-4px 0 10px}
+.sor3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}
+.sor3 div{background:var(--mist);border-radius:10px;padding:10px;text-align:center;font-size:13.5px}
+.sor3 b{display:block;font-size:20px;color:var(--leaf)}
+
+/* 2x2 */
+.mx{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:20px;max-width:760px}
+.mx .h{font-weight:700;font-size:14.5px;display:grid;place-items:center;text-align:center;padding:8px;color:#cfe5d9}
+.mx .c{border-radius:14px;padding:16px;min-height:110px;background:var(--deep2);border:1px solid #1f6b52}
+.mx .c b{font-size:28px;font-weight:800;color:var(--sun);display:block;line-height:1}
+.mx .c span{font-size:14.5px}
+.mx .c.ai{box-shadow:inset 0 0 0 3px var(--ai)}
+.vh{writing-mode:vertical-rl;transform:rotate(180deg)}
+
+/* steps */
+.phase{margin-top:26px}
+.phase h3{font-size:22px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;counter-reset:s}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.steps div::before{counter-increment:s;content:"Bước " counter(s);display:block;font-size:13px;font-weight:700;color:var(--leaf);margin-bottom:4px}
+.steps .big{font-size:26px;font-weight:800;color:var(--ink);display:block;line-height:1.1;margin:4px 0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.flow span{background:var(--mist);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14.5px;font-weight:600}
+.flow span.k{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+.flow em{font-style:normal;color:var(--soft)}
+.tbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:14px;color:var(--soft);font-weight:600}
+.pw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;margin-top:16px}
+.pw div b{display:block;font-size:34px;font-weight:800;color:var(--leaf);line-height:1.05}
+
+
+/* Q&A */
+.qf{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 16px}
+.qf button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #1f6b52;background:transparent;color:#d7ebe1;font-weight:600;font-size:15px}
+.qf button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#0f1f19}
+.qa{display:grid;gap:10px}
+.qa details{background:var(--deep2);border:1px solid #1f6b52;border-radius:14px}
+.qa summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;font-weight:700;font-size:17px;line-height:1.35;color:#fff}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .no{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#ffffff1a;color:var(--sun);font-weight:800;font-size:15px}
+.qa summary .ch{font-size:13px;font-weight:600;color:#9fc2b1;white-space:nowrap}
+.qa details[open] summary .no{background:var(--sun);color:#0f1f19}
+.qa .ans{padding:0 18px 18px 72px;color:#e3f0e9}
+.qa .ans p{margin:0 0 10px}
+.qa .ref{font-size:13.5px;color:#9fc2b1}
+.qa .tip{border-left:3px solid var(--ai);padding-left:12px;font-size:15px;color:#ffd0dc}
+@media(max-width:600px){.qa .ans{padding:0 16px 16px}.qa summary{grid-template-columns:40px minmax(0,1fr)}.qa summary .ch{display:none}}
+
+/* significance */
+.sig li{margin-bottom:10px}
+.sig{padding-left:20px;margin:0}
+footer{background:var(--deep);color:#bfd8cb;font-size:14.5px}
+footer b{color:#fff}
+
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+
+<style>
+.tq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;margin-top:20px}
+.tqc{border-top:5px solid var(--leaf,#1d8a5a)}.tqc.trong{border-top-color:var(--ai,#ff3d6e)}
+.tqh{display:flex;gap:12px;align-items:flex-start}.tqh .ico{font-size:28px;line-height:1;flex:0 0 36px;width:36px}
+.tqs{font-size:13px;font-weight:700;color:#5b6b64;letter-spacing:.3px}.tqs a{color:inherit}
+.tqc h3{margin:2px 0 8px;font-size:18px}.tqc ul{margin:0;padding-left:18px;font-size:15px}.tqc li{margin:6px 0}
+.tqk{margin-top:10px;padding:10px 12px;border-radius:10px;background:#f6faf8;font-size:14.5px}
+.tq-sw{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.tq-sw button{border:1px solid #cfe0d7;background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
+.tq-sw button[aria-pressed=true]{background:#0c4634;color:#fff;border-color:#0c4634}
+.secn{font-size:12.5px;font-weight:700;margin-bottom:4px}.secn a{color:#5b6b64}
+#msvg .sm.red{fill:#d9363e;font-weight:700}
+a.go{display:inline-block;background:#ffd23f;color:#0f1f19;font-weight:800;padding:10px 18px;border-radius:999px;text-decoration:none;margin:6px 6px 0 0}
+</style>
+<script>(function(){function send(){try{parent.postMessage({klH:document.documentElement.scrollHeight},'*')}catch(e){}}addEventListener('load',send);addEventListener('resize',send);new ResizeObserver(send).observe(document.documentElement);
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a||a.target==='_top')return;var el=document.querySelector(a.getAttribute('href'));if(el&&parent!==window){e.preventDefault();parent.postMessage({klScroll:el.getBoundingClientRect().top+scrollY},'*')}});})();</script>
+</head>
+
+<body>
+
+
+
+
+
+<!--
+  NỘI DUNG TRANG WEB KHÓA LUẬN
+  Muốn sửa chữ: bấm Ctrl+F, gõ đoạn chữ cần sửa, rồi sửa trực tiếp bên dưới.
+  Chỉ sửa phần chữ nằm giữa các thẻ, đừng xóa các dấu < > nhé.
+  Sửa xong bấm nút Render ở phía trên.
+-->
+<header class="hero band">
+ <div class="in">
+  <div>
+   <div class="school">Trường Đại học Văn Lang · Khoa Quan hệ Công chúng – Truyền thông · Đề cương khóa luận tốt nghiệp</div>
+   <h1>Thông điệp môi trường trong video ngắn do AI tạo sinh thúc đẩy ý định đồng sáng tạo giá trị xanh của Gen Z tại TP. Hồ Chí Minh</h1>
+   <p class="sum">Cùng một video về môi trường, nói theo kiểu “được gì” hay “mất gì”, có gắn nhãn “Nội dung do AI tạo ra” hay không, liệu có khiến Gen Z tin hơn và muốn chia sẻ, bình luận, tự làm nội dung xanh hơn không? Đề tài kiểm chứng điều đó bằng một thí nghiệm 2x2.</p>
+   <div class="meta">
+    <span>Sinh viên</span><b>Cao Lâm Ngọc Hân · 2373201040384</b>
+    <span>Ngành</span><b>Truyền thông Đa phương tiện</b>
+    <span>GV hướng dẫn</span><b>ThS. Trần Ngọc Anh Vũ</b>
+    <span>Năm</span><b>2026</b>
+   </div>
+  </div>
+  <div class="demo" aria-label="Mô phỏng bốn điều kiện thí nghiệm">
+   <div class="phone">
+    <div class="screen">
+     <div class="notch"></div>
+     <svg class="scene" id="scene" viewbox="0 0 280 560" preserveaspectratio="xMidYMid slice" aria-hidden="true"></svg>
+     <div class="ailab" id="ailab">Nội dung do AI tạo ra</div>
+     <div class="rail"><div><i></i>12,4K</div><div><i></i>860</div><div><i></i>Chia sẻ</div></div>
+     <div class="ov">
+      <div class="cap" id="cap"></div>
+      <div class="acct">@songxanhmoingay</div>
+      <div class="desc" id="desc"></div>
+      <div class="cta">Mang túi vải khi đi chợ</div>
+     </div>
+    </div>
+   </div>
+   <div class="ctl">
+    <div class="seg" role="group" aria-label="Khung thông điệp">
+     <button id="bG" aria-pressed="true">Khung Lợi ích</button>
+     <button id="bL" aria-pressed="false">Khung Mất mát</button>
+    </div>
+    <div class="seg ai" role="group" aria-label="Sự tiết lộ AI">
+     <button id="bA" aria-pressed="true">Có nhãn AI</button>
+     <button id="bN" aria-pressed="false">Không nhãn AI</button>
+    </div>
+   </div>
+   <div class="cond" id="cond"></div>
+   <div class="note">Minh họa do trang này vẽ, không phải video thí nghiệm. Chủ đề rác thải nhựa dùng một lần mới là dự kiến, tài khoản là giả định. <a href="#xem-video" style="color:inherit;font-weight:700">Xem 4 video minh họa ↓</a></div>
+  </div>
+ </div>
+</header>
+
+<nav aria-label="Mục lục"><div class="scroll">
+ <a href="#boi-canh">Lý do chọn đề tài</a><a href="#muc-tieu">Mục tiêu</a><a href="#tong-quan-nc">Tổng quan NC</a><a href="#khoang-trong">Khoảng trống</a><a href="#khai-niem">Khái niệm</a><a href="#ly-thuyet">Lý thuyết</a><a href="#mo-hinh">Mô hình &amp; giả thuyết</a><a href="#phuong-phap">Phương pháp</a><a href="#y-nghia">Ý nghĩa</a><a href="#phan-bien">Ôn tập</a>
+</div></nav>
+
+<section class="band" id="boi-canh">
+ <div class="in">
+  <span class="tag">Mục 1.1 · Bối cảnh thực tiễn</span>
+  <h2>Video ngắn và AI đang lên ngôi, nhưng niềm tin thì chưa theo kịp</h2>
+  <p class="lead">GenAI giúp làm video môi trường nhanh, rẻ và bắt mắt. Nhưng cũng chính khả năng tạo hình ảnh chân thực với chi phí thấp khiến người xem khó phân biệt thật – giả, giữa lúc tẩy xanh (greenwashing) vẫn phổ biến. Vì vậy niềm tin vào thông điệp xanh trở thành điều kiện then chốt để thông điệp chuyển thành hành động của người trẻ.</p>
+  <div class="stats" id="stats"></div>
+
+  <div class="grid g2 gap">
+   <div class="card">
+    <h3>Khoảng cách giữa dùng AI và tin AI</h3>
+    <p class="src">Khảo sát hơn 48.000 người tại 47 quốc gia (Gillespie và cộng sự, 2025)</p>
+    <div id="trust"></div>
+   </div>
+   <div class="card">
+    <h3>Gen Z quan tâm môi trường, nhưng chưa chắc hành động</h3>
+    <p>73% Gen Z Việt Nam đánh giá vấn đề môi trường là quan trọng hoặc rất quan trọng, nhưng lại ít sẵn sàng tái chế hay trả giá cao hơn cho sản phẩm xanh so với các nhóm tuổi khác (Decision Lab, 2022).</p>
+    <p>Chia sẻ, bình luận, tạo nội dung trực tuyến ít tốn kém hơn, nên có thể là kênh thu hẹp khoảng cách thái độ – hành vi. Hiệu quả của kênh này vẫn cần kiểm chứng.</p>
+   </div>
+  </div>
+
+  <div class="card gap" style="border-left:6px solid var(--ai)">
+   <h3>Minh bạch AI đã thành yêu cầu pháp lý</h3>
+   <p style="margin:0">Luật Trí tuệ nhân tạo (Luật số 134/2025/QH15), thông qua ngày 10/12/2025, hiệu lực từ 01/3/2026, quy định âm thanh, hình ảnh, video do AI tạo ra phải có dấu hiệu nhận diện phù hợp. Trên thế giới, TikTok gắn nhãn tự động bằng Content Credentials (C2PA) từ 2024, và Đạo luật AI của EU đặt nghĩa vụ minh bạch cho nội dung tổng hợp.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band mist">
+ <div class="in">
+  <span class="tag">Mục 1.2 · Bối cảnh lý luận</span>
+  <h2>Hướng nghiên cứu đã đi từ “người nhận tin” đến “người cùng tạo giá trị”</h2>
+  <div class="tl" id="tl"></div>
+ </div>
+</section>
+
+<section class="band" id="muc-tieu">
+ <div class="in grid g2" style="gap:clamp(24px,4vw,56px)">
+  <div>
+   <span class="tag">Mục 3.1 – 3.3 · Mục tiêu, câu hỏi, phạm vi</span>
+   <h2>Đề tài muốn trả lời điều gì?</h2>
+   <p class="lead"><b style="color:var(--ink)">Mục tiêu chung:</b> nghiên cứu tác động của video ngắn do AI tạo sinh về thông điệp môi trường đến ý định đồng sáng tạo giá trị xanh của Gen Z, từ đó đề xuất giải pháp giúp doanh nghiệp, thương hiệu xanh và tổ chức môi trường làm video AI phù hợp hơn, củng cố niềm tin và khuyến khích người trẻ tham gia.</p>
+   <div class="scope">
+    <div><b>Thời gian</b><span>10/2026 – 04/2027</span></div>
+    <div><b>Không gian</b><span>TP. Hồ Chí Minh</span></div>
+    <div><b>Khách thể</b><span>Gen Z sinh 1997–2008, dùng mạng xã hội</span></div>
+    <div><b>Phương pháp</b><span>Thí nghiệm định lượng 2x2</span></div>
+   </div>
+  </div>
+  <ol class="obj" id="obj"></ol>
+ </div>
+</section>
+
+<section class="band mist" id="tong-quan-nc">
+ <div class="in">
+  <span class="tag">Mục 2.1 · Lược khảo các nghiên cứu liên quan</span>
+  <h2>Tổng quan nghiên cứu theo từng nhóm chủ đề</h2>
+  <p class="lead">Đề cương chia phần tổng quan thành 5 nhóm chủ đề: 3 nhóm nghiên cứu ngoài nước và 2 nhóm nghiên cứu trong nước. Mỗi thẻ dưới đây tóm tắt ý chính của nhóm, giữ nguyên trích dẫn như trong bài. Bấm vào số mục để mở đúng đoạn trong đề cương.</p>
+  <div class="tq-sw" role="group" aria-label="Lọc nhóm"><button data-g="all" aria-pressed="true">Cả 5 nhóm</button><button data-g="ngoai" aria-pressed="false">Ngoài nước (2.1.1)</button><button data-g="trong" aria-pressed="false">Trong nước (2.1.2)</button></div>
+  <div class="tq" id="tq"></div>
+ </div>
+</section>
+
+<section class="band dark" id="khoang-trong">
+ <div class="in">
+  <span class="tag">Mục 2.2 · Khoảng trống nghiên cứu</span>
+  <h2>Ba khoảng trống mà đề tài lấp vào</h2>
+  <p class="lead">Tổng quan ngoài nước đi qua ba mảng (video AI và tiết lộ AI, niềm tin xanh, đồng sáng tạo giá trị xanh và bản sắc xanh); trong nước đi qua hai mảng (bối cảnh dùng AI tạo sinh tại Việt Nam, truyền thông môi trường và hành vi sống xanh của Gen Z). Kết quả còn phân tán, và còn ba chỗ trống (mục 2.2):</p>
+  <div class="grid g3" id="gaps" style="margin-top:22px"></div>
+ </div>
+</section>
+
+<section class="band" id="khai-niem">
+ <div class="in">
+  <span class="tag">Mục 2.3 · Các khái niệm</span>
+  <h2>Hiểu nhanh các khái niệm chính</h2>
+  <div class="grid g3" id="concepts" style="margin-top:22px"></div>
+ </div>
+</section>
+
+<section class="band mist" id="ly-thuyet">
+ <div class="in">
+  <span class="tag">Mục 2.4 · Lý thuyết nền tảng</span>
+  <h2>Ba lý thuyết, mỗi cái giữ một vai</h2>
+  <div class="grid g3" style="margin-top:22px">
+   <div class="card th">
+    <h3>Mô hình S-O-R</h3><div class="who">Mehrabian &amp; Russell, 1974 · khung tổng thể</div>
+    <div class="sor3"><div><b>S</b>4 video (khung × nhãn AI)</div><div><b>O</b>Niềm tin vào thông điệp xanh</div><div><b>R</b>Ý định đồng sáng tạo</div></div>
+    <p>Kích thích bên ngoài không trực tiếp dẫn đến hành vi mà đi qua trạng thái bên trong của người xem. Điểm mới: đề tài thao túng trực tiếp thành tố S bằng thí nghiệm, thay vì đo cảm nhận qua khảo sát một thời điểm.</p>
+   </div>
+   <div class="card th">
+    <h3>Lý thuyết Đóng khung</h3><div class="who">Entman, 1993 · gắn với Thuyết Triển vọng (Kahneman &amp; Tversky, 1979)</div>
+    <p>Đóng khung là chọn và nhấn mạnh một số khía cạnh của thực tại để định hướng cách công chúng hiểu vấn đề.</p>
+    <p><b>Khung Lợi ích</b> nhấn mạnh kết quả tích cực, khơi gợi hy vọng, tự hào. <b>Khung Mất mát</b> nhấn mạnh hậu quả tiêu cực, khơi gợi lo âu, tội lỗi, sợ hãi. Nhãn AI cũng được xem là một dấu hiệu đóng khung về nguồn gốc nội dung.</p>
+   </div>
+   <div class="card th">
+    <h3>Thuyết Bản sắc xã hội</h3><div class="who">Tajfel &amp; Turner, 1979, 1986 · bổ trợ nhánh O → R</div>
+    <p>Con người có xu hướng hành động nhất quán với bản sắc mà họ coi trọng và nhóm mà họ thấy mình thuộc về.</p>
+    <p>Vì vậy người tự xem mình là “người sống xanh” dễ biến niềm tin thành hành động chia sẻ, đóng góp hơn, để thể hiện và giữ hình ảnh đó trước cộng đồng mạng.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="mo-hinh">
+ <div class="in">
+  <span class="tag">Mục 4 · Mô hình và giả thuyết</span>
+  <h2>Mô hình nghiên cứu: bấm vào từng giả thuyết để xem</h2>
+  <div class="model">
+   <div class="scroll">
+    <svg id="msvg" viewbox="0 0 900 470" role="img" aria-label="Mô hình nghiên cứu với bốn giả thuyết H1 đến H4 (đề cương 13.12)">
+     <defs><marker id="m" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"></path></marker></defs>
+     <rect class="sor" x="10" y="424" width="880" height="36" rx="18"></rect>
+     <text class="sorx" x="135" y="447">Kích thích (S)</text><text class="sorx" x="470" y="447">Chủ thể (O)</text><text class="sorx" x="785" y="447">Phản hồi (R)</text>
+     <rect class="bx" id="bxA" x="180" y="12" width="250" height="74" rx="12"></rect>
+     <text class="tx" x="305" y="44">Sự Tiết Lộ AI</text><text class="sm red" x="305" y="68">Có tiết lộ vs. Không tiết lộ</text>
+     <text class="tx" x="135" y="132" style="font-weight:700">Video ngắn</text><text class="tx" x="135" y="152" style="font-weight:700">do AI tạo sinh</text>
+     <rect class="bx" id="bxF" x="10" y="165" width="250" height="90" rx="12"></rect>
+     <text class="tx" x="135" y="194">Khung Thông Điệp</text><text class="tx" x="135" y="216">Môi Trường</text><text class="sm red" x="135" y="241">Khung Lợi ích vs. Khung Mất mát</text>
+     <rect class="bx" id="bxT" x="370" y="170" width="200" height="80" rx="12"></rect>
+     <text class="tx" x="470" y="205">Niềm Tin Vào</text><text class="tx" x="470" y="228">Thông Điệp Xanh</text>
+     <rect class="bx" id="bxI" x="680" y="165" width="210" height="90" rx="12"></rect>
+     <text class="tx" x="785" y="205">Ý Định Đồng Sáng Tạo</text><text class="tx" x="785" y="228">Giá Trị Xanh</text>
+     <rect class="bx" id="bxG" x="520" y="330" width="210" height="64" rx="12"></rect>
+     <text class="tx" x="625" y="367">Bản Sắc Xanh Cá Nhân</text>
+     <g style="color:var(--soft)" id="arrows">
+      <line class="ar" id="a1" x1="260" y1="210" x2="366" y2="210" marker-end="url(#m)"></line>
+      <line class="ar dash" id="a2" x1="305" y1="86" x2="305" y2="205" marker-end="url(#m)"></line>
+      <line class="ar" id="a3" x1="570" y1="210" x2="676" y2="210" marker-end="url(#m)"></line>
+      <line class="ar dash" id="a4" x1="625" y1="330" x2="625" y2="215" marker-end="url(#m)"></line>
+     </g>
+     <text class="hl" id="t1" x="300" y="240">H1</text>
+     <text class="hl" id="t2" x="333" y="145">H2</text>
+     <text class="hl" id="t3" x="625" y="196">H3</text>
+     <text class="hl" id="t4" x="655" y="290">H4</text>
+    </svg>
+   </div>
+   <div class="hbtn" id="hbtn"></div>
+   <div class="hyp" id="hyp" aria-live="polite"></div>
+  </div>
+  <p class="src" style="margin-top:10px">Đường liền: tác động trực tiếp. Đường đứt: vai trò điều tiết. Vẽ lại theo hình mô hình ở mục 4.1 của đề cương 13.12 (tác giả đề xuất).</p>
+ </div>
+</section>
+
+<section class="band dark" id="phuong-phap">
+ <div class="in">
+  <span class="tag">Mục 5.1 · Thiết kế thí nghiệm</span>
+  <h2>Thí nghiệm giữa các nhóm 2x2, mỗi người chỉ xem một video</h2>
+  <p class="lead">Định lượng, thí nghiệm dựa trên kịch bản (scenario-based), trong một nghiên cứu duy nhất. Bốn video giống hệt nhau về số liệu nền, cấu trúc ba phần (mở đầu, thông tin, kêu gọi hành động), giọng đọc AI, nhạc nền, phong cách hình ảnh, giao diện và lượt tương tác hiển thị. Chỉ khác ở hai nhân tố được thao túng.</p>
+  <div class="mx">
+   <div></div><div class="h">Khung Lợi ích</div><div class="h">Khung Mất mát</div>
+   <div class="h vh">Có nhãn AI</div>
+   <div class="c ai"><b>C1</b><span>Lợi ích, hiện dòng “Nội dung do AI tạo ra” trên giao diện và phần chú thích</span></div>
+   <div class="c ai"><b>C3</b><span>Mất mát, có nhãn AI</span></div>
+   <div class="h vh">Không nhãn</div>
+   <div class="c"><b>C2</b><span>Lợi ích, không hiển thị thông tin AI</span></div>
+   <div class="c"><b>C4</b><span>Mất mát, không nhãn AI</span></div>
+  </div>
+  <p class="soft" style="margin-top:14px;font-size:15px">Video 15–60 giây, khung dọc, mô phỏng TikTok, Reels, Shorts. Hình ảnh, âm thanh, giọng đọc đều do AI tạo; số liệu môi trường lấy từ nguồn chính thức; tên tổ chức và tài khoản là giả định để tránh ảnh hưởng thương hiệu. Bản sắc xanh cá nhân được đo, không thao túng.</p>
+  <style>
+  .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;margin-top:22px;max-width:960px}
+  .vids figure{margin:0;background:var(--deep2);border:1px solid #1f6b52;border-radius:14px;padding:10px}
+  .vids figure.ai{box-shadow:inset 0 0 0 3px var(--ai)}
+  .vids video{display:block;width:100%;aspect-ratio:9/16;border-radius:10px;background:#000}
+  .vids figcaption{font-size:14px;margin-top:8px;color:#d7ebe1;line-height:1.4}
+  .vids figcaption b{color:var(--sun);font-size:18px;margin-right:4px}
+  </style>
+  <h3 id="xem-video" style="margin-top:34px;font-size:22px;color:#fff">Xem thử bốn video minh họa</h3>
+  <p class="soft" style="font-size:15px;max-width:760px">Bấm vào từng video để xem. Cả bốn cùng chủ đề túi nhựa dùng một lần, cùng số liệu, bố cục ba phần, giọng đọc và giao diện. Khung Lợi ích dùng lời và nhạc nền vui tươi, Khung Mất mát dùng lời và nhạc nền trầm, cảnh báo; nhãn “Nội dung do AI tạo ra” chỉ có ở C1 và C3. Nhớ bật tiếng để nghe giọng đọc.</p>
+  <div class="vids">
+   <figure class="ai"><video controls playsinline preload="metadata" src="videos/c1-loi-ich-co-nhan-ai.mp4?v=2"></video><figcaption><b>C1</b>Khung Lợi ích, có nhãn AI</figcaption></figure>
+   <figure><video controls playsinline preload="metadata" src="videos/c2-loi-ich-khong-nhan.mp4?v=2"></video><figcaption><b>C2</b>Khung Lợi ích, không nhãn AI</figcaption></figure>
+   <figure class="ai"><video controls playsinline preload="metadata" src="videos/c3-mat-mat-co-nhan-ai.mp4?v=2"></video><figcaption><b>C3</b>Khung Mất mát, có nhãn AI</figcaption></figure>
+   <figure><video controls playsinline preload="metadata" src="videos/c4-mat-mat-khong-nhan.mp4?v=2"></video><figcaption><b>C4</b>Khung Mất mát, không nhãn AI</figcaption></figure>
+  </div>
+  <p class="soft" style="margin-top:12px;font-size:13.5px">Bản minh họa dựng bằng code để hội đồng hình dung các điều kiện, không phải video thí nghiệm chính thức. Giọng đọc là giọng tổng hợp miễn phí (Piper, bộ giọng VIVOS); video thật sẽ dùng giọng đọc AI chất lượng cao hơn. Tài khoản @songxanhmoingay là giả định; số liệu rác nhựa ra biển theo Jambeck và cộng sự (2015).</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <span class="tag">Mục 5.1.2 – 5.3 · Quy trình</span>
+  <h2>Hai giai đoạn: hoàn thiện công cụ, rồi thí nghiệm thật</h2>
+
+  <div class="phase">
+   <h3>Giai đoạn sơ bộ</h3>
+   <div class="steps">
+    <div><b>Xây thang đo</b><span class="big">Likert 5 mức</span>Kế thừa thang đo quốc tế, dịch ngược độc lập (Brislin, 1970).</div>
+    <div><b>Làm 4 video AI</b><span class="big">4 kịch bản</span>Chủ đề dự kiến: rác thải nhựa dùng một lần, chốt sau góp ý chuyên gia.</div>
+    <div><b>Phỏng vấn chuyên gia</b><span class="big">6–8 người</span>Học thuật, truyền thông xanh, nội dung ngắn/AI. 45–60 phút, chấm phù hợp 1–4, tính chỉ số giá trị nội dung.</div>
+    <div><b>Thảo luận nhóm Gen Z</b><span class="big">3 nhóm × 5–7</span>60–90 phút, đảo thứ tự video, kiểm tra độ dễ hiểu và cách diễn đạt; dừng khi bão hòa.</div>
+    <div><b>Khảo sát thử (pilot)</b><span class="big">60–100 người</span>Kiểm tra thao túng (để chỉnh video trước khi chạy mẫu lớn), chất lượng video, Cronbach’s Alpha ≥ 0,70, tương quan biến – tổng ≥ 0,30, EFA nếu đủ mẫu.</div>
+   </div>
+  </div>
+
+  <div class="phase">
+   <h3>Giai đoạn chính thức</h3>
+   <div class="pw">
+    <div><b>≥ 250</b>quan sát hợp lệ, khoảng 60–63 người mỗi điều kiện</div>
+    <div><b>0,81–0,88</b>công suất thống kê (G*Power, two-way ANOVA, f = 0,18–0,20, α = 0,05)</div>
+    <div><b>~3 tuần</b>thu thập trực tuyến qua link và mã QR</div>
+    <div><b>Phi xác suất</b>thuận tiện kết hợp phát triển mầm (snowball)</div>
+   </div>
+   <p style="margin-top:20px"><b>Hành trình của một đáp viên</b></p>
+   <div class="flow">
+    <span>Đồng thuận</span><em>→</em><span>Sàng lọc</span><em>→</em><span class="k">Phân ngẫu nhiên vào C1–C4</span><em>→</em><span>Xem hết video</span><em>→</em><span>Niềm tin vào thông điệp xanh</span><em>→</em><span>Bản sắc xanh cá nhân</span><em>→</em><span>Ý định đồng sáng tạo giá trị xanh</span><em>→</em><span class="k">Kiểm tra thao túng, đánh giá video</span><em>→</em><span>Nhân khẩu học</span><em>→</em><span>Giải thích tính giả định</span>
+   </div>
+   <p class="src" style="margin-top:12px">Ba điều kiện sàng lọc: sinh 1997–2008 và đủ 18 tuổi; thường xuyên dùng ít nhất một mạng xã hội (TikTok, Facebook, Instagram, YouTube); từng tiếp xúc nội dung môi trường hoặc lối sống xanh trên mạng. Người đã dự thảo luận nhóm hoặc pilot bị loại. Câu kiểm tra thao túng dùng ở <b>cả khảo sát thử nghiệm và nghiên cứu chính thức</b>: ở pilot để kiểm tra 4 video tạo đúng khác biệt (Hauser và cộng sự, 2018), ở nghiên cứu chính thức để xác nhận thao túng trên toàn mẫu và nhận diện người không chú ý (Kane &amp; Barabas, 2019). Câu này đặt ngay sau phần đo các biến chính, không đặt ngay sau video và không để cuối bảng hỏi. Có câu kiểm tra mức độ chú ý xen giữa các câu thang đo, ghi thời gian hoàn thành, kiểm tra sai lệch phương pháp chung bằng VIF toàn phần.</p>
+  </div>
+
+  <div class="phase">
+   <h3>Phân tích dữ liệu</h3>
+   
+<table class="tbl stack caption-top">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Bước</th>
+<th data-quarto-table-cell-role="th">Kỹ thuật</th>
+<th data-quarto-table-cell-role="th">Ngưỡng / ghi chú</th>
+</tr>
+</thead>
+<tbody id="ana">
+</tbody>
+</table>
+
+   <p class="src" style="margin-top:8px">Phần mềm: SPSS, SmartPLS, PROCESS (Hayes, 2018). Mức ý nghĩa 0,05.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band mist" id="y-nghia">
+ <div class="in grid g2" style="gap:clamp(24px,4vw,56px)">
+  <div>
+   <span class="tag">Mục 1.3.1 · Ý nghĩa thực tiễn</span>
+   <h2>Ai được lợi từ kết quả?</h2>
+   <ul class="sig">
+    <li><b>Người làm truyền thông:</b> chọn Khung Lợi ích hay Mất mát dựa trên bằng chứng thay vì cảm tính; dùng AI như công cụ hỗ trợ, có con người sáng tạo và kiểm duyệt.</li>
+    <li><b>Doanh nghiệp, thương hiệu:</b> biết nhãn AI làm tăng hay giảm hiệu quả từng khung để gắn nhãn đúng quy định mà không mất niềm tin; không dùng AI để che giấu hay phóng đại thành tích môi trường.</li>
+    <li><b>Tổ chức môi trường:</b> chuyển Gen Z từ người xem sang người cùng tạo giá trị; điều chỉnh chiến dịch theo mức bản sắc xanh của từng nhóm.</li>
+    <li><b>Cơ quan quản lý:</b> thêm căn cứ cho quy định, hướng dẫn công khai nội dung AI và hạn chế tuyên bố môi trường thiếu căn cứ.</li>
+   </ul>
+  </div>
+  <div>
+   <span class="tag">Mục 1.3.2 · Ý nghĩa khoa học</span>
+   <h2>Đóng góp cho lý thuyết</h2>
+   <ul class="sig">
+    <li>Mở rộng <b>S-O-R</b>: kích thích là cách xây dựng thông điệp được thao túng trong thí nghiệm có kiểm soát.</li>
+    <li>Mở rộng <b>Thuyết Đóng khung</b> sang nội dung do AI tạo ra, trên cùng một định dạng video ngắn.</li>
+    <li>Làm rõ vai trò điều tiết của <b>tiết lộ AI</b>, vốn đang cho kết quả trái chiều.</li>
+    <li>Dùng <b>Thuyết Bản sắc xã hội</b> giải thích khi nào niềm tin chuyển thành ý định đồng sáng tạo, thay vì chỉ ý định mua.</li>
+    <li>Bổ sung bằng chứng thí nghiệm từ một nền kinh tế đang phát triển là Việt Nam.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band dark" id="phan-bien">
+ <div class="in">
+  <span class="tag">Chuẩn bị bảo vệ</span>
+  <h2>Ôn tập và luyện phản biện</h2>
+  <p class="lead">Câu hỏi phản biện, flashcard và bài kiểm tra theo từng phần đã chuyển sang mục Ôn tập để luôn cập nhật theo đề cương mới nhất.</p>
+  <p><a class="go" href="index.html#/on-tap" target="_top">Mở mục Ôn tập →</a> &nbsp; <a class="go" href="index.html#/on-tap?xem=kiem-tra" target="_top">Làm bài kiểm tra →</a></p>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="in">
+  <p><b>Đề cương khóa luận tốt nghiệp</b> · Cao Lâm Ngọc Hân · GVHD: ThS. Trần Ngọc Anh Vũ · Khoa Quan hệ Công chúng – Truyền thông, Trường Đại học Văn Lang · TP. Hồ Chí Minh, 2026</p>
+  <p style="margin:0">Số liệu và trích dẫn lấy từ đề cương chính thức bản 13.12. Trang mang tính trình bày, không thay thế bản đề cương.</p>
+ </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+
+/* demo phone */
+let gain=true, lab=true;
+const scenes={
+ g:`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ec8f0"/><stop offset="1" stop-color="#c9f0ff"/></linearGradient><linearGradient id="se" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1fb5c9"/><stop offset="1" stop-color="#0b6f8c"/></linearGradient></defs>
+ <rect width="280" height="560" fill="url(#sk)"/><circle cx="210" cy="110" r="42" fill="#ffd23f"/><circle cx="210" cy="110" r="58" fill="#ffd23f" opacity=".25"/>
+ <path d="M0 250 Q70 200 140 240 T280 225 V330 H0Z" fill="#7cc79a"/><path d="M0 285 Q90 245 180 280 T280 270 V340 H0Z" fill="#3e9d6b"/>
+ <rect y="320" width="280" height="240" fill="url(#se)"/><path d="M0 335 Q35 328 70 335 T140 335 T210 335 T280 335" stroke="#ffffff88" stroke-width="3" fill="none"/>
+ <path d="M30 400 Q55 385 80 400" stroke="#ffffff55" stroke-width="2" fill="none"/>
+ <g transform="translate(150 410)"><ellipse rx="34" ry="14" fill="#ffb347"/><path d="M30 0 L48 -12 L48 12Z" fill="#ffb347"/><circle cx="-18" cy="-3" r="3" fill="#0f1f19"/></g>
+ <g transform="translate(70 455)"><ellipse rx="22" ry="9" fill="#ff7a8a"/><path d="M20 0 L32 -8 L32 8Z" fill="#ff7a8a"/></g>
+ <path d="M200 560 Q205 500 195 470 M215 560 Q222 510 230 480" stroke="#2e8b57" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+ l:`<defs><linearGradient id="sk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6466"/><stop offset="1" stop-color="#a7a49a"/></linearGradient><linearGradient id="se2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f6b60"/><stop offset="1" stop-color="#2c3a33"/></linearGradient></defs>
+ <rect width="280" height="560" fill="url(#sk2)"/><circle cx="70" cy="90" r="50" fill="#8a8d88" opacity=".6"/><circle cx="120" cy="70" r="40" fill="#7b7e79" opacity=".6"/><circle cx="220" cy="120" r="55" fill="#6e716c" opacity=".55"/>
+ <path d="M0 255 Q70 215 140 245 T280 235 V330 H0Z" fill="#8a8b76"/><path d="M0 290 Q90 255 180 285 T280 275 V340 H0Z" fill="#6b6d58"/>
+ <rect y="320" width="280" height="240" fill="url(#se2)"/>
+ <g fill="#eaeaea" opacity=".9"><path d="M40 360 l18 -6 l6 16 l-20 6z"/><path d="M190 350 q14 -10 26 0 l-4 18 h-18z"/><rect x="110" y="380" width="14" height="30" rx="4" transform="rotate(25 117 395)"/><path d="M60 470 q20 -14 40 0 q-6 16 -20 18 q-14 -2 -20 -18z" opacity=".7"/></g>
+ <g fill="#d64545" opacity=".9"><rect x="220" y="420" width="12" height="26" rx="3" transform="rotate(-30 226 433)"/><rect x="150" y="490" width="18" height="12" rx="2"/></g>
+ <g transform="translate(130 440) rotate(170)" opacity=".75"><ellipse rx="30" ry="12" fill="#9aa59c"/><path d="M26 0 L42 -10 L42 10Z" fill="#9aa59c"/></g>
+ <path d="M0 336 Q35 330 70 336 T140 336 T210 336 T280 336" stroke="#ffffff33" stroke-width="3" fill="none"/>`
+};
+const txt={
+ g:["Mỗi chiếc túi vải bạn mang theo giúp biển xanh trở lại","Ít túi nhựa hơn, biển sạch hơn, cá về nhiều hơn."],
+ l:["Mỗi chiếc túi nhựa bạn bỏ đi đang làm biển chết dần","Không đổi thói quen, biển sẽ ngập rác nhựa."]
+};
+function draw(){
+ const k=gain?'g':'l';
+ $('scene').innerHTML=scenes[k];
+ $('cap').textContent=txt[k][0];
+ $('desc').textContent=txt[k][1]+(lab?' · Nội dung do AI tạo ra':'');
+ $('ailab').style.opacity=lab?1:0;
+ $('bG').setAttribute('aria-pressed',gain);$('bL').setAttribute('aria-pressed',!gain);
+ $('bA').setAttribute('aria-pressed',lab);$('bN').setAttribute('aria-pressed',!lab);
+ const c=gain?(lab?'C1':'C2'):(lab?'C3':'C4');
+ $('cond').innerHTML=`Đang xem điều kiện <b>${c}</b>: ${gain?'Khung Lợi ích':'Khung Mất mát'}, ${lab?'có nhãn AI':'không nhãn AI'}`;
+}
+$('bG').onclick=()=>{gain=true;draw()};$('bL').onclick=()=>{gain=false;draw()};
+$('bA').onclick=()=>{lab=true;draw()};$('bN').onclick=()=>{lab=false;draw()};
+draw();
+
+/* stats */
+const stats=[
+ ["58%","thời lượng dùng mạng xã hội toàn cầu dành cho video ngắn","DataReportal, 2025"],
+ ["82%","người Việt dùng TikTok năm 2026, tăng từ 74% (2024) và 79% (2025)","Q&Me, 2026"],
+ ["86%","người 18–24 tuổi đã dùng AI trong 3 tháng; 40% dùng hằng ngày","Decision Lab, 2025"],
+ ["53,3%","tuyên bố môi trường ở EU mơ hồ, gây hiểu lầm hoặc thiếu căn cứ","European Commission, 2023"],
+ ["3,2% GDP","thiệt hại của Việt Nam do biến đổi khí hậu năm 2020, khoảng 10 tỷ USD","World Bank, 2022"],
+ ["98.677 tỷ","đồng thiệt hại do thiên tai năm 2025, cùng 468 người chết hoặc mất tích","Bộ NN&MT, 2025"]
+];
+$('stats').innerHTML=stats.map(s=>`<div class="stat"><div class="n">${s[0]}</div><p>${s[1]}</p><div class="src">${s[2]}</div></div>`).join('');
+const tr=[["Thường xuyên dùng AI",60,""],["Sẵn sàng tin AI",46,""],["Muốn quy định chặt hơn",87,"hot"]];
+$('trust').innerHTML=tr.map(t=>`<div class="bar ${t[2]}"><span class="l">${t[0]}</span><div class="t"><span style="width:${t[1]}%"></span></div><b>${t[1]}%</b></div>`).join('');
+
+/* timeline */
+const tl=[
+ ["1990 – đầu 2010","Người tiêu dùng là người nhận tin qua kênh một chiều (báo in, truyền hình, quảng cáo tĩnh). Bắt đầu so sánh Khung Lợi ích và Khung Mất mát; niềm tin xanh giúp giảm hoài nghi.",["TPB","TRA","Framing","Prospect Theory","Green Trust"]],
+ ["2015 – 2023","Mạng xã hội Web 2.0 chuyển trọng tâm sang tương tác và đóng góp chủ động. Xuất hiện hướng đồng sáng tạo giá trị xanh và bản sắc xanh cá nhân.",["S-O-R","TAM","S-D Logic","DART","Bản sắc xã hội"]],
+ ["2023 – 2026","AI tạo sinh và video ngắn bùng nổ. Câu hỏi mới: nhãn tiết lộ AI thay đổi cách người xem đánh giá thông điệp ra sao, nhất là khi kết hợp với cách đóng khung.",["GenAI","AI Disclosure","PKM"]]
+];
+$('tl').innerHTML=tl.map(t=>`<div><div class="yr">${t[0]}</div><p>${t[1]}</p><div class="chips">${t[2].map(c=>`<span>${c}</span>`).join('')}</div></div>`).join('');
+
+/* objectives */
+const obj=[
+ "Đánh giá sự khác biệt về Niềm tin vào thông điệp xanh của Gen Z tại TP.HCM khi xem video ngắn do AI tạo sinh dùng Khung Lợi ích so với Khung Mất mát.",
+ "Kiểm định tác động của Niềm tin vào thông điệp xanh đến Ý định đồng sáng tạo giá trị xanh.",
+ "Kiểm định vai trò điều tiết của Sự tiết lộ AI (giữa video và Niềm tin vào thông điệp xanh) và của Bản sắc xanh cá nhân (giữa Niềm tin vào thông điệp xanh và Ý định đồng sáng tạo giá trị xanh).",
+ "Đề xuất hàm ý quản trị và khuyến nghị để làm video AI phù hợp, minh bạch, hiệu quả, khuyến khích Gen Z cùng tạo giá trị xanh."
+];
+$('obj').innerHTML=obj.map(o=>`<li><span>${o}</span></li>`).join('');
+
+/* gaps */
+const gaps=[
+ ["1","Về khung thông điệp trong video AI","Nghiên cứu AI trong tiếp thị chủ yếu xét nội dung tĩnh (văn bản, ảnh). Video ngắn AI về môi trường cho kết quả trái chiều: hấp dẫn hơn hay bị nghi ngờ hơn? Chưa có bằng chứng về Khung Lợi ích / Mất mát khi có hoặc không có nhãn AI."],
+ ["2","Về phương pháp","Các nghiên cứu trước thường xét riêng khung thông điệp hoặc riêng nhãn AI. Chưa có thiết kế thí nghiệm kết hợp cả hai để kiểm định tác động tương tác lên niềm tin vào thông điệp xanh."],
+ ["3","Về bối cảnh Việt Nam","Nghiên cứu trong nước về AI tập trung vào quảng cáo thương mại và ý định mua; về truyền thông xanh cũng gắn với hành vi mua. Chưa công trình nào kết hợp hai hướng trong video ngắn AI về môi trường với Gen Z."]
+];
+$('gaps').innerHTML=gaps.map(g=>`<div class="card gapc"><div class="k">${g[0]}</div><h3>${g[1]}</h3><p style="margin:0">${g[2]}</p></div>`).join('');
+
+/* concepts */
+const cc=[
+ ["2.3.1","Thông điệp môi trường","Environmental message","#1d8a5a","Nội dung truyền thông về môi trường kết hợp kịch bản, hình ảnh chuyển động và âm thanh tạo ra toàn bộ hoặc chủ yếu bằng AI tạo sinh; xây dựng theo Khung Lợi ích hoặc Khung Mất mát, có hoặc không có nhãn AI. Là yếu tố kích thích (S)."],
+ ["2.3.2","Video ngắn do AI tạo sinh","Generative AI short-form video","#ff3d6e","Nội dung 15–60 giây, sản xuất toàn bộ hoặc chủ yếu bằng AI tạo sinh, kết hợp hình ảnh, âm thanh, lời thuyết minh và kịch bản do máy tính tạo ra, đăng trên đa nền tảng."],
+ ["2.3.3","Ý định đồng sáng tạo giá trị xanh","Green value co-creation intention","#ffb000","Trạng thái sẵn sàng tâm lý và xu hướng chủ động của Gen Z dành thời gian, công sức để tương tác, chia sẻ, bình luận, lan tỏa hoặc tự tạo nội dung môi trường trên mạng xã hội sau khi xem video AI. Là phản ứng (R)."],
+ ["2.3.4","Gen Z","Generation Z","#5ec8f0","Nhóm công chúng trẻ sinh từ 1997 đến 2008 tại TP.HCM, trưởng thành trong môi trường số, thường xuyên dùng TikTok, Facebook Reels, YouTube Shorts (Dimock, 2019)."],
+ ["2.3.5","Sự tiết lộ AI","AI Disclosure","#ff3d6e","Công khai sự tham gia của AI tạo sinh trong việc sản xuất video bằng nhãn trực quan như “Nội dung do AI tạo ra”. Hai trạng thái: có tiết lộ và không tiết lộ. Là biến điều tiết (H2)."],
+ ["2.3.6","Bản sắc xanh cá nhân","Green Self-Identity","#3e9d6b","Mức độ Gen Z tự nhìn nhận bản thân là người có trách nhiệm với môi trường, khi giá trị sinh thái trở thành một phần nhận thức về bản thân. Là biến điều tiết (H4)."]
+];
+$('concepts').innerHTML=cc.map(c=>`<div class="card cc"><div class="secn"><a href="index.html#/de-cuong/2?muc=${c[0]}" target="_top">Mục ${c[0]}</a></div><h3><span class="dot" style="background:${c[3]}"></span>${c[1]}</h3><span class="en">${c[2]}</span><p style="margin:0">${c[4]}</p></div>`).join('');
+
+/* model */
+const H={
+ H1:{a:['a1'],b:['bxF','bxT'],s:"Video ngắn do AI tạo sinh về thông điệp môi trường sử dụng Khung Lợi ích tạo ra mức độ Niềm tin vào thông điệp xanh của Gen Z tại TP.HCM cao hơn so với video sử dụng Khung Mất mát.",k:"Kiểm định: hiệu ứng chính của Khung thông điệp trong Two-way ANOVA (hoặc ANCOVA nếu có biến kiểm soát). Mục 4.2.1."},
+ H2:{a:['a2','a1'],b:['bxA','bxF','bxT'],s:"So với điều kiện không tiết lộ AI, sự tiết lộ AI điều tiết tích cực mối quan hệ giữa khung thông điệp môi trường (Khung Lợi ích và Khung Mất mát) và niềm tin của Gen Z tại TP.HCM vào thông điệp xanh trong video ngắn do AI tạo sinh.",k:"Kiểm định: hiệu ứng tương tác Khung × Nhãn AI; nếu có ý nghĩa thì phân tích hiệu ứng đơn giản, hiệu chỉnh Bonferroni, báo cáo partial eta squared. Mục 4.2.2."},
+ H3:{a:['a3'],b:['bxT','bxI'],s:"Niềm tin vào thông điệp xanh có tác động tích cực đến Ý định đồng sáng tạo giá trị xanh của Gen Z trên mạng xã hội tại TP.HCM.",k:"Kiểm định: PLS-SEM trên SmartPLS, bootstrapping 5.000 mẫu lặp. Mục 4.2.3."},
+ H4:{a:['a4','a3'],b:['bxG','bxT','bxI'],s:"Bản sắc xanh cá nhân điều tiết tích cực mối quan hệ giữa Niềm tin vào thông điệp xanh và Ý định đồng sáng tạo giá trị xanh của Gen Z tại TP.HCM.",k:"Kiểm định: biến tương tác bằng phương pháp chỉ báo tích trong PLS-SEM, ước lượng lại bằng PROCESS (Hayes, 2018) để kiểm tra độ vững. Mục 4.2.4."}
+};
+$('hbtn').innerHTML=Object.keys(H).map(h=>`<button id="btn${h}" data-h="${h}" aria-pressed="false">${h}</button>`).join('');
+function pick(h){
+ document.querySelectorAll('#msvg .on').forEach(e=>e.classList.remove('on'));
+ document.querySelectorAll('#hbtn button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===h));
+ H[h].a.forEach(i=>$(i).classList.add('on'));H[h].b.forEach(i=>$(i).classList.add('on'));
+ $('t'+h[1]).classList.add('on');
+ $('hyp').innerHTML=`<div class="h">${h}</div><p>${H[h].s}</p><p class="src" style="margin:0">${H[h].k}</p>`;
+}
+$('hbtn').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.h)});
+pick('H1');
+
+
+
+/* tổng quan nghiên cứu theo nhóm chủ đề (tóm từ mục 2.1, đề cương 13.12) */
+const TQ=[
+ {g:"ngoai",sec:"2.1.1.1",ico:"🎬",t:"Video ngắn do AI tạo sinh và Sự tiết lộ AI trong truyền thông môi trường",
+  y:["Nghiên cứu ban đầu về AI trong truyền thông chủ yếu xét văn bản và hình ảnh tĩnh; AI tạo sinh giúp giảm chi phí, rút ngắn thời gian và cá nhân hóa thông điệp ở quy mô lớn (Cui và cộng sự, 2025; Hartmann và cộng sự, 2025; Pawar và cộng sự, 2026; Salih và cộng sự, 2026).",
+     "Truyền thông số chuyển dần sang video ngắn do AI tạo sinh trên TikTok, Instagram Reels, YouTube Shorts; nghiên cứu dùng S-O-R kết hợp Thuyết Thung lũng Kỳ lạ cho thấy người xem vừa bất ngờ, đánh giá cao công nghệ vừa lo ngại nội dung không phản ánh đúng thực tế (Duong & Vo, 2025; Liu và cộng sự, 2025).",
+     "Nhãn AI được giải thích theo hai hướng: gây tò mò nên người xem tiếp tục xem, nhưng khi xem kỹ thì có thể làm giảm niềm tin (Chen và cộng sự, 2025; Shi & Jiang, 2026; Xiao và cộng sự, 2026).",
+     "Trong truyền thông môi trường, nhãn AI có thể khiến người trẻ nghi ngờ động cơ của quảng cáo xanh (Israfilzade, 2026; Li và cộng sự, 2026; Salman và cộng sự, 2026)."],
+  kl:"Đã có nghiên cứu về video AI và nhãn AI, nhưng chưa xét cùng lúc với cách đóng khung thông điệp môi trường."},
+ {g:"ngoai",sec:"2.1.1.2",ico:"🤝",t:"Niềm tin xanh",
+  y:["Chen (2010) và Chen và Chang (2012, 2013) xác định niềm tin xanh là mức độ sẵn lòng tin tưởng đối với thương hiệu hoặc tuyên bố về môi trường; tuyên bố mơ hồ, phóng đại làm tăng hoài nghi và giảm niềm tin (Chen & Chang, 2013; Schmuck và cộng sự, 2018).",
+     "Trên mạng xã hội và video ngắn, nội dung môi trường chỉ thúc đẩy tham gia khi người xem thấy thông tin xác thực và tin vào nội dung (Usiña-Báscones và cộng sự, 2026; Groth & Qin, 2025; König & Maier, 2024).",
+     "Với quảng cáo do AI tạo ra, công khai nhãn AI có thể khiến Gen Z thận trọng hơn, nhưng tuyên bố cụ thể, kiểm chứng được giúp giảm bất lợi này (Israfilzade, 2026; Li và cộng sự, 2026).",
+     "Tác động của Khung Lợi ích và Khung Mất mát đến niềm tin có thể thay đổi tùy việc có tiết lộ nguồn gốc AI hay không (Spence & Pidgeon, 2010; Xiong & Kim, 2025; Gu và cộng sự, 2026; Zhou & Yu, 2027).",
+     "Niềm tin xanh có liên hệ với ý định đồng sáng tạo giá trị xanh của Gen Z (Nguyen & Dinh, 2026; Wijayanto và cộng sự, 2026; Zhang và cộng sự, 2025)."],
+  kl:"Tác động kết hợp của khung thông điệp và nhãn AI đến niềm tin vào thông điệp xanh cần được kiểm định trực tiếp bằng thí nghiệm có kiểm soát."},
+ {g:"ngoai",sec:"2.1.1.3",ico:"🌱",t:"Đồng sáng tạo giá trị xanh và Bản sắc xanh cá nhân",
+  y:["Đồng sáng tạo giá trị xanh chuyển từ tương tác trực tiếp sang môi trường trực tuyến: chia sẻ, bình luận, phản hồi chiến dịch, tạo nội dung về môi trường (Chen & Hsieh, 2023; Nguyen & Dinh, 2026; Wijayanto và cộng sự, 2026; Zhang và cộng sự, 2025).",
+     "Bản sắc xanh cá nhân dựa trên Thuyết Bản sắc xã hội (Tajfel & Turner, 1979, 1986) và Thuyết Bản sắc (Stryker & Burke, 2000); được xây dựng và đo lường bởi Whitmarsh và O’Neill (2010) cùng Van der Werff và cộng sự (2013).",
+     "Bản sắc xanh cá nhân thường được xem là biến điều tiết; người có bản sắc xanh cao có ý định tham gia đồng sáng tạo trên mạng xã hội mạnh hơn (Sharma và cộng sự, 2022; Usiña-Báscones và cộng sự, 2026; Hua và cộng sự, 2026)."],
+  kl:"Phần lớn công trình vẫn xét sản phẩm vật lý hoặc tiếp thị truyền thống; ý định đồng sáng tạo trong thí nghiệm video AI còn hạn chế."},
+ {g:"trong",sec:"2.1.2.1",ico:"🇻🇳",t:"Bối cảnh sử dụng AI tạo sinh tại Việt Nam",
+  y:["Phần lớn người dùng internet trong nước đã từng tương tác với AI, khoảng một phần ba dùng hằng ngày (Decision Lab, 2025); video ngắn là định dạng quan trọng và Gen Z là nhóm dùng tích cực (Global PR Hub & MGID, 2025).",
+     "Gen Z có thái độ chưa thống nhất với video AI: vừa ngưỡng mộ vừa e ngại (Duong & Vo, 2025); thông tin và tính sáng tạo của nội dung AI tác động đến cảm nhận tính chân thực (Lê Hậu & Nguyễn Thị Hồng, 2025).",
+     "Niềm tin là cơ chế then chốt trong quảng cáo AI tại Việt Nam (Nguyễn Hữu Phổ, 2025); niềm tin trung gian giữa công bố AI và ý định mua, có xét định hướng tập thể (Pho Nguyen và cộng sự, 2026)."],
+  kl:"Nghiên cứu trong nước tập trung vào quảng cáo thương mại và ý định mua, chưa phân biệt Khung Lợi ích / Mất mát, còn thiếu thiết kế thí nghiệm."},
+ {g:"trong",sec:"2.1.2.2",ico:"♻️",t:"Truyền thông môi trường và hành vi sống xanh của Gen Z tại Việt Nam",
+  y:["Hướng nghiên cứu chuyển từ nhận thức môi trường, ý định mua xanh sang truyền thông xanh trên môi trường số (World Bank, 2022; Kiều Anh Tài & Bùi Ngọc Tuấn Anh, 2023; Đoàn Kim Thêu, 2026).",
+     "Niềm tin xanh đã được kiểm định ở nhiều bối cảnh trong nước nhưng chủ yếu với biến phụ thuộc là ý định hoặc quyết định mua (Lê Bảo Ngọc và cộng sự, 2024; Phan Thị Thục Anh, 2023; Trần Thị Minh Hồng & Đàm Thanh Tú, 2026).",
+     "Hoài nghi và tẩy xanh: thông điệp chỉ được tin khi có minh chứng kiểm chứng được (Nguyen-Viet, 2023; Phan Thụy Kiều, 2026).",
+     "Gen Z được nghiên cứu chủ yếu ở vai trò người nhận quảng cáo và người mua, chưa như chủ thể cùng tạo và lan tỏa giá trị xanh (Global PR Hub & MGID, 2025; Nguyễn Hữu Phổ, 2025)."],
+  kl:"Chưa có nghiên cứu trong nước đo trực tiếp ý định đồng sáng tạo giá trị xanh hay vai trò điều tiết của bản sắc xanh cá nhân với nội dung AI."}
+];
+function drawTQ(f){
+ $('tq').innerHTML=TQ.filter(x=>f==='all'||x.g===f).map(x=>`<article class="card tqc ${x.g}"><div class="tqh"><span class="ico">${x.ico}</span><div><div class="tqs"><a href="index.html#/de-cuong/2?muc=${x.sec}" target="_top">${x.sec}</a> · ${x.g==='ngoai'?'Ngoài nước':'Trong nước'}</div><h3>${x.t}</h3></div></div><ul>${x.y.map(i=>`<li>${i}</li>`).join('')}</ul><div class="tqk"><b>Rút ra:</b> ${x.kl}</div></article>`).join('');
+}
+document.querySelectorAll('.tq-sw button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tq-sw button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawTQ(b.dataset.g)});
+drawTQ('all');
+
+/* analysis */
+const ana=[
+ ["Làm sạch dữ liệu","Loại phiếu sai sàng lọc, sai câu chú ý, quá nhanh, trùng lặp; skewness, kurtosis, điểm chuẩn hóa","Mã hóa: Khung (0 = Mất mát, 1 = Lợi ích), Nhãn AI (0 = không, 1 = có)"],
+ ["Cân bằng nhóm","Chi-bình phương, ANOVA một yếu tố","So sánh nhân khẩu học giữa 4 nhóm"],
+ ["Kiểm tra thao túng","Kiểm định t (khung), Chi-bình phương (nhãn AI)","So sánh thêm độ dễ hiểu, chân thực, chất lượng video"],
+ ["Mô hình đo lường","Cronbach’s Alpha, CR, hệ số tải, AVE, HTMT, Fornell-Larcker","α, CR ≥ 0,70; tải ≥ 0,70; AVE > 0,50; HTMT < 0,85; VIF < 3,3"],
+ ["H1, H2","Two-way ANOVA / ANCOVA","Levene, simple effects, Bonferroni, partial η²"],
+ ["H3, H4","PLS-SEM, bootstrapping 5.000, PROCESS","VIF < 3,3; R²; f²"]
+];
+$('ana').innerHTML=ana.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+}
+</script>
+
+
+
+
+
+</body></html>

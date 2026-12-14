@@ -111,12 +111,62 @@ KL.tongQuan = {
    Đây là khung GỢI Ý (bố cục thường gặp của khóa luận định lượng); khi Khoa có mẫu chính thức thì sửa lại tên chương ở đây.
    tuDeCuong = các mục đề cương có thể phát triển thành chương đó. noiDung = HTML, để '' khi chưa viết. */
 KL.khoaLuan = {
-  ghiChu: 'Khung chương gợi ý, chưa có nội dung. Khi viết xong chương nào, gửi file Word cho Claude để đưa vào đây.',
+  ghiChu: 'Khóa luận chia 4 chương theo "Hướng dẫn viết KLTN" của Khoa (file Phổ biến thực hiện khóa luận K29). Mỗi mục ghi rõ lấy từ phần nào của đề cương. Khi viết xong chương nào, gửi file Word để đưa nội dung vào đây.',
+  sau: 'Theo hướng dẫn của Khoa, sau 4 chương này còn Chương 5 (Kết quả & thảo luận) và phần Kết luận & kiến nghị, viết sau khi có dữ liệu thí nghiệm.',
   chuong: [
-    { so: 1, ten: 'Tổng quan về đề tài', tuDeCuong: ['1', '3'], muc: ['Lý do chọn đề tài', 'Mục tiêu và câu hỏi nghiên cứu', 'Đối tượng và phạm vi nghiên cứu', 'Ý nghĩa của nghiên cứu', 'Bố cục khóa luận'], noiDung: '' },
-    { so: 2, ten: 'Cơ sở lý thuyết và mô hình nghiên cứu', tuDeCuong: ['2', '4'], muc: ['Tổng quan tình hình nghiên cứu và khoảng trống', 'Các khái niệm liên quan', 'Lý thuyết nền tảng', 'Mô hình và giả thuyết nghiên cứu'], noiDung: '' },
-    { so: 3, ten: 'Phương pháp nghiên cứu', tuDeCuong: ['5'], muc: ['Thiết kế thí nghiệm 2x2 và quy trình', 'Nghiên cứu sơ bộ (thang đo, video, chuyên gia, thảo luận nhóm, pilot)', 'Nghiên cứu chính thức (mẫu, thu thập, phân tích)'], noiDung: '' },
-    { so: 4, ten: 'Kết quả nghiên cứu', tuDeCuong: [], muc: ['Mô tả mẫu và kiểm tra cân bằng giữa các nhóm', 'Kiểm tra thao túng', 'Đánh giá mô hình đo lường', 'Kiểm định giả thuyết H1–H4'], noiDung: '' },
-    { so: 5, ten: 'Thảo luận, kết luận và hàm ý', tuDeCuong: ['1.3'], muc: ['Thảo luận kết quả', 'Hàm ý lý thuyết và quản trị', 'Hạn chế và hướng nghiên cứu tiếp theo', 'Kết luận'], noiDung: '' }
+    { so: 1, ten: 'Mở đầu', vaiTro: 'Vì sao phải nghiên cứu? Đặt nền móng, thuyết phục người đọc về tính cần thiết, mục tiêu và giá trị của nghiên cứu.',
+      muc: [
+        ['1.1', 'Lý do chọn đề tài', ['1.1', '1.2']],
+        ['1.2', 'Mục tiêu nghiên cứu (1.2.1 Mục tiêu chung, 1.2.2 Mục tiêu cụ thể, 1.2.3 Câu hỏi nghiên cứu)', ['3.1', '3.2']],
+        ['1.3', 'Đối tượng và phạm vi nghiên cứu (1.3.1 Đối tượng, 1.3.2 Phạm vi)', ['3.3']],
+        ['1.4', 'Nội dung nghiên cứu', ['3.4']],
+        ['1.5', 'Ý nghĩa khoa học và thực tiễn (1.5.1 Khoa học, 1.5.2 Thực tiễn)', ['1.3']]
+      ],
+      huongDan: [
+        'Lý do chọn đề tài dựng trên 3 lớp: bối cảnh thực tiễn (số liệu, báo cáo mới của cơ quan nhà nước, ngành, tổ chức quốc tế), bối cảnh lý luận (xu hướng và kết quả nghiên cứu chính), khoảng trống sơ bộ (chỉ nêu điểm thiếu, để tranh luận dài cho Chương 2).',
+        'Bắt buộc có trích dẫn (Tác giả, Năm), ưu tiên tài liệu 5 năm gần đây; không viết cảm tính; dẫn dắt từ rộng đến hẹp, từ chung đến cụ thể.',
+        'Mỗi mục tiêu cụ thể đi với đúng một câu hỏi nghiên cứu, cùng thứ tự (đề cương đang có 4 mục tiêu, 4 câu hỏi).',
+        'Khách thể và không gian (Gen Z tại TP.HCM) phải có lập luận kèm trích dẫn, không chỉ liệt kê.',
+        'Lưu ý chuyển số mục: phần 1 và 3 của đề cương gộp lại thành Chương 1; ý nghĩa (1.3 trong đề cương) chuyển xuống 1.5.'
+      ] },
+    { so: 2, ten: 'Tổng quan nghiên cứu', vaiTro: 'Khoa học đã nghiên cứu vấn đề này như thế nào, còn điểm nào chưa rõ?',
+      muc: [
+        ['2.1', 'Tổng quan các công trình nghiên cứu (2.1.1 Trong nước, 2.1.2 Nước ngoài)', ['2.1.2', '2.1.1']],
+        ['2.2', 'Khoảng trống nghiên cứu', ['2.2']]
+      ],
+      huongDan: [
+        'Tổng hợp theo nhóm chủ đề xoay quanh đề tài (đề cương đã có 5 nhóm: 3 ngoài nước, 2 trong nước), nêu hướng tiếp cận, kết quả chính và tranh luận còn tồn tại; không tóm tắt từng bài một.',
+        'Theo mẫu của Khoa, 2.1.1 là trong nước và 2.1.2 là nước ngoài, ngược với thứ tự trong đề cương hiện tại. Nên hỏi lại Thầy trước khi đổi.',
+        'Dùng ma trận nghiên cứu (tác giả, từ khóa, tên đề tài, năm, không gian, đối tượng, phương pháp, biến…) để tổng hợp; mục Ma trận trên web có thể xuất CSV làm nền.',
+        'Khoảng trống phải được biện luận có căn cứ và gọi đúng loại (bằng chứng, kiến thức, thực tiễn, phương pháp, thực nghiệm, lý thuyết, quần thể), làm tiền đề cho mô hình ở Chương 3.'
+      ] },
+    { so: 3, ten: 'Cơ sở lý thuyết', vaiTro: 'Khái niệm, khung lý thuyết và mô hình của đề tài.',
+      muc: [
+        ['3.1', 'Các khái niệm liên quan đến đề tài', ['2.3']],
+        ['3.2', 'Lý thuyết nền tảng', ['2.4']],
+        ['3.3', 'Mô hình nghiên cứu và giả thuyết nghiên cứu', ['4.1', '4.2']]
+      ],
+      huongDan: [
+        'Khái niệm: trình bày nhiều góc nhìn của các tác giả, nối bằng từ chuyển ("Ngoài ra…", "Bên cạnh đó…", "Dưới góc nhìn khác…", "Kết lại…"), rồi đúc kết khái niệm dùng trong đề tài.',
+        'Lý thuyết nền: 1–2 lý thuyết, viết theo 3 bước: giới thiệu (tên, tác giả, năm, phiên bản dùng), minh chứng 2–4 nghiên cứu đã kiểm nghiệm, biện luận liên quan đến đề tài.',
+        'Mỗi giả thuyết viết 3 bước: lý thuyết → bằng chứng nghiên cứu trước → phát biểu giả thuyết có chiều (tích cực / tiêu cực). Số giả thuyết bằng số mũi tên trong mô hình (đề cương: 4 mũi tên, H1–H4).',
+        'Mọi biến trong mô hình phải có khái niệm ở 3.1 và thang đo ở Chương 4. Lưu ý: "Niềm tin vào thông điệp xanh" là biến trong mô hình nhưng mục 2.3 của đề cương chưa có khái niệm riêng (xem Rà soát).',
+        'Logic xuyên suốt: Khái niệm (3.1) → Lý thuyết (3.2) → Mô hình, giả thuyết (3.3) → Thang đo, bảng hỏi (Chương 4).'
+      ] },
+    { so: 4, ten: 'Phương pháp nghiên cứu', vaiTro: 'Thiết kế, quy trình, công cụ đo, chọn mẫu, thu thập và xử lý dữ liệu.',
+      muc: [
+        ['4.1', 'Thiết kế nghiên cứu (4.1.1 Phương pháp nghiên cứu, 4.1.2 Quy trình nghiên cứu)', ['5.1']],
+        ['4.2', 'Phương pháp chọn mẫu (4.2.1 Cách thức, 4.2.2 Kích cỡ mẫu, 4.2.3 Nguồn cung ứng mẫu)', ['5.3.2', '5.3.3', '5.3.4']],
+        ['4.3', 'Phương pháp thu thập dữ liệu (thang đo, bảng hỏi, nghiên cứu sơ bộ)', ['5.2', '5.3.5']],
+        ['4.4', 'Phương pháp xử lý dữ liệu', ['5.3.6']]
+      ],
+      huongDan: [
+        'Mỗi quyết định (phương pháp, cách chọn mẫu, cỡ mẫu, kỹ thuật phân tích) đều phải có trích dẫn khoa học và khớp với mục tiêu, lý thuyết ở Chương 1–3.',
+        'Lộ trình: chọn cách tiếp cận (diễn dịch → định lượng) → quy trình (nền tảng → sơ bộ → chính thức) → thang đo và bảng hỏi → chọn mẫu và cỡ mẫu.',
+        'Thang đo kế thừa phải qua sơ bộ định tính (chuyên gia, thảo luận nhóm) và định lượng (pilot). Bảng thang đo trình bày 4 cột: Mã hóa | Thang đo hiệu chỉnh | Thang đo gốc | Nguồn.',
+        'Mục chọn mẫu trả lời đủ 4 nội dung: phương pháp chọn mẫu; tiêu chí, mô tả mẫu; cỡ mẫu và lý giải (có căn cứ, không cảm tính); cách tiếp cận mẫu. Phần hạn chế ghi rõ giới hạn tính đại diện.',
+        'Đề cương hiện xếp theo giai đoạn (sơ bộ 5.2, chính thức 5.3); khi viết khóa luận cần sắp lại theo mẫu 4.1–4.4 của Khoa như cột bên cạnh.'
+      ] }
   ]
 };
+

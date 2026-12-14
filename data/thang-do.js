@@ -132,9 +132,8 @@ KL.bangHoi = [
   { buoc: 'Niềm tin vào thông điệp xanh', moTa: 'GMT1–GMT4 (Likert 5 mức).', ma: 'GMT', trangThai: 'ok' },
   { buoc: 'Bản sắc xanh cá nhân', moTa: 'GSI1–GSI5 (Likert 5 mức).', ma: 'GSI', trangThai: 'ok' },
   { buoc: 'Ý định đồng sáng tạo giá trị xanh', moTa: 'GVCI1–GVCI5 (Likert 5 mức).', ma: 'GVCI', trangThai: 'ok' },
-  { buoc: 'Câu kiểm tra mức độ chú ý', moTa: 'Lồng trong bảng hỏi (attention check), mục 5.3.5.', trangThai: 'todo',
-    cau: ['[TODO] Ví dụ dạng câu: "Với câu này, vui lòng chọn Đồng ý" — cần chốt cách đặt câu và vị trí.'] },
-  { buoc: 'Kiểm tra thao túng và đánh giá video', moTa: 'Đặt sau phần đo biến trung gian và phụ thuộc (Hauser và cộng sự, 2018).', ma: 'MC-KHUNG MC-AI DG-VIDEO', trangThai: 'todo' },
+  { buoc: 'Câu kiểm tra mức độ chú ý (xen giữa các câu GMT, GSI, GVCI)', moTa: 'Attention check được xen vào giữa các câu thang đo; hệ thống ghi thêm thời gian hoàn thành để loại phiếu trả lời quá nhanh (mục 5.3.5).', trangThai: 'todo', cau: ['[TODO] Ví dụ dạng câu: "Với câu này, vui lòng chọn Đồng ý". Cần chốt cách đặt câu và vị trí xen.'] },
+  { buoc: 'Kiểm tra thao túng và đánh giá video', moTa: 'Đặt ngay sau phần đo Niềm tin vào thông điệp xanh, Bản sắc xanh cá nhân và Ý định đồng sáng tạo: không đặt ngay sau video (tránh để người trả lời đoán ra mục đích, Hauser và cộng sự, 2018) và không để cuối bảng hỏi (người trả lời có thể quên video). Câu kiểm tra thao túng dùng ở cả khảo sát thử nghiệm và nghiên cứu chính thức (Hauser và cộng sự, 2018; Kane & Barabas, 2019) (mục 5.2.5, 5.3.5).', ma: 'MC-KHUNG MC-AI DG-VIDEO', trangThai: 'todo' },
   { buoc: 'Thông tin nhân khẩu học', moTa: 'Ít nhất các biến dùng để theo dõi cơ cấu mẫu và kiểm tra cân bằng nhóm: giới tính, năm sinh, nghề nghiệp, khu vực sinh sống (mục 5.3.3, 5.3.6).', trangThai: 'todo' },
   { buoc: 'Giải thích sau thí nghiệm (debrief)', moTa: 'Cho biết tổ chức, tài khoản là giả định và video do AI tạo ra (Saunders và cộng sự, 2019).', trangThai: 'todo' }
 ];

@@ -404,3 +404,44 @@ body.present .slide.cur{display:flex}
 .slide .cols2 .vids{grid-template-columns:repeat(2,minmax(0,1fr))}
 .s-title .who small{color:#cdebdc}
 body.present .slide{padding:36px 56px 84px}
+
+/* Bảng thang đo dạng Excel */
+table.scale { font-size: 13.5px; min-width: 1100px; }
+table.scale th { background: #145c40; color: #fff; position: sticky; top: 0; }
+table.scale td { vertical-align: top; border: 1px solid #dfe8e3; }
+table.scale td.lb { font-weight: 800; color: #145c40; background: #f1f8f4; width: 92px; font-size: 12px; letter-spacing: .3px; }
+table.scale td.tn { width: 150px; background: #fbfdfc; }
+table.scale td.ng { width: 150px; font-size: 12.5px; }
+table.scale td.ma { white-space: nowrap; width: 84px; }
+table.scale td.en { color: #5b6b64; font-style: italic; }
+table.scale td.ch { font-weight: 600; }
+table.scale tr.todo td.ch, table.scale tr.todo td.ma { background: #fff6e6; }
+table.scale tr.nhap td.ch { background: #fffbea; }
+table.scale tr.first td { border-top: 2px solid #9cc7b2; }
+
+/* Timeline theo tuần */
+.tl .wk { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-top: 1px dashed #dfe8e3; font-size: 14px; }
+.tl .wk .wl { font-weight: 700; color: #145c40; font-size: 13px; }
+.tl .wk.empty { opacity: .55; }
+.tl .wk.now { background: #effaf3; border-radius: 8px; padding-left: 6px; }
+.tl .wk ul { margin: 0; padding-left: 0; list-style: none; }
+.tl .wk li { margin: 2px 0; }
+.tl .src { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: #fff1e8; color: #c2410c; margin-right: 4px; }
+.tl .src.v { background: #f1ecfb; color: #6b46c1; }
+.tl .k { font-size: 11px; padding: 1px 6px; border-radius: 6px; margin-left: 4px; background: #eef2f0; color: #5b6b64; }
+.tl .k-xong { background: #d9f2e4; color: #145c40; } .tl .k-dang { background: #fdf1c7; color: #8a6100; }
+.tl .k-ke-hoach { background: #e1f0fa; color: #1d5f8a; } .tl .k-moc { background: #ffe3d1; color: #b4400a; }
+.gantt th.wh { font-size: 10.5px; font-weight: 700; line-height: 1.1; padding: 3px 1px; }
+.gantt th.wh small { display: block; font-weight: 400; color: #5b6b64; font-size: 9.5px; }
+.gantt th.wh.today { background: #fff4f4; }
+@media (max-width: 640px) { .tl .wk { grid-template-columns: 1fr; gap: 2px; } }
+
+/* Tổng quan nhúng */
+.tqframe { width: 100%; border: 0; border-radius: 16px; min-height: 900px; display: block; background: #fff; box-shadow: 0 1px 3px #0001; }
+.quiz .opt.sel{background:#e8f1fb;border-color:#7fb1e0;font-weight:600}
+a.ktc{text-decoration:none;color:inherit;display:block;transition:transform .12s}
+a.ktc:hover{transform:translateY(-2px);box-shadow:0 4px 14px #0001}
+a.ktc.tong{border:2px solid var(--g)}
+table.scale { min-width: 1240px; }
+table.scale td.en, table.scale td:nth-child(6) { width: 190px; }
+table.scale td.ch { min-width: 230px; }
