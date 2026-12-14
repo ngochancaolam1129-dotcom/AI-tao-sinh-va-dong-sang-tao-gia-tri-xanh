@@ -713,8 +713,7 @@ function vGrade(app) {
     ${r.crit.map(c => `<details class="crit"><summary><span class="cn">${esc(c[0])}</span><span class="cb"><i style="width:${pctW(c)}%;background:${col[ri]}"></i></span><b>${c[1]}%</b></summary>
       <div class="lv">${C.muc.map((m, li) => `<div class="l${li}"><b>${m[0]}</b><small>${m[1]}</small><p>${esc(c[li + 2])}</p></div>`).join('')}</div>
       <div class="lienhe"><b>Với đề tài của bạn:</b> ${esc(c[6][0])} <a href="${c[6][1]}">Mở →</a></div></details>`).join('')}
-    <p class="soft" style="font-size:13px;margin:10px 0 0">${esc(r.after)}</p></section>`).join('')}
-  <p class="note mt"><b>Nguồn.</b> ${esc(C.nguonFile)} ${esc(C.nguonMoTa)} Dòng "Với đề tài của bạn" là gợi ý thêm, không phải quy định của Khoa.</p>`;
+    <p class="soft" style="font-size:13px;margin:10px 0 0">${esc(r.after)}</p></section>`).join('')}`;
   const calc = () => {
     const g = id => { const v = parseFloat(String($('#' + id).value).replace(',', '.')); return isFinite(v) && v >= 0 && v <= 10 ? v : null; };
     const a = g('g-gv'), b = g('g-pb'), c = g('g-hd'), out = $('#g-res');
