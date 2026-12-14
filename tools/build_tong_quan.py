@@ -116,8 +116,16 @@ extra_css='''<style>
 .secn{font-size:12.5px;font-weight:700;margin-bottom:4px}.secn a{color:#5b6b64}
 #msvg .sm.red{fill:#d9363e;font-weight:700}
 a.go{display:inline-block;background:#ffd23f;color:#0f1f19;font-weight:800;padding:10px 18px;border-radius:999px;text-decoration:none;margin:6px 6px 0 0}
+@media print{
+ @page{size:A4;margin:12mm}
+ *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;animation:none!important;transition:none!important}
+ nav,video,.tq-sw,a.go{display:none!important}
+ .band{break-inside:auto;padding-top:18px!important;padding-bottom:18px!important}
+ .card,.tqc,figure,svg,table{break-inside:avoid}
+ h2,h3{break-after:avoid}
+}
 </style>
-<script>(function(){function send(){try{parent.postMessage({klH:document.documentElement.scrollHeight},'*')}catch(e){}}addEventListener('load',send);addEventListener('resize',send);new ResizeObserver(send).observe(document.documentElement);
+<script>(function(){function send(){try{parent.postMessage({klH:document.documentElement.scrollHeight},'*')}catch(e){}}addEventListener('load',send);if(/[?&]in=1/.test(location.search))addEventListener('load',function(){setTimeout(function(){window.print()},700)});addEventListener('resize',send);new ResizeObserver(send).observe(document.documentElement);
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a||a.target==='_top')return;var el=document.querySelector(a.getAttribute('href'));if(el&&parent!==window){e.preventDefault();parent.postMessage({klScroll:el.getBoundingClientRect().top+scrollY},'*')}});})();</script>
 </head>'''
 s=s.replace('</head>',extra_css,1)

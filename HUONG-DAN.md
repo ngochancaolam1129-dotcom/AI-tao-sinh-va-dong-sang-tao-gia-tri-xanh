@@ -37,3 +37,11 @@ Repo đang công khai, nên đừng đưa PDF bài báo có bản quyền lên �
 ## Trang cũ
 
 Trang Tổng quan (dạng thuyết trình giống web cũ) nằm ở `tong-quan.html`, được nhúng vào mục Tổng quan của web; nó được sinh lại từ `ban-trinh-bay.html` bằng script `tools/build_tong_quan.py` (sửa chữ trong script đó rồi chạy lại). Bản Quarto (web-khoa-luan.zip) không còn được cập nhật; repo GitHub này là bản gốc.
+
+## Dữ liệu chỉ lưu trên trình duyệt (localStorage, khóa `kl.*`)
+- `kh`: kế hoạch đã sửa trên web (thêm/sửa/xóa việc, đổi tuần). Không có thì dùng `data/tien-do-ke-hoach.js`.
+- `status`, `check`, `notes`, `mt`, `rs`, `fc`, `kt`, `kts`, `hd`: trạng thái việc, checklist, ghi chú, ghi chú ma trận, rà soát, flashcard, điểm, thống kê kiểm tra, câu hội đồng đã luyện.
+- Trang `#/sao-luu` xuất/nhập toàn bộ ra file .json.
+
+## Câu hỏi hội đồng
+- `data/hoi-dong.js`: nhóm câu hỏi, gợi ý trả lời lấy từ đề cương (giữ trích dẫn như trong bài); `pb` trỏ tới câu trong `KL.phanBien`.

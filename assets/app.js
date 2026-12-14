@@ -19,10 +19,10 @@ const store = {
   get(k, def) { try { const v = localStorage.getItem('kl.' + k); return v ? JSON.parse(v) : def; } catch (e) { return def; } },
   set(k, v) { localStorage.setItem('kl.' + k, JSON.stringify(v)); }
 };
-const KEYS = ['status', 'check', 'mt', 'rs', 'fc', 'kt'];
+const KEYS = ['status', 'check', 'mt', 'rs', 'fc', 'kt', 'kh', 'notes', 'kts', 'hd'];
 function exportAll() {
   const o = {}; KEYS.forEach(k => o[k] = store.get(k, null));
-  download('khoa-luan-du-lieu-cua-toi.json', JSON.stringify(o, null, 1), 'application/json');
+  download('khoa-luan-du-lieu-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(o, null, 1), 'application/json');
 }
 function importAll(file) {
   const r = new FileReader();
@@ -32,6 +32,16 @@ function importAll(file) {
 function download(name, text, type) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type || 'text/plain' })); a.download = name; a.click();
 }
+
+/* ---------- ghi chú cá nhân cho từng mục ---------- */
+const noteBox = (key, title) => { const n = store.get('notes', {})[key]; const v = n ? n.v : '';
+  return `<details class="mynote" ${v ? 'open' : ''}><summary>📝 Ghi chú của tôi${v ? '' : ' <span class="soft">(bấm để viết)</span>'}</summary><textarea data-note="${esc(key)}" data-title="${esc(title)}" rows="3" placeholder="Ghi chú riêng cho mục này, tự lưu trên trình duyệt…">${esc(v)}</textarea></details>`; };
+document.addEventListener('input', e => {
+  const t = e.target; if (!t.matches || !t.matches('textarea[data-note]')) return;
+  const n = store.get('notes', {}); const v = t.value;
+  if (v.trim()) n[t.dataset.note] = { v, t: t.dataset.title, h: location.hash.replace(/[?&](muc|tim|r)=[^&]*/g, ''), at: new Date().toISOString().slice(0, 10) }; else delete n[t.dataset.note];
+  store.set('notes', n); SIDX = null;
+});
 
 /* ---------- icon ---------- */
 const IC = {
@@ -132,8 +142,68 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') hidePop(); }
 
 /* ---------- tiến độ: trạng thái ---------- */
 const STATUSES = ['Chưa bắt đầu', 'Đang thực hiện', 'Chờ kết quả', 'Hoàn thành'];
-const allTasks = () => D.keHoach.phases.flatMap(p => p.tasks.map(t => ({ ...t, phase: p })));
+/* Kế hoạch: bản gốc từ Excel (data/tien-do-ke-hoach.js); khi bạn sửa trên web thì bản sửa lưu ở 'kh' trên trình duyệt */
+const KH = () => store.get('kh', null) || D.keHoach;
+const saveKH = fn => { const k = JSON.parse(JSON.stringify(KH())); fn(k); k.weeks = D.keHoach.weeks; store.set('kh', k); SIDX = null; };
+const allTasks = () => KH().phases.flatMap(p => p.tasks.map(t => ({ ...t, phase: p })));
 const statusOf = t => (store.get('status', {})[t.id]) || t.status || 'Chưa bắt đầu';
+function setStatus(t, st) { const s = store.get('status', {}); if (st === (t.status || 'Chưa bắt đầu')) delete s[t.id]; else s[t.id] = st; store.set('status', s); }
+const kindOf = (t, k) => statusOf(t) === 'Hoàn thành' ? 'xong' : k;
+const curWeekIdx = () => { const W = D.keHoach.weeks; const i = W.findIndex(w => parseD(w.start) <= TODAY && TODAY <= parseD(w.end)); return i >= 0 ? i : (parseD(W[0].start) > TODAY ? 0 : W.length - 1); };
+const wkLabel = i => { const w = D.keHoach.weeks[i]; const n = weeksOfMonth(w.start.slice(0, 7)).findIndex(x => x.start === w.start) + 1; return `T${+w.start.slice(5, 7)}/${w.start.slice(2, 4)} · W${n} (${+w.start.slice(8)}–${+w.end.slice(8)}/${+w.start.slice(5, 7)})`; };
+const rerender = () => { const y = scrollY; route(); scrollTo(0, y); };
+/* hộp sửa / thêm việc trong kế hoạch */
+function editTask(id, opt = {}) {
+  const ph = KH().phases;
+  const t = id ? allTasks().find(x => x.id === id) : null;
+  const ws = t && t.weeks.length ? t.weeks.map(w => w[0]) : [opt.week != null ? opt.week : curWeekIdx()];
+  const a = Math.min(...ws), b = Math.max(...ws);
+  const wo = sel => D.keHoach.weeks.map((w, i) => `<option value="${i}" ${i === sel ? 'selected' : ''}>${wkLabel(i)}</option>`).join('');
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = `<form class="mbox"><h3>${t ? 'Sửa việc ' + esc(t.id) : 'Thêm việc mới'}</h3>
+    <label>Giai đoạn<select name="ph">${ph.map(p => `<option value="${esc(p.id)}" ${(t ? t.phase.id : (opt.phase || ph[0].id)) === p.id ? 'selected' : ''}>${esc(p.title)}</option>`).join('')}</select></label>
+    <label>Tên việc<input name="name" required value="${esc(t ? t.name : '')}"></label>
+    <label>Mô tả<textarea name="desc" rows="2">${esc(t ? t.desc : '')}</textarea></label>
+    <div class="two"><label>Từ tuần<select name="a">${wo(a)}</select></label><label>Đến tuần<select name="b">${wo(b)}</select></label></div>
+    <label class="chk"><input type="checkbox" name="nw" ${t && !t.weeks.length ? 'checked' : ''}> Không gắn tuần (chỉ hiện trong danh sách việc)</label>
+    <label>Trạng thái<select name="st">${STATUSES.map(x => `<option ${(t ? statusOf(t) : 'Chưa bắt đầu') === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
+    <div class="row" style="margin-top:14px">${t ? '<button type="button" class="btn danger" data-del>Xóa việc</button>' : ''}<span class="sp"></span><button type="button" class="btn" data-x>Hủy</button><button class="btn pri">Lưu</button></div></form>`;
+  document.body.appendChild(m);
+  const f = $('form', m); const close = () => m.remove();
+  m.onclick = e => { if (e.target === m) close(); };
+  $('[data-x]', m).onclick = close;
+  f.onkeydown = e => { if (e.key === 'Escape') close(); };
+  const del = $('[data-del]', m);
+  if (del) del.onclick = () => {
+    if (!del.dataset.sure) { del.dataset.sure = 1; del.textContent = 'Bấm lần nữa để xóa'; return; }
+    saveKH(k => k.phases.forEach(p => p.tasks = p.tasks.filter(x => x.id !== t.id)));
+    const s = store.get('status', {}); delete s[t.id]; store.set('status', s);
+    close(); toast('Đã xóa việc'); rerender();
+  };
+  f.onsubmit = e => {
+    e.preventDefault();
+    const F = new FormData(f); let A = +F.get('a'), B = +F.get('b'); if (A > B) [A, B] = [B, A];
+    const st = F.get('st'); const kd = st === 'Hoàn thành' ? 'xong' : st === 'Chưa bắt đầu' ? 'ke-hoach' : 'dang';
+    let saved;
+    saveKH(k => {
+      let task; const to = k.phases.find(p => p.id === F.get('ph'));
+      if (t) {
+        const op = k.phases.find(p => p.tasks.some(x => x.id === t.id)); const i = op.tasks.findIndex(x => x.id === t.id); task = op.tasks[i];
+        if (op !== to) { op.tasks.splice(i, 1); to.tasks.push(task); }
+      } else {
+        const used = new Set(k.phases.flatMap(p => p.tasks.map(x => x.id))); let n = to.tasks.length + 1; while (used.has(to.id + '.' + n)) n++;
+        task = { id: to.id + '.' + n, name: '', desc: '', status: 'Chưa bắt đầu', marks: [], weeks: [], user: true }; to.tasks.push(task);
+      }
+      task.name = F.get('name').trim(); task.desc = F.get('desc').trim();
+      if (F.get('nw')) task.weeks = [];
+      else if (!t || !t.weeks.length || A !== a || B !== b) { task.weeks = []; for (let i = A; i <= B; i++) task.weeks.push([i, kd]); }
+      saved = task;
+    });
+    setStatus(saved, st);
+    close(); toast(t ? 'Đã lưu' : 'Đã thêm việc'); rerender();
+  };
+  $('input[name=name]', m).focus();
+}
 function progress() {
   const ts = allTasks(); const done = ts.filter(t => statusOf(t) === 'Hoàn thành').length;
   const doing = ts.filter(t => ['Đang thực hiện', 'Chờ kết quả'].includes(statusOf(t))).length;
@@ -170,7 +240,11 @@ const NAV = [
   ['cham-diem', 'Tỉ trọng & chấm điểm', 'star'],
   ['#Ôn tập'],
   ['on-tap', 'Ôn tập & phản biện', 'star'],
-  ['ra-soat', 'Điểm cần rà soát', 'flag']
+  ['hoi-dong', 'Câu hỏi hội đồng hay hỏi', 'bulb'],
+  ['ra-soat', 'Điểm cần rà soát', 'flag'],
+  ['#Của tôi'],
+  ['ghi-chu', 'Ghi chú của tôi', 'doc'],
+  ['sao-luu', 'Sao lưu & chuyển máy', 'layers']
 ];
 function shell() {
   document.body.innerHTML = `
@@ -178,7 +252,7 @@ function shell() {
     <div class="brand"><b>Khóa luận của Hân</b><span>Thông điệp môi trường trong video ngắn do AI tạo sinh × Gen Z TP.HCM</span></div>
     <div class="search">${icon('search')}<input id="q" type="search" placeholder="Tìm trong toàn bộ web…" autocomplete="off"><div id="sres"></div></div>
     <nav class="nav" id="nav"></nav>
-    <div class="foot">Dữ liệu bạn bấm được lưu trên máy này. <a href="#/tien-do?sao-luu">Sao lưu / chuyển máy</a> · <a href="tong-quan.html" target="_blank">Trang tổng quan riêng</a></div>
+    <div class="foot">Dữ liệu bạn nhập được lưu trên trình duyệt này. <a href="#/sao-luu">Sao lưu / chuyển máy</a> · <a href="tong-quan.html" target="_blank">Trang tổng quan riêng</a></div>
   </aside>
   <div class="scrim" id="scrim"></div>
   <div class="main"><div class="top"><button class="iconbtn" id="mbtn" aria-label="Mở menu">${icon('menu')}</button><b>Khóa luận của Hân</b></div><main class="wrap" id="app"></main></div>`;
@@ -212,12 +286,12 @@ function route() {
   const params = new URLSearchParams(qs || '');
   renderNav(path);
   const app = $('#app');
-  const views = { '': vHome, 'khoa-luan': vThesis, 'cham-diem': vGrade, 'timeline': vTimeline, 'tien-do': vProgress, 'ma-tran': vMatrix, 'thang-do': vScales, 'on-tap': vStudy, 'ra-soat': vReview };
+  const views = { '': vHome, 'khoa-luan': vThesis, 'cham-diem': vGrade, 'timeline': vTimeline, 'tien-do': vProgress, 'ma-tran': vMatrix, 'thang-do': vScales, 'on-tap': vStudy, 'ra-soat': vReview, 'hoi-dong': vCouncil, 'ghi-chu': vNotes, 'sao-luu': vBackup };
   if (path.startsWith('kien-thuc')) vKnow(app, path.split('/')[1] || 'ly-thuyet', params);
   else if (path.startsWith('de-cuong')) vOutline(app, path.split('/')[1] || '1', params);
   else if (path.startsWith('noi-dung')) vOutline(app, '1', params);
   else (views[path] || vHome)(app, params);
-  if (!params.get('muc') && !params.get('r')) window.scrollTo(0, 0);
+  if (!params.get('muc') && !params.get('r') && !params.get('q')) window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
 
@@ -266,6 +340,17 @@ function vHome(app) {
   const nextMine = milestones().filter(m => m.src !== 'Khoa' && parseD(m.from) >= TODAY)[0];
   const openIss = D.raSoat.filter(i => !(store.get('rs', {})[i.id])).length;
   const cd = m => { const d = days(parseD(m.from)); return d <= 0 ? 'đang diễn ra' : 'còn ' + d + ' ngày'; };
+  const ym = TODAY.getFullYear() + '-' + String(TODAY.getMonth() + 1).padStart(2, '0');
+  const wk = weeksOfMonth(ym).find(w => parseD(w.start) <= TODAY && TODAY <= parseD(w.end));
+  const dl = [];
+  D.timelineKhoa.thang.forEach(m => m.viec.filter(v => v.quanTrong).forEach(v => {
+    if (v.tu) { if (parseD(v.den || v.tu) >= TODAY) dl.push({ k: v.tu, d: v.tu, den: v.den, text: v.viec }); }
+    else if (m.thang >= ym) dl.push({ k: m.thang + '-00', thang: m.thang, text: v.viec });
+  }));
+  dl.sort((a, b) => a.k.localeCompare(b.k));
+  const CL = store.get('check', []) || []; const soon = CL.filter(x => !x.done && x.due && days(parseD(x.due)) <= 7);
+  const dlCard = x => { if (x.thang) { const [y, mm] = x.thang.split('-'); return `<div class="dlc"><b class="n">T${+mm}</b><span class="u">trong tháng ${+mm}/${y}</span><div>${esc(x.text)}</div></div>`; }
+    const d = days(parseD(x.d)); return `<div class="dlc ${d <= 14 ? 'hot' : ''}"><b class="n">${d <= 0 ? 'Nay' : d}</b><span class="u">${d <= 0 ? 'đang diễn ra' : 'ngày nữa'} · ${fmtD(x.d)}${x.den && x.den !== x.d ? ' – ' + fmtD(x.den) : ''}</span><div>${esc(x.text)}</div></div>`; };
   app.innerHTML = `
   <div class="status">
     <a href="#/tien-do"><b>${p.pct}%</b><span>việc đã xong (${p.done}/${p.total})</span><i class="bar"><i style="width:${p.pct}%"></i></i></a>
@@ -273,7 +358,9 @@ function vHome(app) {
     ${nextMine ? `<a href="#/tien-do"><b>${fmtD(nextMine.from).slice(0, 5)}</b><span>${esc(nextMine.text)}</span></a>` : ''}
     <a href="#/ra-soat"><b style="color:var(--bad)">${openIss}</b><span>điểm cần rà soát</span></a>
   </div>
-  <div class="row deckbar"><h2 class="mb0">Tổng quan đề tài</h2><span class="soft" style="font-size:13.5px">Tóm gọn đề cương 13.12, trình bày như bản thuyết trình</span><span class="sp"></span><a class="btn pri" href="tong-quan.html?v=${KL_VER}" target="_blank" rel="noopener">${icon('play')} Mở toàn màn hình</a></div>
+  <div class="card dlw"><div class="row"><h3 class="mb0">Đếm ngược các mốc quan trọng của Khoa</h3><span class="sp"></span>${wk ? `<a class="tag g" href="#/timeline" style="text-decoration:none;font-size:13.5px">Tuần này: W${wk.w} (${+wk.start.slice(8)}–${+wk.end.slice(8)}/${+ym.slice(5)})</a>` : ''}${soon.length ? `<a class="tag w" href="#/tien-do?xem=check" style="text-decoration:none;font-size:13.5px">${soon.length} việc checklist đến hạn trong 7 ngày</a>` : ''}</div>
+    <div class="dlg">${dl.slice(0, 4).map(dlCard).join('') || '<div class="soft">Không còn mốc nào.</div>'}</div></div>
+  <div class="row deckbar"><h2 class="mb0">Tổng quan đề tài</h2><span class="soft" style="font-size:13.5px">Tóm gọn đề cương 13.12, trình bày như bản thuyết trình</span><span class="sp"></span><a class="btn" href="tong-quan.html?in=1&v=${KL_VER}" target="_blank" rel="noopener">In / Xuất PDF</a><a class="btn pri" href="tong-quan.html?v=${KL_VER}" target="_blank" rel="noopener">${icon('play')} Mở toàn màn hình</a></div>
   <iframe id="tqf" class="tqframe" src="tong-quan.html?v=${KL_VER}" title="Tổng quan đề tài" loading="eager"></iframe>`;
   const f = $('#tqf');
   window.onmessage = e => {
@@ -302,6 +389,7 @@ function vTimeline(app, params) {
   const curMonth = TODAY.getFullYear() + '-' + String(TODAY.getMonth() + 1).padStart(2, '0');
   const W = D.keHoach.weeks;
   const tasks = allTasks();
+  const edited = !!store.get('kh', null);
   const cdTag = (tu, den) => {
     if (!tu) return '';
     const a = days(parseD(tu)), b = days(parseD(den || tu));
@@ -317,7 +405,8 @@ function vTimeline(app, params) {
   months.sort();
   app.innerHTML = head('Timeline thực hiện khóa luận', `${D.timelineKhoa.tieuDe} của Khoa Quan hệ công chúng – Truyền thông (${D.timelineKhoa.phamVi}), chia theo tuần: W1 (ngày 1–7), W2 (8–14), W3 (15–21), W4 (22 đến cuối tháng).`) + `
   <div class="row" style="margin-bottom:16px"><div class="seg"><button data-m="gop" class="${mode === 'gop' ? 'on' : ''}">Khoa + kế hoạch của tôi</button><button data-m="khoa" class="${mode === 'khoa' ? 'on' : ''}">Chỉ của Khoa</button></div>
-  <span class="legend"><span><i style="background:var(--g)"></i>tuần / tháng hiện tại</span><span><i style="background:#c2410c"></i>việc của Khoa</span><span><i style="background:var(--vio)"></i>việc trong master plan</span></span></div>
+  <span class="legend"><span><i style="background:var(--g)"></i>tuần / tháng hiện tại</span><span><i style="background:#c2410c"></i>việc của Khoa</span><span><i style="background:var(--vio)"></i>việc trong kế hoạch của bạn</span></span><span class="sp"></span>${mode === 'gop' ? `<button class="btn sm pri" id="tladd">+ Thêm việc</button>` : ''}</div>
+  ${mode === 'gop' ? `<p class="hint">Bấm tên việc để sửa (đổi tên, đổi tuần, xóa), tick ô vuông để đánh dấu xong, bấm <b>+ thêm việc</b> ở tuần bất kỳ để thêm việc mới. Thay đổi lưu trên trình duyệt này và hiện luôn ở trang Tiến độ, Gantt.${edited ? ' <a href="#/sao-luu">Khôi phục kế hoạch gốc</a>' : ''}</p>` : ''}
   <div class="tl">${months.map(m => {
     const km = (D.timelineKhoa.thang.find(x => x.thang === m) || { viec: [] }).viec;
     const cls = m < curMonth ? 'past' : m === curMonth ? 'now' : '';
@@ -328,16 +417,30 @@ function vTimeline(app, params) {
       const my = mode === 'gop' && idx >= 0 ? tasks.map(t => { const x = t.weeks.find(z => z[0] === idx); return x ? { t, k: x[1] } : null; }).filter(Boolean) : [];
       const marks = mode === 'gop' ? tasks.flatMap(t => t.marks.filter(mk => mk.start === wk.start).map(mk => ({ t, mk }))) : [];
       const now = parseD(wk.start) <= TODAY && TODAY <= parseD(wk.end);
-      if (!kd.length && !my.length && !marks.length) return `<div class="wk empty ${now ? 'now' : ''}"><div class="wl">${wk.label}</div><div class="soft">—</div></div>`;
+      const add = mode === 'gop' && idx >= 0 ? `<button class="addw" data-w="${idx}" title="Thêm việc vào tuần này">+ thêm việc</button>` : '';
+      if (!kd.length && !my.length && !marks.length) return `<div class="wk empty ${now ? 'now' : ''}"><div class="wl">${wk.label}${now ? ' <span class="tag g">tuần này</span>' : ''}</div><div><span class="soft">—</span> ${add}</div></div>`;
       return `<div class="wk ${now ? 'now' : ''}"><div class="wl">${wk.label}${now ? ' <span class="tag g">tuần này</span>' : ''}</div><div><ul>${kd.map(khoaLi).join('')}
         ${marks.map(x => `<li class="imp"><span class="src v">Mốc</span> <b>${esc(x.mk.label)}</b></li>`).join('')}
-        ${my.map(x => `<li><span class="src v">${x.t.id}</span> ${esc(x.t.name)} <span class="k k-${x.k}">${KIND[x.k] || x.k}</span></li>`).join('')}</ul></div></div>`;
+        ${my.map(x => { const k = kindOf(x.t, x.k); return `<li class="mine ${statusOf(x.t) === 'Hoàn thành' ? 'dn' : ''}" data-t="${esc(x.t.id)}"><input type="checkbox" class="tk" title="Đánh dấu xong" ${statusOf(x.t) === 'Hoàn thành' ? 'checked' : ''}><span class="src v">${esc(x.t.id)}</span> <a class="ed" title="Bấm để sửa">${esc(x.t.name)}</a> <span class="k k-${k}">${KIND[k] || k}</span></li>`; }).join('')}</ul>${add}</div></div>`;
     }).join('');
     return `<div class="m ${cls}"><div class="card"><div class="mh"><b>${month(m)}</b>${cls === 'now' ? '<span class="tag g">Bạn đang ở đây</span>' : ''}</div>
       ${undated.length ? `<div class="wk"><div class="wl">Trong tháng</div><div><ul>${undated.map(khoaLi).join('')}</ul></div></div>` : ''}
       ${weeks}</div></div>`; }).join('')}</div>
   `;
   $$('.seg button', app).forEach(b => b.onclick = () => location.hash = '#/timeline?xem=' + b.dataset.m);
+  bindPlanEdit(app);
+  const cw = $('.wk.now', app); if (cw && !params.get('r')) setTimeout(() => cw.scrollIntoView({ block: 'center' }), 30);
+}
+function bindPlanEdit(el) {
+  $$('.addw', el).forEach(b => b.onclick = () => editTask(null, { week: +b.dataset.w }));
+  $$('[data-addph]', el).forEach(b => b.onclick = () => editTask(null, { phase: b.dataset.addph }));
+  $$('.ed', el).forEach(a => a.onclick = e => { e.preventDefault(); editTask(a.closest('[data-t]').dataset.t); });
+  $$('.tk', el).forEach(c => c.onchange = () => {
+    const t = allTasks().find(x => x.id === c.closest('[data-t]').dataset.t);
+    setStatus(t, c.checked ? 'Hoàn thành' : (t.status && t.status !== 'Hoàn thành' ? t.status : 'Đang thực hiện'));
+    toast(c.checked ? 'Đã đánh dấu xong' : 'Đã bỏ đánh dấu'); rerender();
+  });
+  const ta = $('#tladd', el); if (ta) ta.onclick = () => editTask(null, {});
 }
 
 /* =========================================================
@@ -357,17 +460,18 @@ function vProgress(app, params) {
   const tab = params.get('xem') || 'ds';
   const p = progress();
   const st = store.get('status', {});
-  app.innerHTML = head('Tiến độ của tôi', 'Bấm vào nhãn trạng thái để đổi; thay đổi được lưu trên máy này.') + `
+  app.innerHTML = head('Tiến độ của tôi', 'Sửa, thêm, xóa việc và đổi trạng thái ngay trên web; thay đổi lưu trên trình duyệt này.') + `
   <div class="grid g4">
     <div class="card stat"><div class="n">${p.total}</div><div class="l">tổng số đầu việc</div></div>
     <div class="card stat"><div class="n">${p.done}</div><div class="l">đã hoàn thành</div></div>
     <div class="card stat"><div class="n">${p.doing}</div><div class="l">đang làm / chờ kết quả</div></div>
     <div class="card stat"><div class="n">${p.pct}%</div><div class="l">tỷ lệ hoàn thành</div><div class="bar" style="margin-top:8px"><i style="width:${p.pct}%"></i></div></div>
   </div>
-  <div class="tabs mt">${[['ds', 'Danh sách việc'], ['gantt', 'Biểu đồ Gantt'], ['check', 'Checklist của tôi'], ['sao-luu', 'Sao lưu']].map(t => `<a href="#/tien-do?xem=${t[0]}" class="${tab === t[0] || (t[0] === 'sao-luu' && params.has('sao-luu')) ? 'on' : ''}">${t[1]}</a>`).join('')}</div>
+  <div class="tabs mt">${[['ds', 'Danh sách việc'], ['gantt', 'Biểu đồ Gantt'], ['check', 'Checklist của tôi']].map(t => `<a href="#/tien-do?xem=${t[0]}" class="${tab === t[0] || (t[0] === 'sao-luu' && params.has('sao-luu')) ? 'on' : ''}">${t[1]}</a>`).join('')}</div>
   <div id="pv"></div>`;
   const pv = $('#pv');
-  if (params.has('sao-luu') || tab === 'sao-luu') {
+  if (params.has('sao-luu') || tab === 'sao-luu') { location.replace('#/sao-luu'); return; }
+  if (false) {
     pv.innerHTML = `<div class="card"><h3>Sao lưu và chuyển sang máy khác</h3><p>Trạng thái việc, checklist, ghi chú ma trận, điểm rà soát đã xử lý và flashcard đã thuộc đều lưu trong trình duyệt của máy này. Muốn dùng trên máy khác: bấm <b>Xuất</b> ở máy này, rồi <b>Nhập</b> file đó ở máy kia.</p>
       <div class="row"><button class="btn pri" id="ex">Xuất dữ liệu (.json)</button><label class="btn">Nhập dữ liệu<input type="file" id="im" accept=".json" hidden></label><span class="sp"></span><button class="btn" id="rsAll">Xóa hết dữ liệu trên máy này</button></div>
       </div>`;
@@ -381,10 +485,11 @@ function vProgress(app, params) {
     const todayIdx = W.findIndex(w => parseD(w.start) <= TODAY && TODAY <= parseD(w.end));
     pv.innerHTML = `<div class="legend" style="margin-bottom:10px"><span><i class="k-xong" style="background:#7fd1a6"></i>Đã xong</span><span><i style="background:#f0c94f"></i>Đang làm / chờ KQ</span><span><i style="background:#9fd0ef"></i>Kế hoạch dự kiến</span><span><i style="background:#ff9f66"></i>Mốc nộp & bảo vệ</span><span><i style="background:#fff4f4;border:1px solid #f3c7c7"></i>Tuần hiện tại</span></div>
     <div class="gantt"><table><thead><tr><th style="text-align:left;padding-left:10px">Đầu việc</th>${months.map(m => `<th colspan="${m.n}">T${+m.m.slice(5)}/${m.m.slice(2, 4)}</th>`).join('')}</tr><tr><th></th>${W.map((w, i) => `<th class="wh ${i === todayIdx ? 'today' : ''}" title="${fmtD(w.start)}–${fmtD(w.end)}">W${weeksOfMonth(w.start.slice(0, 7)).findIndex(x => x.start === w.start) + 1}<small>${+w.start.slice(8)}–${+w.end.slice(8)}/${+w.start.slice(5, 7)}</small></th>`).join('')}</tr></thead><tbody>
-    ${D.keHoach.phases.map(ph => `<tr class="ph"><td class="nm" colspan="${W.length + 1}">${esc(ph.title)}</td></tr>` + ph.tasks.map(t => {
+    ${KH().phases.map(ph => `<tr class="ph"><td class="nm" colspan="${W.length + 1}">${esc(ph.title)}</td></tr>` + ph.tasks.map(t => {
       const map = Object.fromEntries(t.weeks.map(w => [w[0], w[1]]));
-      return `<tr><td class="nm" title="${esc(t.name)}">${t.id} · ${esc(t.name)}</td>${W.map((w, i) => `<td class="w ${i === todayIdx ? 'today' : ''}" title="${fmtD(w.start)}–${fmtD(w.end)}">${map[i] ? `<i class="k-${map[i]}"></i>` : ''}</td>`).join('')}</tr>`; }).join('')).join('')}
-    </tbody></table></div>`;
+      return `<tr data-t="${esc(t.id)}"><td class="nm" title="${esc(t.name)} (bấm để sửa)"><a class="ed">${esc(t.id)} · ${esc(t.name)}</a></td>${W.map((w, i) => `<td class="w ${i === todayIdx ? 'today' : ''}" title="${fmtD(w.start)}–${fmtD(w.end)}">${map[i] ? `<i class="k-${kindOf(t, map[i])}"></i>` : ''}</td>`).join('')}</tr>`; }).join('')).join('')}
+    </tbody></table></div><p class="hint">Bấm tên việc để sửa tuần, trạng thái hoặc xóa. Việc đánh dấu xong sẽ tô màu "Đã xong".</p>`;
+    bindPlanEdit(pv);
     return;
   }
   if (tab === 'check') {
@@ -393,7 +498,7 @@ function vProgress(app, params) {
     const draw = () => {
       const L = store.get('check', []);
       const done = L.filter(x => x.done).length;
-      pv.innerHTML = `<div class="card"><div class="row"><h3 class="mb0">Checklist cá nhân</h3><span class="tag g">${done}/${L.length} xong</span><span class="sp"></span><select id="flt"><option value="all">Tất cả</option><option value="open">Chưa xong</option><option value="done">Đã xong</option></select></div>
+      pv.innerHTML = `<div class="card"><div class="row"><h3 class="mb0">Checklist cá nhân</h3><span class="soft" style="font-size:13px">bấm chữ để sửa, đổi ngày ở ô hạn, × để xóa</span><span class="tag g">${done}/${L.length} xong</span><span class="sp"></span><select id="flt"><option value="all">Tất cả</option><option value="open">Chưa xong</option><option value="done">Đã xong</option></select></div>
       <form class="row mt" id="add" style="margin-top:12px"><input type="text" id="nt" placeholder="Thêm việc cần làm…" style="flex:1;min-width:200px" required><input type="date" id="nd"><button class="btn pri">Thêm</button></form>
       <div id="cl" style="margin-top:8px"></div>
       </div>`;
@@ -402,10 +507,11 @@ function vProgress(app, params) {
         const L2 = store.get('check', []).filter(x => f.value === 'all' || (f.value === 'done' ? x.done : !x.done))
           .sort((a, b) => (a.done - b.done) || (a.due || '9').localeCompare(b.due || '9'));
         $('#cl').innerHTML = L2.map(x => { const d = x.due ? days(parseD(x.due)) : null;
-          return `<div class="check ${x.done ? 'done' : ''}" data-id="${x.id}"><input type="checkbox" ${x.done ? 'checked' : ''}><div class="tx" contenteditable="true" spellcheck="false">${esc(x.t)}</div>${x.due ? `<span class="cd ${x.done ? 'done' : d < 0 ? 'soon' : d <= 3 ? 'soon' : ''}">${fmtD(x.due).slice(0, 5)}${!x.done ? (d < 0 ? ' · trễ ' + (-d) + ' ngày' : d === 0 ? ' · hôm nay' : '') : ''}</span>` : ''}<button class="x" title="Xóa">×</button></div>`; }).join('') || '<div class="empty">Trống</div>';
+          return `<div class="check ${x.done ? 'done' : ''}" data-id="${x.id}"><input type="checkbox" class="cb" ${x.done ? 'checked' : ''}><div class="tx" contenteditable="true" spellcheck="false" title="Bấm để sửa nội dung">${esc(x.t)}</div>${x.due && !x.done && d <= 3 ? `<span class="cd soon">${d < 0 ? 'trễ ' + (-d) + ' ngày' : d === 0 ? 'hôm nay' : 'còn ' + d + ' ngày'}</span>` : ''}<input type="date" class="dd" value="${x.due || ''}" title="Đổi hạn"><button class="x" title="Xóa">×</button></div>`; }).join('') || '<div class="empty">Trống</div>';
         $$('.check', pv).forEach(row => {
           const id = row.dataset.id; const upd = fn => { const L3 = store.get('check', []); const it = L3.find(z => z.id === id); fn(it, L3); store.set('check', L3); };
-          $('input', row).onchange = e => { upd(it => it.done = e.target.checked); draw(); };
+          $('.cb', row).onchange = e => { upd(it => it.done = e.target.checked); draw(); };
+          $('.dd', row).onchange = e => { upd(it => it.due = e.target.value); draw(); };
           $('.x', row).onclick = () => { const L3 = store.get('check', []).filter(z => z.id !== id); store.set('check', L3); draw(); };
           $('.tx', row).onblur = e => upd(it => it.t = e.target.textContent.trim());
         });
@@ -417,16 +523,15 @@ function vProgress(app, params) {
     draw();
     return;
   }
-  pv.innerHTML = `<div class="row" style="margin-bottom:12px"><select id="fs"><option value="">Mọi trạng thái</option>${STATUSES.map(s => `<option>${s}</option>`).join('')}</select><span class="soft" style="font-size:13.5px">Mẹo: bấm vào nhãn trạng thái để chuyển vòng Chưa bắt đầu → Đang thực hiện → Chờ kết quả → Hoàn thành.</span></div>` +
-  D.keHoach.phases.map(ph => { const ts = ph.tasks; const dn = ts.filter(t => statusOf(t) === 'Hoàn thành').length;
-    return `<div class="phase"><h3>${esc(ph.title)}<span class="tag g">${dn}/${ts.length}</span></h3><div class="bar" style="margin-bottom:8px"><i style="width:${dn / ts.length * 100}%"></i></div><div class="card" style="padding:4px 6px">
-    ${ts.map(t => `<div class="task" data-st="${statusOf(t)}"><div class="id">${t.id}</div><div><div class="nm">${esc(t.name)}</div><div class="ds">${esc(t.desc)}</div>${t.marks.length ? `<div class="mk">${t.marks.map(m => `<span class="tag ${parseD(m.end) < TODAY ? '' : 'w'}">${esc(m.label)} · ${fmtD(m.start).slice(0, 5)}–${fmtD(m.end).slice(0, 5)}</span>`).join('')}</div>` : ''}</div>
-      <button class="st ${st[t.id] && st[t.id] !== t.status ? 'changed' : ''}" data-id="${t.id}" data-s="${statusOf(t)}" title="Trong Excel: ${esc(t.status)}">${statusOf(t)}</button></div>`).join('')}</div></div>`; }).join('');
+  pv.innerHTML = `<div class="row" style="margin-bottom:12px"><select id="fs"><option value="">Mọi trạng thái</option>${STATUSES.map(s => `<option>${s}</option>`).join('')}</select><span class="soft" style="font-size:13.5px">Bấm nhãn trạng thái để chuyển vòng; bấm <b>✎ sửa</b> để đổi tên, tuần, giai đoạn hoặc xóa; <b>+ Thêm việc</b> ở mỗi giai đoạn.</span><span class="sp"></span>${store.get('kh', null) ? '<a class="btn sm" href="#/sao-luu">Khôi phục kế hoạch gốc</a>' : ''}</div>` +
+  KH().phases.map(ph => { const ts = ph.tasks; const dn = ts.filter(t => statusOf(t) === 'Hoàn thành').length;
+    return `<div class="phase"><h3>${esc(ph.title)}<span class="tag g">${dn}/${ts.length}</span><span class="sp"></span><button class="btn sm" data-addph="${esc(ph.id)}">+ Thêm việc</button></h3><div class="bar" style="margin-bottom:8px"><i style="width:${ts.length ? dn / ts.length * 100 : 0}%"></i></div><div class="card" style="padding:4px 6px">
+    ${ts.map(t => `<div class="task" data-st="${statusOf(t)}" data-t="${esc(t.id)}"><div class="id">${esc(t.id)}</div><div><div class="nm">${esc(t.name)} <a class="ed edi" title="Sửa việc này">✎ sửa</a></div><div class="ds">${esc(t.desc)}</div>${t.marks.length ? `<div class="mk">${t.marks.map(m => `<span class="tag ${parseD(m.end) < TODAY ? '' : 'w'}">${esc(m.label)} · ${fmtD(m.start).slice(0, 5)}–${fmtD(m.end).slice(0, 5)}</span>`).join('')}</div>` : ''}</div>
+      <button class="st ${st[t.id] && st[t.id] !== t.status ? 'changed' : ''}" data-id="${t.id}" data-s="${statusOf(t)}" title="Bấm để đổi trạng thái">${statusOf(t)}</button></div>`).join('')}</div></div>`; }).join('');
+  bindPlanEdit(pv);
   $$('.st', pv).forEach(b => b.onclick = () => {
-    const s = store.get('status', {}); const t = allTasks().find(x => x.id === b.dataset.id);
-    const next = STATUSES[(STATUSES.indexOf(statusOf(t)) + 1) % STATUSES.length];
-    if (next === t.status) delete s[t.id]; else s[t.id] = next;
-    store.set('status', s); const y = scrollY; route(); scrollTo(0, y);
+    const t = allTasks().find(x => x.id === b.dataset.id);
+    setStatus(t, STATUSES[(STATUSES.indexOf(statusOf(t)) + 1) % STATUSES.length]); rerender();
   });
   $('#fs').onchange = e => $$('.task', pv).forEach(r => r.style.display = !e.target.value || r.dataset.st === e.target.value ? '' : 'none');
 }
@@ -458,6 +563,7 @@ function vKnow(app, tab, params) {
       <h4 class="mt">Áp dụng trong bài của bạn</h4><div class="map">${t.apDung.map(x => `<div><span class="k">${x[0]}</span><span>${linkCites(x[1])}</span></div>`).join('')}</div>
       ${extra(t.extra)}
       <details class="acc mt"><summary>Tự hỏi – tự trả lời</summary><div class="in"><ul>${t.hoi.map(q => `<li>${q}</li>`).join('')}</ul></div></details>
+      ${noteBox('lt:' + t.id, 'Lý thuyết: ' + t.ten)}
     </div>`).join('') + `<h2 class="mt2">Các lý thuyết, mô hình khác được nhắc trong bài</h2><div class="grid g2">${D.lyThuyetLienQuan.map(t => `<div class="card"><h3>${t.ten}</h3><div class="row" style="margin-bottom:6px"><span class="soft" style="font-size:13.5px">${linkCites(t.tacGia)}</span><span class="sp"></span>${t.sec.map(s => secLink(s)).join(' ')}</div><p class="mb0" style="font-size:14.5px">${linkCites(t.noiDung)}</p></div>`).join('')}</div>
     <div class="card mt"><h3>Ba lý thuyết ráp vào mô hình thế nào</h3>${modelSVG()}</div>`;
   } else if (tab === 'khai-niem') {
@@ -470,6 +576,7 @@ function vKnow(app, tab, params) {
       ${k.giaiDoan.map(g => `<div class="era"><b>${g[0]}</b><div>${linkCites(g[1])}</div></div>`).join('')}
       <div class="def"><b>Định nghĩa đề tài sử dụng</b>${linkCites(k.dinhNghia)}<div class="soft" style="font-size:13px;margin-top:6px">Kế thừa: ${linkCites(k.keThua)}</div></div>
       ${k.canhBao ? `<div class="warnbox"><b>Lưu ý:</b> ${k.canhBao} <a href="#/ra-soat">Xem rà soát</a></div>` : ''}
+      ${noteBox('kn:' + k.id, 'Khái niệm: ' + k.ten)}
     </div>`).join('');
     const k = params.get('k'); if (k) setTimeout(() => { const el = $('#kn-' + k); el && el.scrollIntoView({ behavior: 'smooth' }); }, 30);
   } else {
@@ -477,7 +584,7 @@ function vKnow(app, tab, params) {
     D.phuongPhap.map(g => `<h2 class="mt2">${g.nhom}</h2>` + g.items.map(m => `<details class="acc" id="pp-${m.id}"><summary>${m.ten}<span class="tag" style="font-weight:500">${m.en}</span></summary><div class="in">
       <div class="row" style="margin-bottom:8px">${m.so.map(s => `<span class="num">${esc(s)}</span>`).join('')}<span class="sp"></span>${secLink(m.sec)}</div>
       <div class="m3"><div class="a"><h4>Là gì</h4>${linkCites(m.la)}</div><div class="b"><h4>Dùng thế nào</h4>${linkCites(m.cach)}</div><div class="c"><h4>Áp dụng trong bài</h4>${linkCites(m.apDung)}</div></div>
-      ${extra(m.extra)}</div></details>`).join('')).join('');
+      ${extra(m.extra)}${noteBox('pp:' + m.id, 'Phương pháp: ' + m.ten)}</div></details>`).join('')).join('');
   }
 }
 
@@ -636,6 +743,14 @@ function vScales(app, params) {
    ========================================================= */
 function vOutline(app, n, params) {
   const P = D.deCuong.parts;
+  if (n === 'tat-ca') {
+    app.innerHTML = head('Đề cương (toàn bộ)', 'Bản in toàn bộ đề cương. Bấm nút bên dưới, chọn máy in "Lưu dưới dạng PDF" để xuất file PDF.', 'Bài làm') +
+      `<div class="row noprint" style="margin-bottom:14px"><button class="btn pri" id="pr">In / Xuất PDF</button><a class="btn" href="#/de-cuong/1">← Về chế độ đọc</a></div>
+      <article class="doc">${P.map(p => `<h1 class="parth">${p.num}. ${esc(p.title)}</h1>${[].concat(p.intro).join('')}${p.sections.map(s => `<h${Math.min(5, s.level)}>${s.num}. ${esc(s.title)}</h${Math.min(5, s.level)}>${[].concat(s.html).join('')}`).join('')}`).join('')}</article>`;
+    $('#pr').onclick = () => window.print();
+    if (params.get('in') === '1') setTimeout(() => window.print(), 600);
+    return;
+  }
   const part = P.find(p => p.num === n) || P[0];
   const idx = P.indexOf(part);
   const hq = params.get('tim') || '';
@@ -644,15 +759,18 @@ function vOutline(app, n, params) {
   const intro = [].concat(part.intro).join('');
   const body = (intro ? mark(intro) : '') + part.sections.map(s => {
     const lv = Math.min(5, s.level);
-    return `<h${lv} id="${sid(s.num)}">${s.num}. ${esc(s.title)}</h${lv}>${mark([].concat(s.html).join(''))}`;
+    const h = [].concat(s.html).join('');
+    return `<h${lv} id="${sid(s.num)}">${s.num}. ${esc(s.title)}</h${lv}>${mark(h)}${h ? noteBox('dc:' + s.num, 'Đề cương ' + s.num + '. ' + s.title) : ''}`;
   }).join('');
   const short = t => t.replace(/, đối tượng và phạm vi nghiên cứu$/, ', phạm vi').replace(/^Cách tiếp cận, phương pháp nghiên cứu$/, 'Phương pháp nghiên cứu');
   app.innerHTML = head('Đề cương', `Giữ nguyên các mục như trong đề cương. Bấm vào trích dẫn (gạch chân chấm) để xem tài liệu.`, 'Bài làm') + `
+  <div class="row noprint" style="margin:-6px 0 12px"><button class="btn sm" id="prp">In / Xuất PDF phần này</button><a class="btn sm" href="#/de-cuong/tat-ca">In / Xuất PDF toàn bộ đề cương</a></div>
   <div class="tabs">${P.map(p => `<a href="#/de-cuong/${p.num}" class="${p === part ? 'on' : ''}">${p.num}. ${esc(short(p.title))}</a>`).join('')}</div>
   <div class="read"><nav class="toc" id="toc"><div class="row" style="padding:4px 8px 8px"><input type="search" id="cq" placeholder="Tìm trong phần này…" value="${esc(hq)}" style="width:100%"></div>
     ${part.sections.map(s => `<a href="#/de-cuong/${part.num}?muc=${s.num}" data-s="${sid(s.num)}" class="l${s.level}">${s.num} ${esc(s.title)}</a>`).join('')}</nav>
   <div><article class="doc"><h1 class="parth" id="top">${part.num}. ${esc(part.title)}</h1>${body}</article>
   <div class="chnav">${idx > 0 ? `<a class="btn" href="#/de-cuong/${P[idx - 1].num}">← Phần ${P[idx - 1].num}</a>` : '<span></span>'}${idx < P.length - 1 ? `<a class="btn pri" href="#/de-cuong/${P[idx + 1].num}">Phần ${P[idx + 1].num}: ${esc(short(P[idx + 1].title))} →</a>` : `<a class="btn" href="#/ma-tran">Tài liệu tham khảo →</a>`}</div></div></div>`;
+  $('#prp').onclick = () => window.print();
   $('#cq').onchange = e => location.hash = `#/de-cuong/${part.num}` + (e.target.value ? '?tim=' + encodeURIComponent(e.target.value) : '');
   const m = params.get('muc');
   if (m && m !== part.num) setTimeout(() => { const el = document.getElementById(sid(m)); if (el) { el.scrollIntoView({ block: 'start' }); el.style.background = '#fff1a8'; setTimeout(() => el.style.background = '', 1600); } }, 30);
@@ -676,6 +794,7 @@ function vThesis(app) {
       ${c.muc.map(m => `<tr><td><b>${m[0]}</b></td><td>${esc(m[1])}</td><td>${m[2].length ? m[2].map(dc).join(', ') : '<span class="soft">—</span>'}</td></tr>`).join('')}</tbody></table></div>
     <details class="acc mt" open><summary>Hướng dẫn viết ${c.so === 'KL' ? 'phần Kết luận và kiến nghị' : 'chương ' + c.so}</summary><div class="in"><ul style="margin:0;padding-left:18px">${c.huongDan.map(h => `<li style="margin:5px 0">${esc(h)}</li>`).join('')}</ul></div></details>
     ${c.noiDung ? `<details class="acc mt"><summary>Đọc nội dung chương</summary><div class="in doc">${linkCites(c.noiDung)}</div></details>` : ''}
+    ${noteBox('kl:' + c.so, c.so === 'KL' ? 'Kết luận và kiến nghị' : 'Chương ' + c.so + ': ' + c.ten)}
   </div>`).join('')}</div>
   ${K.sau ? `<p class="note mt">${esc(K.sau)}</p>` : ''}`;
 }
@@ -737,6 +856,27 @@ function flashDeck(kind) {
   if (!kind || kind === 'tn') D.thuatNgu.forEach((t, i) => cards.push({ id: 'tn-' + i, f: t[1], s: 'Thuật ngữ tiếng Anh', b: '<b>' + t[0] + '</b><br>' + linkCites(t[2]), sec: t[3] }));
   return cards;
 }
+const partsOfQ = q => [...new Set(String(q.muc).split(/[,;–]\s*/).map(x => x.trim()[0]).filter(Boolean))];
+/* thống kê đúng/sai theo phần, theo câu */
+function recordAns(q, ok) {
+  const S = store.get('kts', { p: {}, q: {}, h: [] }); const p = partsOfQ(q)[0]; const qi = D.tracNghiem.indexOf(q);
+  S.p[p] = S.p[p] || { n: 0, ok: 0 }; S.p[p].n++; if (ok) S.p[p].ok++;
+  S.q[qi] = S.q[qi] || { n: 0, sai: 0 }; S.q[qi].n++; if (!ok) S.q[qi].sai++;
+  store.set('kts', S);
+}
+function statsHTML() {
+  const S = store.get('kts', { p: {}, q: {}, h: [] });
+  const rows = D.deCuong.parts.map(p => { const x = S.p[p.num]; const r = x && x.n ? x.ok / x.n : null;
+    const lv = r == null ? ['', 'Chưa làm'] : r >= .8 ? ['g', 'Vững'] : r >= .6 ? ['w', 'Khá, ôn thêm'] : ['r', 'Cần ôn lại'];
+    return `<tr class="${r != null && r < .6 ? 'weak' : ''}"><td><b>Phần ${p.num}</b> · ${esc(p.title)}</td><td>${x ? x.ok + '/' + x.n : '—'}</td><td style="min-width:140px">${r == null ? '' : `<div class="bar"><i style="width:${Math.round(r * 100)}%;background:${r >= .8 ? 'var(--g)' : r >= .6 ? '#d69e2e' : 'var(--bad)'}"></i></div><small>${Math.round(r * 100)}%</small>`}</td><td><span class="tag ${lv[0]}">${lv[1]}</span></td><td><a class="btn sm" href="#/on-tap?xem=kiem-tra&de=${p.num}">Làm bài</a> <a class="btn sm" href="#/de-cuong/${p.num}">Đọc lại</a></td></tr>`; }).join('');
+  const hard = Object.entries(S.q).filter(([, v]) => v.sai > 0).sort((a, b) => b[1].sai / b[1].n - a[1].sai / a[1].n || b[1].sai - a[1].sai).slice(0, 5);
+  const any = Object.keys(S.p).length;
+  return `<div class="card mt"><div class="row"><h3 class="mb0">Thống kê theo từng phần</h3><span class="soft" style="font-size:13px">cộng dồn mọi lần làm bài kiểm tra và luyện trắc nghiệm</span><span class="sp"></span>${any ? '<button class="btn sm" id="kreset">Xóa thống kê</button>' : ''}</div>
+    ${any ? `<div class="tbl mt"><table class="t kst"><thead><tr><th>Phần</th><th>Đúng</th><th>Tỉ lệ</th><th>Đánh giá</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+    ${hard.length ? `<h4 class="mt">Câu bạn hay sai nhất</h4><ol class="hard">${hard.map(([i, v]) => { const q = D.tracNghiem[i]; return q ? `<li>${esc(q.hoi)} <span class="soft">(sai ${v.sai}/${v.n} lần)</span> ${String(q.muc).split(/,\s*/).map(s => secLink(s.trim())).join(' ')}<div class="soft" style="font-size:13.5px">Đáp án: ${esc(q.chon[q.dung])}</div></li>` : ''; }).join('')}</ol>` : ''}
+    ${S.h.length ? `<h4 class="mt">Các lần làm gần đây</h4><div class="chips">${S.h.slice(-10).reverse().map(h => `<span class="tag">${h.at} · ${h.de === 'tong' ? 'Tổng hợp' : 'Phần ' + h.de}: ${h.ok}/${h.n}</span>`).join(' ')}</div>` : ''}`
+    : '<p class="soft mb0" style="margin-top:8px">Chưa có dữ liệu. Làm một bài kiểm tra để thấy phần nào còn yếu.</p>'}</div>`;
+}
 function vStudy(app, params) {
   const tab = params.get('xem') || 'phan-bien';
   app.innerHTML = head('Ôn tập', 'Luyện để nắm chắc bài: câu hỏi phản biện, bài kiểm tra theo từng phần và bài tổng hợp, flashcard, trắc nghiệm và thuật ngữ. Nội dung cập nhật theo đề cương 13.12.') +
@@ -776,7 +916,7 @@ function vStudy(app, params) {
   } else if (tab === 'kiem-tra') {
     const de = params.get('de') || '';
     const parts = D.deCuong.parts;
-    const partsOf = q => [...new Set(String(q.muc).split(/[,;–]\s*/).map(x => x.trim()[0]).filter(Boolean))];
+    const partsOf = partsOfQ;
     const pool = p => D.tracNghiem.filter(q => partsOf(q).includes(p));
     const kt = store.get('kt', {});
     const shuffle = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
@@ -784,7 +924,8 @@ function vStudy(app, params) {
     if (!de) {
       ov.innerHTML = `<p class="note">Bài kiểm tra lấy câu hỏi từ ngân hàng trắc nghiệm (${D.tracNghiem.length} câu, cập nhật theo đề cương 13.12). Làm hết rồi bấm <b>Nộp bài</b> mới hiện đáp án và giải thích. Điểm lưu trên trình duyệt của bạn.</p>
       <div class="grid g3">${parts.map(p => { const n = pool(p.num).length; return `<a class="card ktc" href="#/on-tap?xem=kiem-tra&de=${p.num}"><div class="tag">Phần ${p.num}</div><h3 style="margin:8px 0 4px">${esc(p.title)}</h3><div class="soft" style="font-size:13.5px">${Math.min(10, n)} câu ngẫu nhiên / ${n} câu trong ngân hàng</div>${res(p.num)}</a>`; }).join('')}
-      <a class="card ktc tong" href="#/on-tap?xem=kiem-tra&de=tong"><div class="tag g">Tổng hợp</div><h3 style="margin:8px 0 4px">Bài kiểm tra tổng hợp</h3><div class="soft" style="font-size:13.5px">20 câu trộn đều cả 5 phần</div>${res('tong')}</a></div>`;
+      <a class="card ktc tong" href="#/on-tap?xem=kiem-tra&de=tong"><div class="tag g">Tổng hợp</div><h3 style="margin:8px 0 4px">Bài kiểm tra tổng hợp</h3><div class="soft" style="font-size:13.5px">20 câu trộn đều cả 5 phần</div>${res('tong')}</a></div>${statsHTML()}`;
+      const kr = $('#kreset'); if (kr) kr.onclick = () => { if (!kr.dataset.sure) { kr.dataset.sure = 1; kr.textContent = 'Bấm lần nữa để xóa'; return; } localStorage.removeItem('kl.kts'); rerender(); };
       return;
     }
     let Q;
@@ -813,6 +954,7 @@ function vStudy(app, params) {
       $$('.quiz .card', ov).forEach(card => {
         const q = Q[card.dataset.k]; const j = pick[card.dataset.k];
         if (j === q.dung) ok++;
+        recordAns(q, j === q.dung);
         $$('.opt', card).forEach(x => { x.classList.remove('sel'); if (+x.dataset.j === q.dung) x.classList.add('ok'); else if (+x.dataset.j === j) x.classList.add('no'); });
         const ex = $('.ex', card); ex.hidden = false;
         ex.innerHTML = (j === q.dung ? '✅ ' : j == null ? '⚪ Chưa chọn. ' : '❌ ') + linkCites(esc(q.giai).replace(/&amp;/g, '&')) + ' ' + String(q.muc).split(/,\s*/).map(s => secLink(s.trim())).join(' ');
@@ -822,9 +964,10 @@ function vStudy(app, params) {
       const better = !prev || ok / Q.length > prev.bestR;
       kt[de] = { last: `${ok}/${Q.length}`, best: better ? `${ok}/${Q.length}` : prev.best, bestR: better ? ok / Q.length : prev.bestR, at: new Date().toISOString().slice(0, 10) };
       store.set('kt', kt);
+      const S = store.get('kts', { p: {}, q: {}, h: [] }); S.h.push({ de, ok, n: Q.length, at: new Date().toISOString().slice(0, 10) }); S.h = S.h.slice(-50); store.set('kts', S);
       $('#nopw').style.display = 'none';
       $('#kq').innerHTML = `<div class="card mt" style="text-align:center"><div style="font-size:42px;font-weight:800;color:${pct >= 80 ? 'var(--g)' : pct >= 50 ? '#b7791f' : 'var(--bad)'}">${ok}/${Q.length}</div><div>${pct >= 80 ? 'Rất tốt, bạn nắm chắc phần này.' : pct >= 50 ? 'Khá ổn, xem lại các câu sai bên trên nhé.' : 'Nên đọc lại đề cương phần này rồi làm lại.'}</div>
-        <div class="row" style="justify-content:center;margin-top:12px"><a class="btn pri" href="#/on-tap?xem=kiem-tra&de=${de}&r=${Date.now()}">Làm lại (câu mới)</a><a class="btn" href="#/on-tap?xem=kiem-tra">Chọn bài khác</a></div></div>`;
+        <div class="row" style="justify-content:center;margin-top:12px"><a class="btn pri" href="#/on-tap?xem=kiem-tra&de=${de}&r=${Date.now()}">Làm lại (câu mới)</a><a class="btn" href="#/on-tap?xem=kiem-tra">Xem thống kê theo phần</a></div></div>`;
       $('#kq').scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
   } else if (tab === 'trac-nghiem') {
@@ -837,6 +980,7 @@ function vStudy(app, params) {
       $$('.opt', card).forEach(b => b.onclick = () => {
         if (done) return; done = true; answered++;
         const j = +b.dataset.j; if (j === q.dung) score++;
+        recordAns(D.tracNghiem[q.i], j === q.dung);
         $$('.opt', card).forEach(x => { if (+x.dataset.j === q.dung) x.classList.add('ok'); else if (x === b) x.classList.add('no'); });
         const ex = $('.ex', card); ex.hidden = false; ex.innerHTML = (j === q.dung ? '✅ ' : '❌ ') + linkCites(esc(q.giai).replace(/&amp;/g, '&')) + ' ' + q.muc.split(/,\s*/).map(s => secLink(s)).join(' ');
         $('#qs').textContent = `${answered}/${Q.length} câu · ${score} đúng`;
@@ -871,6 +1015,62 @@ function vReview(app) {
 }
 
 /* =========================================================
+   CÂU HỎI HỘI ĐỒNG
+   ========================================================= */
+function vCouncil(app, params) {
+  const H = D.hoiDong; const PB = D.phanBien; const done = store.get('hd', {});
+  const items = H.flatMap((g, gi) => g.cau.map((c, ci) => 'c' + gi + '-' + ci).concat(g.pb.map(i => 'p' + i)));
+  const nd = items.filter(k => done[k]).length;
+  const secs = arr => arr.map(s => secLink(s, s)).join(' ');
+  const card = (key, hoi, body, tag) => `<div class="card hq ${done[key] ? 'ok' : ''}" id="hq-${key}"><div class="hqh"><label class="hqd" title="Đánh dấu đã luyện"><input type="checkbox" data-hd="${key}" ${done[key] ? 'checked' : ''}></label><b>${esc(hoi)}</b>${tag ? `<span class="tag">${tag}</span>` : ''}</div>
+    <details class="acc"><summary>Gợi ý trả lời</summary><div class="in">${body}</div></details>${noteBox('hd:' + key, 'Hội đồng: ' + hoi)}</div>`;
+  app.innerHTML = head('Câu hỏi hội đồng hay hỏi', 'Gợi ý trả lời lấy từ nội dung đề cương 13.12, có số mục để mở đoạn gốc. Tự trả lời thành tiếng trước, rồi mới mở gợi ý; luyện xong thì tick ô vuông.', 'Ôn tập') + `
+  <div class="card row" style="margin-bottom:14px"><b>Đã luyện ${nd}/${items.length} câu</b><div class="bar" style="flex:1;min-width:120px"><i style="width:${Math.round(nd / items.length * 100)}%"></i></div><button class="btn pri sm" id="rnd">Hỏi ngẫu nhiên 1 câu</button><button class="btn sm" id="oa">Mở tất cả gợi ý</button>${nd ? '<button class="btn sm" id="hreset">Bỏ đánh dấu tất cả</button>' : ''}</div>
+  ${H.map((g, gi) => `<h2 class="mt2">${gi + 1}. ${esc(g.nhom)}</h2>
+    ${g.cau.map((c, ci) => card('c' + gi + '-' + ci, c.hoi, `<ul>${c.y.map(y => `<li>${linkCites(esc(y).replace(/&amp;/g, '&'))}</li>`).join('')}</ul><div class="row">${secs(c.muc)}</div>${c.luuY ? `<div class="warnbox">${esc(c.luuY)}</div>` : ''}`)).join('')}
+    ${g.pb.map(i => { const q = PB[i]; return q ? card('p' + i, q.hoi, `<p>${linkCites(esc(q.dap).replace(/&amp;/g, '&'))}</p><div class="row">${q.muc.split(/,\s*/).map(s => { const m = s.match(/\d+(\.\d+)+/); return m ? secLink(m[0]) : ''; }).join(' ')}</div>${q.luuY ? `<div class="warnbox">${esc(q.luuY)}</div>` : ''}`, 'phản biện') : ''; }).join('')}`).join('')}`;
+  $$('[data-hd]', app).forEach(c => c.onchange = () => { const d = store.get('hd', {}); if (c.checked) d[c.dataset.hd] = 1; else delete d[c.dataset.hd]; store.set('hd', d); rerender(); });
+  $('#oa').onclick = () => $$('.hq details.acc', app).forEach(d => d.open = true);
+  const hr = $('#hreset'); if (hr) hr.onclick = () => { if (!hr.dataset.sure) { hr.dataset.sure = 1; hr.textContent = 'Bấm lần nữa để bỏ'; return; } store.set('hd', {}); rerender(); };
+  const go = k => { const el = $('#hq-' + k); if (!el) return; $$('.hq', app).forEach(x => x.classList.remove('pick')); el.classList.add('pick'); $('details.acc', el).open = false; el.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+  $('#rnd').onclick = () => { const left = items.filter(k => !store.get('hd', {})[k]); const pool = left.length ? left : items; go(pool[Math.floor(Math.random() * pool.length)]); };
+  const q = params.get('q'); if (q) setTimeout(() => { go(q); const el = $('#hq-' + q); if (el) $('details.acc', el).open = true; }, 30);
+}
+
+/* =========================================================
+   GHI CHÚ CỦA TÔI
+   ========================================================= */
+function vNotes(app) {
+  const N = Object.entries(store.get('notes', {})).sort((a, b) => (b[1].at || '').localeCompare(a[1].at || ''));
+  const M = Object.entries(store.get('mt', {})).filter(([id, n]) => n && n.note && REF[id]);
+  app.innerHTML = head('Ghi chú của tôi', 'Tất cả ghi chú bạn viết ở các mục (khái niệm, lý thuyết, phương pháp, đề cương, khóa luận, câu hỏi hội đồng, ma trận). Sửa trực tiếp ở đây hoặc ở trang gốc; mọi ghi chú lưu trên trình duyệt này.', 'Của tôi') + `
+  <div class="row" style="margin-bottom:14px"><input type="search" id="nq" placeholder="Lọc ghi chú…" style="flex:1;max-width:420px"><span class="sp"></span><button class="btn sm" id="nexp">Tải ghi chú (.txt)</button><a class="btn sm" href="#/sao-luu">Sao lưu toàn bộ</a></div>
+  <div id="nl">${N.length || M.length ? '' : '<div class="empty">Chưa có ghi chú nào. Mở một khái niệm, mục đề cương hay câu hỏi hội đồng rồi bấm "📝 Ghi chú của tôi" để viết.</div>'}
+  ${N.map(([k, n]) => `<div class="card nitem"><div class="row"><b>${esc(n.t || k)}</b><span class="sp"></span><span class="soft" style="font-size:12.5px">${esc(n.at || '')}</span>${n.h ? `<a class="btn sm" href="${esc(n.h)}">Mở mục</a>` : ''}</div><textarea data-note="${esc(k)}" data-title="${esc(n.t || k)}" rows="3">${esc(n.v)}</textarea></div>`).join('')}
+  ${M.length ? `<h2 class="mt2">Ghi chú trong ma trận tài liệu</h2>${M.map(([id, n]) => { const r = REF[id]; return `<div class="card nitem"><div class="row"><b>${esc(r.authors.split(',')[0])} (${esc(r.year)})</b> <span class="soft">${esc(r.title)}</span><span class="sp"></span><a class="btn sm" href="#/ma-tran?r=${id}">Mở</a></div><p class="mb0" style="white-space:pre-wrap">${esc(n.note)}</p></div>`; }).join('')}` : ''}</div>`;
+  $('#nq').oninput = e => { const q = fold(e.target.value); $$('.nitem', app).forEach(c => c.style.display = fold(c.textContent + ' ' + ($('textarea', c) || {}).value).includes(q) ? '' : 'none'); };
+  $('#nexp').onclick = () => download('ghi-chu-cua-toi.txt', N.map(([k, n]) => `## ${n.t || k} (${n.at || ''})\n${n.v}\n`).join('\n') + M.map(([id, n]) => `## Ma trận: ${REF[id].authors.split(',')[0]} (${REF[id].year}) ${REF[id].title}\n${n.note}\n`).join('\n'));
+}
+
+/* =========================================================
+   SAO LƯU
+   ========================================================= */
+function vBackup(app) {
+  const has = k => localStorage.getItem('kl.' + k) != null;
+  const L = [['kh', 'Kế hoạch đã sửa trên web (thêm, sửa, xóa việc, đổi tuần) ở Timeline, Tiến độ, Gantt'], ['status', 'Trạng thái từng việc (tick xong, đổi trạng thái)'], ['check', 'Checklist cá nhân'], ['notes', 'Ghi chú của tôi ở các mục'], ['mt', 'Ghi chú, nhóm, mức liên quan, link PDF trong ma trận tài liệu'], ['rs', 'Điểm rà soát đã xử lý'], ['fc', 'Flashcard đã thuộc'], ['kt', 'Điểm bài kiểm tra'], ['kts', 'Thống kê đúng sai theo từng phần'], ['hd', 'Câu hỏi hội đồng đã luyện']];
+  app.innerHTML = head('Sao lưu & chuyển máy', 'Mọi thứ bạn nhập hoặc bấm trên web chỉ lưu trong trình duyệt của máy này. Xóa lịch sử duyệt web, dùng tab ẩn danh hoặc đổi máy, đổi trình duyệt là không thấy nữa, nên thỉnh thoảng hãy bấm Xuất để giữ một file sao lưu.', 'Của tôi') + `
+  <div class="card"><h3>Dữ liệu đang lưu trên trình duyệt này</h3><ul class="bk">${L.map(x => `<li><span class="tag ${has(x[0]) ? 'g' : ''}">${has(x[0]) ? 'có dữ liệu' : 'trống'}</span> ${x[1]}</li>`).join('')}</ul>
+    <div class="row mt"><button class="btn pri" id="ex">Xuất dữ liệu (.json)</button><label class="btn">Nhập dữ liệu từ file<input type="file" id="im" accept=".json" hidden></label></div>
+    <p class="soft" style="font-size:13.5px;margin:10px 0 0">Chuyển máy: bấm <b>Xuất</b> ở máy cũ, gửi file sang máy mới, mở web rồi bấm <b>Nhập</b>. Nhập sẽ ghi đè dữ liệu cùng loại trên máy mới.</p></div>
+  <div class="card mt"><h3>Khôi phục</h3><div class="row"><button class="btn" id="rkh" ${has('kh') ? '' : 'disabled'}>Khôi phục kế hoạch gốc từ file Excel</button><button class="btn danger" id="rsAll">Xóa hết dữ liệu trên máy này</button></div>
+    <p class="soft" style="font-size:13.5px;margin:10px 0 0">Khôi phục kế hoạch gốc sẽ bỏ các việc bạn đã thêm, sửa, xóa trên web (trạng thái tick xong vẫn giữ). Nên Xuất dữ liệu trước khi bấm.</p></div>`;
+  $('#ex').onclick = exportAll; $('#im').onchange = e => e.target.files[0] && importAll(e.target.files[0]);
+  const two = (b, fn) => b.onclick = () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Bấm lần nữa để xác nhận'; return; } fn(); };
+  two($('#rkh'), () => { localStorage.removeItem('kl.kh'); SIDX = null; toast('Đã khôi phục kế hoạch gốc'); route(); });
+  two($('#rsAll'), () => { KEYS.concat(['checkFilter', 'mtView']).forEach(k => localStorage.removeItem('kl.' + k)); toast('Đã xóa dữ liệu trên máy này'); route(); });
+}
+
+/* =========================================================
    TÌM KIẾM TOÀN CỤC
    ========================================================= */
 let SIDX;
@@ -887,6 +1087,10 @@ function buildIndex() {
   allTasks().forEach(t => L.push({ k: 'Tiến độ', t: t.name, x: t.desc, h: '#/tien-do' }));
   D.thangDo.forEach(s => s.cau.forEach(c => L.push({ k: 'Thang đo · ' + s.ma, t: c.ma + ' ' + c.cauHoi, x: c.en, h: '#/thang-do' })));
   D.raSoat.forEach(i => L.push({ k: 'Rà soát', t: i.tieuDe, x: i.noiDung, h: '#/ra-soat' }));
+  D.hoiDong.forEach((g, gi) => g.cau.forEach((c, ci) => L.push({ k: 'Hội đồng', t: c.hoi, x: c.y.join(' '), h: '#/hoi-dong?q=c' + gi + '-' + ci })));
+  D.khoaLuan.chuong.forEach(c => L.push({ k: 'Khóa luận', t: (c.so === 'KL' ? '' : 'Chương ' + c.so + ': ') + c.ten, x: c.vaiTro + ' ' + c.muc.map(m => m[1]).join(' ') + ' ' + c.huongDan.join(' '), h: '#/khoa-luan' }));
+  Object.entries(store.get('notes', {})).forEach(([k, n]) => L.push({ k: 'Ghi chú của tôi', t: n.t || k, x: n.v, h: '#/ghi-chu' }));
+  (store.get('check', []) || []).forEach(c => L.push({ k: 'Checklist', t: c.t, x: c.due || '', h: '#/tien-do?xem=check' }));
   L.forEach(o => { o.ft = fold(o.t); o.fx = fold(o.x); });
   return L;
 }
@@ -895,7 +1099,7 @@ function setupSearch() {
   let sel = -1;
   const run = () => {
     const q = fold(inp.value.trim()); if (q.length < 2) { box.innerHTML = ''; return; }
-    SIDX = SIDX || buildIndex();
+    SIDX = buildIndex();
     const words = q.split(/\s+/);
     const hits = SIDX.map(o => { let s = 0; for (const w of words) { if (o.ft.includes(w)) s += 3; else if (o.fx.includes(w)) s += 1; else return null; } return { o, s }; }).filter(Boolean).sort((a, b) => b.s - a.s).slice(0, 30);
     box.innerHTML = `<div class="sres">${hits.map(({ o }, i) => { let snip = ''; const p = o.fx.indexOf(words[0]); if (p >= 0) snip = '…' + o.x.slice(Math.max(0, p - 40), p + 90) + '…';

@@ -468,3 +468,73 @@ details.crit .lv p{margin:6px 0 0}
 .lv .l0{background:#e6f4eb}.lv .l1{background:#eef6e1}.lv .l2{background:#fdf3d7}.lv .l3{background:#fdecea}
 .lienhe{font-size:13.5px;background:#f1ecfb;border-radius:10px;padding:8px 12px;margin-bottom:10px}
 @media(max-width:760px){details.crit .lv{grid-template-columns:1fr 1fr}details.crit summary{grid-template-columns:minmax(0,1fr) 70px 40px}}
+
+/* ---------- sửa kế hoạch trên web ---------- */
+.modal{position:fixed;inset:0;background:rgba(15,31,25,.45);z-index:100;display:grid;place-items:center;padding:16px}
+.mbox{background:#fff;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.25);padding:20px 22px;width:min(560px,100%);max-height:92vh;overflow:auto}
+.mbox h3{margin:0 0 12px}
+.mbox label{display:block;font-size:13.5px;font-weight:600;color:var(--soft);margin:10px 0 0}
+.mbox label input:not([type=checkbox]),.mbox label select,.mbox label textarea{display:block;width:100%;margin-top:4px;font:inherit;font-size:15px;font-weight:400;color:var(--ink)}
+.mbox label.chk{font-weight:500;display:flex;gap:8px;align-items:center}
+.mbox .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.mbox .two{grid-template-columns:minmax(0,1fr)}}
+.btn.danger{color:var(--bad);border-color:#f2b8b5}.btn.danger:hover{background:var(--bad0)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.hint{font-size:13.5px;color:var(--soft);margin:-6px 0 14px}
+.addw{border:1px dashed #c9d6cf;background:none;color:var(--g2);border-radius:8px;font-size:12.5px;padding:2px 8px;cursor:pointer;margin-top:4px}
+.addw:hover{background:var(--g00)}
+.tl li.mine{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.tl li.mine .tk{width:16px;height:16px;accent-color:var(--g);margin:0}
+.tl li.mine.dn a.ed{text-decoration:line-through;color:var(--soft)}
+a.ed{cursor:pointer;color:inherit;text-decoration:none;border-bottom:1px dashed #b9c8c0}
+a.ed:hover{color:var(--g2);border-bottom-color:var(--g)}
+a.edi{font-size:12.5px;color:var(--g2);margin-left:6px;border:0;font-weight:500}
+.gantt td.nm a.ed{border:0}
+.phase h3{display:flex;align-items:center;gap:8px}
+.check .dd{font-size:13px;padding:2px 6px;border:1px solid var(--line2);border-radius:7px;color:var(--soft);max-width:140px}
+
+/* ---------- đếm ngược ---------- */
+.dlw{margin-bottom:18px}
+.dlg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.dlc{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--g00);font-size:14px}
+.dlc .n{display:block;font-size:30px;line-height:1.1;color:var(--g2)}
+.dlc .u{display:block;font-size:12.5px;color:var(--soft);margin-bottom:6px}
+.dlc.hot{background:var(--warn0);border-color:#f3d19c}.dlc.hot .n{color:var(--warn)}
+
+/* ---------- ghi chú ---------- */
+.mynote{margin-top:12px;border:1px dashed #c9d6cf;border-radius:10px;background:#fffdf3}
+.mynote summary{cursor:pointer;padding:7px 12px;font-size:13.5px;font-weight:600;color:#7a5d00}
+.mynote textarea{display:block;width:calc(100% - 20px);margin:0 10px 10px;font:inherit;font-size:14.5px;min-height:70px;resize:vertical}
+.doc .mynote{font-size:14px;margin:6px 0 14px}
+.nitem{margin-bottom:12px}.nitem textarea{width:100%;margin-top:8px;font:inherit;font-size:14.5px;min-height:70px}
+ul.bk{list-style:none;padding:0;margin:8px 0 0}ul.bk li{padding:5px 0;font-size:14.5px}
+
+/* ---------- hội đồng ---------- */
+.hq{margin-bottom:10px;padding:14px 16px}
+.hqh{display:flex;gap:10px;align-items:flex-start}.hqh b{flex:1;font-size:15.5px}
+.hqd input{width:18px;height:18px;accent-color:var(--g);margin-top:2px}
+.hq.ok{border-color:#9fd3b7;background:#f7fcf9}
+.hq.pick{box-shadow:0 0 0 3px #ffd23f}
+.hq details.acc{margin-top:10px}
+
+/* ---------- thống kê kiểm tra ---------- */
+.kst tr.weak td{background:var(--bad0)}
+.kst small{font-size:12px;color:var(--soft)}
+ol.hard li{margin:8px 0;font-size:14.5px}
+
+/* ---------- in / xuất PDF ---------- */
+@media print{
+  @page{size:A4;margin:14mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .side,.top,.scrim,.tabs,.toc,.chnav,.noprint,.btn,.search,#sres,.mynote:not([open]),.toast,.modal,.pbar{display:none!important}
+  .main{margin-left:0!important}
+  .wrap{max-width:none!important;padding:0!important}
+  .read{display:block!important}
+  .doc{border:0!important;box-shadow:none!important;padding:0!important}
+  .doc h1.parth{break-before:page}.doc h1.parth:first-of-type{break-before:auto}
+  h2,h3,h4{break-after:avoid}
+  .card{box-shadow:none!important;break-inside:avoid}
+  .mynote textarea{border:0;min-height:0}
+  body{background:#fff!important}
+  .pagehead p,.pagehead .crumb{display:none}
+}
