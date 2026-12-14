@@ -315,7 +315,7 @@ function vTimeline(app, params) {
   const months = D.timelineKhoa.thang.map(x => x.thang);
   W.forEach(w => { const m = w.start.slice(0, 7); if (!months.includes(m)) months.push(m); });
   months.sort();
-  app.innerHTML = head('Timeline thực hiện khóa luận', `${D.timelineKhoa.tieuDe} của Khoa Quan hệ công chúng – Truyền thông (${D.timelineKhoa.phamVi}), chia theo tuần giống file master plan: W1 (ngày 1–7), W2 (8–14), W3 (15–21), W4 (22 đến cuối tháng).`) + `
+  app.innerHTML = head('Timeline thực hiện khóa luận', `${D.timelineKhoa.tieuDe} của Khoa Quan hệ công chúng – Truyền thông (${D.timelineKhoa.phamVi}), chia theo tuần: W1 (ngày 1–7), W2 (8–14), W3 (15–21), W4 (22 đến cuối tháng).`) + `
   <div class="row" style="margin-bottom:16px"><div class="seg"><button data-m="gop" class="${mode === 'gop' ? 'on' : ''}">Khoa + kế hoạch của tôi</button><button data-m="khoa" class="${mode === 'khoa' ? 'on' : ''}">Chỉ của Khoa</button></div>
   <span class="legend"><span><i style="background:var(--g)"></i>tuần / tháng hiện tại</span><span><i style="background:#c2410c"></i>việc của Khoa</span><span><i style="background:var(--vio)"></i>việc trong master plan</span></span></div>
   <div class="tl">${months.map(m => {
@@ -336,7 +336,7 @@ function vTimeline(app, params) {
     return `<div class="m ${cls}"><div class="card"><div class="mh"><b>${month(m)}</b>${cls === 'now' ? '<span class="tag g">Bạn đang ở đây</span>' : ''}</div>
       ${undated.length ? `<div class="wk"><div class="wl">Trong tháng</div><div><ul>${undated.map(khoaLi).join('')}</ul></div></div>` : ''}
       ${weeks}</div></div>`; }).join('')}</div>
-  <p class="note mt">Nguồn: file "Timeline thực hiện KLTN – 2627" của Khoa và sheet MASTER PLAN trong file Excel. Việc nào của Khoa không ghi ngày cụ thể thì nằm ở dòng "Trong tháng". Muốn sửa: <code>data/timeline-khoa.js</code>, <code>data/tien-do-ke-hoach.js</code>.</p>`;
+  `;
   $$('.seg button', app).forEach(b => b.onclick = () => location.hash = '#/timeline?xem=' + b.dataset.m);
 }
 
@@ -357,7 +357,7 @@ function vProgress(app, params) {
   const tab = params.get('xem') || 'ds';
   const p = progress();
   const st = store.get('status', {});
-  app.innerHTML = head('Tiến độ của tôi', 'Lấy từ file master plan (THỦ KHOA KHÓA LUẬN.xlsx). Bấm vào nhãn trạng thái để đổi; thay đổi được lưu trên máy này (đường viền tím = khác với file Excel).') + `
+  app.innerHTML = head('Tiến độ của tôi', 'Bấm vào nhãn trạng thái để đổi; thay đổi được lưu trên máy này.') + `
   <div class="grid g4">
     <div class="card stat"><div class="n">${p.total}</div><div class="l">tổng số đầu việc</div></div>
     <div class="card stat"><div class="n">${p.done}</div><div class="l">đã hoàn thành</div></div>
@@ -370,7 +370,7 @@ function vProgress(app, params) {
   if (params.has('sao-luu') || tab === 'sao-luu') {
     pv.innerHTML = `<div class="card"><h3>Sao lưu và chuyển sang máy khác</h3><p>Trạng thái việc, checklist, ghi chú ma trận, điểm rà soát đã xử lý và flashcard đã thuộc đều lưu trong trình duyệt của máy này. Muốn dùng trên máy khác: bấm <b>Xuất</b> ở máy này, rồi <b>Nhập</b> file đó ở máy kia.</p>
       <div class="row"><button class="btn pri" id="ex">Xuất dữ liệu (.json)</button><label class="btn">Nhập dữ liệu<input type="file" id="im" accept=".json" hidden></label><span class="sp"></span><button class="btn" id="rsAll">Xóa hết dữ liệu trên máy này</button></div>
-      <p class="note mt">Muốn trạng thái mới trở thành mặc định cho mọi máy, gửi file xuất cho Claude để cập nhật vào data/.</p></div>`;
+      </div>`;
     $('#ex').onclick = exportAll; $('#im').onchange = e => e.target.files[0] && importAll(e.target.files[0]);
     $('#rsAll').onclick = () => { if (confirm('Xóa toàn bộ dữ liệu đã lưu trên máy này?')) { KEYS.forEach(k => localStorage.removeItem('kl.' + k)); route(); } };
     return;
@@ -384,7 +384,7 @@ function vProgress(app, params) {
     ${D.keHoach.phases.map(ph => `<tr class="ph"><td class="nm" colspan="${W.length + 1}">${esc(ph.title)}</td></tr>` + ph.tasks.map(t => {
       const map = Object.fromEntries(t.weeks.map(w => [w[0], w[1]]));
       return `<tr><td class="nm" title="${esc(t.name)}">${t.id} · ${esc(t.name)}</td>${W.map((w, i) => `<td class="w ${i === todayIdx ? 'today' : ''}" title="${fmtD(w.start)}–${fmtD(w.end)}">${map[i] ? `<i class="k-${map[i]}"></i>` : ''}</td>`).join('')}</tr>`; }).join('')).join('')}
-    </tbody></table></div><p class="note mt">Màu ô lấy đúng theo màu tô trong file Excel. Việc nào trong Excel không tô màu thì Gantt để trống.</p>`;
+    </tbody></table></div>`;
     return;
   }
   if (tab === 'check') {
@@ -396,7 +396,7 @@ function vProgress(app, params) {
       pv.innerHTML = `<div class="card"><div class="row"><h3 class="mb0">Checklist cá nhân</h3><span class="tag g">${done}/${L.length} xong</span><span class="sp"></span><select id="flt"><option value="all">Tất cả</option><option value="open">Chưa xong</option><option value="done">Đã xong</option></select></div>
       <form class="row mt" id="add" style="margin-top:12px"><input type="text" id="nt" placeholder="Thêm việc cần làm…" style="flex:1;min-width:200px" required><input type="date" id="nd"><button class="btn pri">Thêm</button></form>
       <div id="cl" style="margin-top:8px"></div>
-      <p class="note mt">Gợi ý ban đầu lấy từ mục Điểm cần rà soát và phần thang đo còn thiếu. Bạn xóa/sửa thoải mái.</p></div>`;
+      </div>`;
       const f = $('#flt'); f.value = store.get('checkFilter', 'all');
       const show = () => {
         const L2 = store.get('check', []).filter(x => f.value === 'all' || (f.value === 'done' ? x.done : !x.done))
@@ -505,7 +505,7 @@ function vMatrix(app, params) {
     <p><b>Từ khóa:</b> ● khi tên bài/tạp chí chứa từ khóa của khái niệm (ví dụ "disclosure", "label" → Sự tiết lộ AI); ○ khi bài được trích trong mục bàn về khái niệm đó (ví dụ trích ở 2.3.6 → Bản sắc xanh).</p>
     <p><b>Mức liên quan:</b> tính từ số từ khóa khớp, số chỗ được trích, có được trích trong phần giả thuyết hay không, và có phải nguồn thang đo / lý thuyết nền hay không; rồi chia thành 5 mức. Tài liệu có trong danh mục nhưng không được trích ở đâu thì là mức 1.</p>
     <p><b>Thêm PDF:</b> dán link Google Drive vào ô "Link PDF" của từng dòng, hoặc bỏ file vào thư mục <code>tai-lieu/</code> trong repo rồi ghi <code>tai-lieu/ten-file.pdf</code>. Lưu ý repo đang công khai: PDF bài báo có bản quyền nên để trên Drive (chế độ riêng tư) thay vì đưa lên repo.</p>
-    <p><b>Lưu vĩnh viễn:</b> ghi chú bạn nhập lưu trên máy này. Bấm "Xuất ghi chú" rồi gửi cho Claude (hoặc dán vào <code>data/ma-tran-ghi-chu.js</code>) để thành mặc định.</p></div></details>`;
+    <p><b>Lưu vĩnh viễn:</b> ghi chú bạn nhập lưu trên máy này. Bấm "Xuất ghi chú" để sao lưu.</p></div></details>`;
   const save = () => store.set('mtView', S);
   const rows = () => {
     const q = fold(S.q);
@@ -592,7 +592,7 @@ function vMatrix(app, params) {
    ========================================================= */
 function vScales(app, params) {
   const tab = params.get('xem') || 'thang';
-  app.innerHTML = head('Thang đo & bảng khảo sát', 'Thang đo lấy từ sheet THANG ĐO trong file master plan; quy trình khảo sát theo mục 5.3.5. Phần còn thiếu được đánh dấu <span class="tag w">CẦN BỔ SUNG</span>. Muốn sửa câu chữ: sửa file <code>data/thang-do.js</code> hoặc nhắn Claude.') +
+  app.innerHTML = head('Thang đo & bảng khảo sát', 'Quy trình khảo sát theo mục 5.3.5. Phần còn thiếu được đánh dấu <span class="tag w">CẦN BỔ SUNG</span>.') +
     `<div class="tabs">${[['thang', 'Thang đo (bảng)'], ['xem-thu', 'Xem thử như người trả lời'], ['quy-trinh', 'Trình tự bảng hỏi'], ['so-sanh', 'So sánh với bản cũ']].map(t => `<a href="#/thang-do?xem=${t[0]}" class="${tab === t[0] ? 'on' : ''}">${t[1]}</a>`).join('')}</div><div id="sv"></div>`;
   const sv = $('#sv');
   const badge = s => s.trangThai === 'todo' ? '<span class="tag w">CẦN BỔ SUNG</span>' : '<span class="tag g">Đã có câu hỏi</span>';
@@ -608,7 +608,7 @@ function vScales(app, params) {
         ${i === 0 ? `<td rowspan="${n}" class="soft">${esc(s.ghiChuThay || '')}</td>` : ''}</tr>`).join('');
     }).join('');
     const notes = D.thangDo.filter(s => s.luuY || s.canLam);
-    sv.innerHTML = `<div class="note" style="margin-bottom:12px">Bảng trình bày giống sheet <b>THANG ĐO</b> trong file Excel, sắp theo đúng trình tự bảng hỏi ở ${secLink('5.3.5', 'mục 5.3.5')}: xem video → <b>Niềm tin vào thông điệp xanh</b> → <b>Bản sắc xanh cá nhân</b> → <b>Ý định đồng sáng tạo giá trị xanh</b> → <b>kiểm tra thao túng và đánh giá video</b> → nhân khẩu học. Số tròn = thứ tự câu trong bảng hỏi. Thang Likert 5 mức: ${D.likert.map((l, i) => (i + 1) + ' = ' + l).join(' · ')} (Likert, 1932).</div>
+    sv.innerHTML = `<div class="note" style="margin-bottom:12px">Sắp theo đúng trình tự bảng hỏi ở ${secLink('5.3.5', 'mục 5.3.5')}: xem video → <b>Niềm tin vào thông điệp xanh</b> → <b>Bản sắc xanh cá nhân</b> → <b>Ý định đồng sáng tạo giá trị xanh</b> → <b>kiểm tra thao túng và đánh giá video</b> → nhân khẩu học. Số tròn = thứ tự câu trong bảng hỏi. Thang Likert 5 mức: ${D.likert.map((l, i) => (i + 1) + ' = ' + l).join(' · ')} (Likert, 1932).</div>
     <div class="row" style="margin-bottom:12px"><button class="btn" id="cp">Sao chép cả bảng (dán vào Excel/Google Sheets)</button></div>
     <div class="tbl"><table class="t scale"><thead><tr><th>Loại biến</th><th>Tên thang đo (Eng – Vie)</th><th>Nguồn tham khảo</th><th>Mã hóa</th><th>Biến quan sát (Eng)</th><th>Biến quan sát (Vie)</th><th>Câu hỏi khảo sát</th><th>Thầy edit</th></tr></thead><tbody>${rows}</tbody></table></div>
     ${notes.length ? `<div class="card mt"><h3>Ghi chú cần xử lý</h3>${notes.map(s => `<div style="margin:8px 0"><b>${s.ma}</b>: ${s.luuY ? linkCites(s.luuY) : ''} ${s.canLam ? '<b>Cần làm:</b> ' + linkCites(s.canLam) : ''}</div>`).join('')}</div>` : ''}`;
@@ -623,7 +623,7 @@ function vScales(app, params) {
     sv.innerHTML = `<div class="flow">${D.bangHoi.map(b => `<div><div><b>${b.buoc}</b><div class="soft" style="font-size:14px">${linkCites(b.moTa)}</div>${b.cau ? `<ul>${b.cau.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}</div><span class="tag ${b.trangThai === 'ok' ? 'g' : b.trangThai === 'nhap' ? 'b' : 'w'}">${b.trangThai === 'ok' ? 'Đã có' : b.trangThai === 'nhap' ? 'Nháp' : 'Cần bổ sung'}</span></div>`).join('')}</div>
       <div class="card mt"><h3>Kích thích thí nghiệm: 4 video</h3>${videosHTML()}<p class="soft mt" style="font-size:13.5px">Bản minh họa dựng bằng code; giọng đọc tổng hợp miễn phí. Tài khoản @songxanhmoingay là giả định.</p></div>`;
   } else {
-    sv.innerHTML = `<p class="note">Bản cũ = sheet THANG ĐO trong file MA TRẬN NGHIÊN CỨU.xlsx (tên đề tài cũ "... tại Việt Nam"). Bản mới = file master plan. So sánh để chốt phiên bản và nguồn.</p>` +
+    sv.innerHTML = `` +
       D.thangDo.filter(s => s.banCu).map(s => `<div class="card sc"><h3>${s.ma} · ${s.ten}</h3><div class="grid g2">
         <div><h4>Bản mới <span class="tag g">${s.cau.length} câu</span></h4><div class="soft" style="font-size:13px;margin-bottom:6px">Nguồn: ${linkCites(s.nguonExcel)}</div>${s.cau.map(c => `<div class="item"><div class="c">${c.ma}</div><div>${esc(c.cauHoi)}<div class="en">${esc(c.en)}</div></div></div>`).join('')}</div>
         <div><h4>Bản cũ <span class="tag">${s.banCu.cau.length} câu</span></h4><div class="soft" style="font-size:13px;margin-bottom:6px">Tên: ${esc(s.banCu.ten)} · Nguồn: ${linkCites(s.banCu.nguon)}</div>${s.banCu.cau.map(c => `<div class="item"><div class="c">${c.ma}</div><div>${esc(c.cauHoi)}<div class="en">${esc(c.en)}</div></div></div>`).join('')}</div>
@@ -647,7 +647,7 @@ function vOutline(app, n, params) {
     return `<h${lv} id="${sid(s.num)}">${s.num}. ${esc(s.title)}</h${lv}>${mark([].concat(s.html).join(''))}`;
   }).join('');
   const short = t => t.replace(/, đối tượng và phạm vi nghiên cứu$/, ', phạm vi').replace(/^Cách tiếp cận, phương pháp nghiên cứu$/, 'Phương pháp nghiên cứu');
-  app.innerHTML = head('Đề cương', `Nội dung file <b>${esc(D.deCuong.source)}</b>, giữ nguyên các mục như trong file Word. Bấm vào trích dẫn (gạch chân chấm) để xem tài liệu.`, 'Bài làm') + `
+  app.innerHTML = head('Đề cương', `Giữ nguyên các mục như trong đề cương. Bấm vào trích dẫn (gạch chân chấm) để xem tài liệu.`, 'Bài làm') + `
   <div class="tabs">${P.map(p => `<a href="#/de-cuong/${p.num}" class="${p === part ? 'on' : ''}">${p.num}. ${esc(short(p.title))}</a>`).join('')}</div>
   <div class="read"><nav class="toc" id="toc"><div class="row" style="padding:4px 8px 8px"><input type="search" id="cq" placeholder="Tìm trong phần này…" value="${esc(hq)}" style="width:100%"></div>
     ${part.sections.map(s => `<a href="#/de-cuong/${part.num}?muc=${s.num}" data-s="${sid(s.num)}" class="l${s.level}">${s.num} ${esc(s.title)}</a>`).join('')}</nav>
@@ -677,7 +677,7 @@ function vThesis(app) {
     <details class="acc mt" open><summary>Hướng dẫn viết chương ${c.so}</summary><div class="in"><ul style="margin:0;padding-left:18px">${c.huongDan.map(h => `<li style="margin:5px 0">${esc(h)}</li>`).join('')}</ul></div></details>
     ${c.noiDung ? `<details class="acc mt"><summary>Đọc nội dung chương</summary><div class="in doc">${linkCites(c.noiDung)}</div></details>` : ''}
   </div>`).join('')}</div>
-  <p class="note mt">${esc(K.sau)} Nguồn hướng dẫn: file "Phổ biến thực hiện khóa luận tốt nghiệp K29" của Khoa. Tên và mục của chương sửa trong <code>data/tong-quan.js</code>.</p>`;
+  <p class="note mt">${esc(K.sau)}</p>`;
 }
 
 /* =========================================================
@@ -855,7 +855,7 @@ function vReview(app) {
   const done = store.get('rs', {});
   const T = D.taiLieu;
   const lvName = { cao: 'Nên sửa trước bảo vệ', vua: 'Nên sửa', thap: 'Cân nhắc' };
-  app.innerHTML = head('Điểm cần rà soát', 'Những chỗ chưa nhất quán Claude phát hiện khi đọc đề cương 13.12 và các file Excel. Phần trích dẫn bên dưới được kiểm tra tự động bằng cách so từng trích dẫn trong bài với danh mục tài liệu tham khảo.') +
+  app.innerHTML = head('Điểm cần rà soát', 'Những chỗ chưa nhất quán trong đề cương cần soát lại trước khi nộp.') +
   `<div class="grid">${D.raSoat.map(i => `<div class="card iss ${done[i.id] ? 'done' : ''}"><div class="lvl ${i.muc}"></div><div>
     <div class="row"><h3 class="mb0">${i.tieuDe}</h3><span class="tag ${i.muc === 'cao' ? 'r' : i.muc === 'vua' ? 'w' : ''}">${lvName[i.muc]}</span><span class="tag">${i.nhom}</span><span class="sp"></span><label style="font-size:13.5px"><input type="checkbox" data-id="${i.id}" ${done[i.id] ? 'checked' : ''}> Đã xử lý</label></div>
     <p style="margin-top:8px;font-size:14.5px">${linkCites(i.noiDung)}</p><div class="note"><b>Gợi ý:</b> ${linkCites(i.goiY)}</div>
@@ -866,7 +866,7 @@ function vReview(app) {
     <div class="card"><h3>Có trong danh mục nhưng không được trích <span class="tag w">${T.uncited.length}</span></h3><p class="soft" style="font-size:13.5px">Theo APA, danh mục chỉ nên có tài liệu được trích. Một số có thể dành cho phần sau (phụ lục, chương 4–5); nếu không thì nên bỏ.</p><ul style="font-size:13.5px;padding-left:18px">${T.uncited.map(id => `<li><a href="#/ma-tran?r=${id}">${esc(REF[id].authors.split(',')[0])} (${REF[id].year})</a> — ${esc(REF[id].title).slice(0, 80)}</li>`).join('')}</ul></div>
   </div>
   ${T.ambiguous.length ? `<div class="card mt"><h3>Trích dẫn có thể chỉ tới 2 tài liệu</h3><ul style="font-size:14px">${T.ambiguous.map(a => `<li><b>${esc(a.cite)}</b>: ${a.refs.map(esc).join(' | ')}</li>`).join('')}</ul></div>` : ''}
-  <p class="note mt">Công cụ tự động có thể bỏ sót các kiểu viết đặc biệt (ví dụ tên tổ chức viết tắt). Hãy xem đây là danh sách để soát lại, không phải kết luận cuối cùng.</p>`;
+  `;
   $$('input[data-id]', app).forEach(c => c.onchange = () => { const d = store.get('rs', {}); if (c.checked) d[c.dataset.id] = 1; else delete d[c.dataset.id]; store.set('rs', d); vReview(app); renderNav('ra-soat'); });
 }
 

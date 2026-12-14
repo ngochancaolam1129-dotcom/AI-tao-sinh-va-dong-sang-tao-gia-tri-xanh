@@ -84,7 +84,7 @@ s=s[:a]+'''<svg id="msvg" viewbox="0 0 900 470" role="img" aria-label="Mô hình
      <text class="hl" id="t3" x="625" y="196">H3</text>
      <text class="hl" id="t4" x="655" y="290">H4</text>
     </svg>'''+s[b:]
-R('Theo Hình 3.1 của đề cương (tác giả đề xuất).','Vẽ lại theo hình mô hình ở mục 4.1 của đề cương 13.12 (tác giả đề xuất).')
+R('Theo Hình 3.1 của đề cương (tác giả đề xuất).','')
 # hypotheses
 a=s.index('const H={'); b=s.index('};',a)+2
 s=s[:a]+'''const H={
@@ -100,7 +100,8 @@ R('<span>Niềm tin xanh, Bản sắc xanh, Ý định đồng sáng tạo</span
   '<span>Niềm tin vào thông điệp xanh</span><em>→</em><span>Bản sắc xanh cá nhân</span><em>→</em><span>Ý định đồng sáng tạo giá trị xanh</span><em>→</em><span class="k">Kiểm tra thao túng, đánh giá video</span>')
 R('Có câu kiểm tra mức độ chú ý, ghi thời gian hoàn thành, kiểm tra sai lệch phương pháp chung bằng VIF toàn phần.',
   'Câu kiểm tra thao túng dùng ở <b>cả khảo sát thử nghiệm và nghiên cứu chính thức</b>: ở pilot để kiểm tra 4 video tạo đúng khác biệt (Hauser và cộng sự, 2018), ở nghiên cứu chính thức để xác nhận thao túng trên toàn mẫu và nhận diện người không chú ý (Kane &amp; Barabas, 2019). Câu này đặt ngay sau phần đo các biến chính, không đặt ngay sau video và không để cuối bảng hỏi. Có câu kiểm tra mức độ chú ý xen giữa các câu thang đo, ghi thời gian hoàn thành, kiểm tra sai lệch phương pháp chung bằng VIF toàn phần.')
-R('Số liệu và trích dẫn lấy từ đề cương chính thức 4 chương.','Số liệu và trích dẫn lấy từ đề cương chính thức bản 13.12.')
+R('<p style="margin:0">Số liệu và trích dẫn lấy từ đề cương chính thức 4 chương. Trang mang tính trình bày, không thay thế bản đề cương.</p>','')
+R(' Giọng đọc là giọng tổng hợp miễn phí (Piper, bộ giọng VIVOS); video thật sẽ dùng giọng đọc AI chất lượng cao hơn.','')
 # script tổng quan + auto height cho iframe
 s=s.replace('/* analysis */', open('tools/tong-quan-nhom-chu-de.js',encoding='utf8').read()+'\n/* analysis */',1)
 extra_css='''<style>

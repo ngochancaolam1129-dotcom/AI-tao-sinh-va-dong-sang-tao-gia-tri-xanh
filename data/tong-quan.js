@@ -111,7 +111,7 @@ KL.tongQuan = {
    Đây là khung GỢI Ý (bố cục thường gặp của khóa luận định lượng); khi Khoa có mẫu chính thức thì sửa lại tên chương ở đây.
    tuDeCuong = các mục đề cương có thể phát triển thành chương đó. noiDung = HTML, để '' khi chưa viết. */
 KL.khoaLuan = {
-  ghiChu: 'Khóa luận chia 4 chương theo "Hướng dẫn viết KLTN" của Khoa (file Phổ biến thực hiện khóa luận K29). Mỗi mục ghi rõ lấy từ phần nào của đề cương. Khi viết xong chương nào, gửi file Word để đưa nội dung vào đây.',
+  ghiChu: 'Khóa luận chia 4 chương theo hướng dẫn viết KLTN của Khoa. Mỗi mục ghi rõ lấy từ phần nào của đề cương.',
   sau: 'Theo hướng dẫn của Khoa, sau 4 chương này còn Chương 5 (Kết quả & thảo luận) và phần Kết luận & kiến nghị, viết sau khi có dữ liệu thí nghiệm.',
   chuong: [
     { so: 1, ten: 'Mở đầu', vaiTro: 'Vì sao phải nghiên cứu? Đặt nền móng, thuyết phục người đọc về tính cần thiết, mục tiêu và giá trị của nghiên cứu.',
