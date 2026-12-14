@@ -445,3 +445,26 @@ a.ktc.tong{border:2px solid var(--g)}
 table.scale { min-width: 1240px; }
 table.scale td.en, table.scale td:nth-child(6) { width: 190px; }
 table.scale td.ch { min-width: 230px; }
+
+/* Tỉ trọng & chấm điểm */
+.wbar{display:flex;border-radius:12px;overflow:hidden;height:44px}
+.wbar i{display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:16px}
+.wcard{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:12px;background:#f6faf8}
+.wcard .big{font-size:30px;font-weight:800;line-height:1.1}
+.calc{background:#f6faf8;border-radius:12px;padding:14px 16px}
+.calc input[type=number]{width:84px;margin-left:6px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.cres{font-size:18px;margin:12px 0 6px}.cres b{font-size:26px;color:var(--g)}
+details.crit{border-top:1px solid var(--line);padding:4px 0}
+details.crit summary{display:grid;grid-template-columns:minmax(0,1fr) 160px 48px;gap:12px;align-items:center;cursor:pointer;padding:8px 2px;list-style:none}
+details.crit summary::-webkit-details-marker{display:none}
+details.crit .cn{font-weight:600}
+details.crit .cb{height:10px;background:#eef2f0;border-radius:99px;overflow:hidden}
+details.crit .cb i{display:block;height:100%;border-radius:99px}
+details.crit summary b{text-align:right}
+details.crit .lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 10px}
+details.crit .lv>div{border-radius:10px;padding:10px;font-size:13.5px}
+details.crit .lv small{display:block;color:#5b6b64}
+details.crit .lv p{margin:6px 0 0}
+.lv .l0{background:#e6f4eb}.lv .l1{background:#eef6e1}.lv .l2{background:#fdf3d7}.lv .l3{background:#fdecea}
+.lienhe{font-size:13.5px;background:#f1ecfb;border-radius:10px;padding:8px 12px;margin-bottom:10px}
+@media(max-width:760px){details.crit .lv{grid-template-columns:1fr 1fr}details.crit summary{grid-template-columns:minmax(0,1fr) 70px 40px}}

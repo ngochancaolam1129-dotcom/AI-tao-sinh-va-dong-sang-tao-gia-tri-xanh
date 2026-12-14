@@ -167,6 +167,7 @@ const NAV = [
   ['#Bài làm'],
   ['de-cuong', 'Đề cương (bản 13.12)', 'doc'],
   ['khoa-luan', 'Khóa luận (theo chương)', 'book'],
+  ['cham-diem', 'Tỉ trọng & chấm điểm', 'star'],
   ['#Ôn tập'],
   ['on-tap', 'Ôn tập & phản biện', 'star'],
   ['ra-soat', 'Điểm cần rà soát', 'flag']
@@ -211,7 +212,7 @@ function route() {
   const params = new URLSearchParams(qs || '');
   renderNav(path);
   const app = $('#app');
-  const views = { '': vHome, 'khoa-luan': vThesis, 'timeline': vTimeline, 'tien-do': vProgress, 'ma-tran': vMatrix, 'thang-do': vScales, 'on-tap': vStudy, 'ra-soat': vReview };
+  const views = { '': vHome, 'khoa-luan': vThesis, 'cham-diem': vGrade, 'timeline': vTimeline, 'tien-do': vProgress, 'ma-tran': vMatrix, 'thang-do': vScales, 'on-tap': vStudy, 'ra-soat': vReview };
   if (path.startsWith('kien-thuc')) vKnow(app, path.split('/')[1] || 'ly-thuyet', params);
   else if (path.startsWith('de-cuong')) vOutline(app, path.split('/')[1] || '1', params);
   else if (path.startsWith('noi-dung')) vOutline(app, '1', params);
@@ -677,6 +678,52 @@ function vThesis(app) {
     ${c.noiDung ? `<details class="acc mt"><summary>Đọc nội dung chương</summary><div class="in doc">${linkCites(c.noiDung)}</div></details>` : ''}
   </div>`).join('')}</div>
   <p class="note mt">${esc(K.sau)} Nguồn hướng dẫn: file "Phổ biến thực hiện khóa luận tốt nghiệp K29" của Khoa. Tên và mục của chương sửa trong <code>data/tong-quan.js</code>.</p>`;
+}
+
+/* =========================================================
+   TỈ TRỌNG & CHẤM ĐIỂM
+   ========================================================= */
+function vGrade(app) {
+  const C = D.chamDiem;
+  const col = ['#1f7a55', '#c2410c', '#6b46c1'];
+  const pctW = c => Math.max(4, c[1] * 2);
+  app.innerHTML = head('Tỉ trọng & chấm điểm', esc(C.gioiThieu), 'Bài làm') + `
+  <div class="card gw">
+    <h2 class="mb0">Ba thành phần điểm</h2>
+    <p class="soft" style="margin:6px 0 14px">Điểm khóa luận = 0,25 × GVHD + 0,25 × Phản biện + 0,5 × trung bình hội đồng.</p>
+    <div class="wbar">${C.thanhPhan.map((t, i) => `<i style="flex:${t.w};background:${col[i]}">${t.w}%</i>`).join('')}</div>
+    <div class="grid g3 mt">${C.thanhPhan.map((t, i) => `<div class="wcard" style="border-top:4px solid ${col[i]}"><small class="soft">${esc(t.loai)}</small><b>${esc(t.ten)}</b><span class="big" style="color:${col[i]}">${t.w}%</span><span class="soft" style="font-size:13.5px">${esc(t.khi)}</span></div>`).join('')}</div>
+    <div class="calc mt"><h3 class="mb0">Tính thử điểm</h3>
+      <div class="row" style="gap:14px;flex-wrap:wrap;margin-top:10px">
+        <label>GVHD <input id="g-gv" type="number" min="0" max="10" step="0.1" value="8.0" inputmode="decimal"></label>
+        <label>Phản biện <input id="g-pb" type="number" min="0" max="10" step="0.1" value="7.5" inputmode="decimal"></label>
+        <label>TB hội đồng <input id="g-hd" type="number" min="0" max="10" step="0.1" value="8.2" inputmode="decimal"></label>
+        <label style="font-size:14px"><input id="g-bn" type="checkbox"> Có công trình đã công bố (+0,5)</label>
+      </div>
+      <p class="cres" id="g-res" aria-live="polite"></p>
+      <p class="soft" style="font-size:13px;margin:0">Số điền sẵn là ví dụ, dùng để tự ước lượng; điểm chính thức do Khoa công bố.</p></div>
+  </div>
+  <div class="grid g2 mt">
+    <div class="card"><h3>Lưu ý khi tính điểm</h3><ul class="mb0" style="padding-left:18px">${C.luuY.map(x => `<li style="margin:5px 0">${esc(x)}</li>`).join('')}</ul></div>
+    <div class="card"><h3>Điều kiện bảo vệ, thuyết trình</h3><ul class="mb0" style="padding-left:18px">${C.baoVe.map(x => `<li style="margin:5px 0">${esc(x)}</li>`).join('')}</ul></div>
+  </div>
+  <h2 class="mt">Tiêu chí chấm theo từng rubric</h2>
+  <p class="note">Mỗi tiêu chí chấm theo thang 10 ở 4 mức: ${C.muc.map(m => `<b>${m[0]}</b> (${m[1]})`).join(', ')}. Bấm vào một tiêu chí để xem mô tả từng mức và gợi ý liên hệ với đề tài của bạn.</p>
+  ${C.rubric.map((r, ri) => `<section class="card rub mt"><div class="row"><span class="tag" style="background:${col[ri]};color:#fff">${r.w}% điểm</span><h3 class="mb0">${esc(r.name)}</h3></div><p class="soft" style="font-size:13.5px;margin:6px 0 10px">${esc(r.when)}</p>
+    ${r.crit.map(c => `<details class="crit"><summary><span class="cn">${esc(c[0])}</span><span class="cb"><i style="width:${pctW(c)}%;background:${col[ri]}"></i></span><b>${c[1]}%</b></summary>
+      <div class="lv">${C.muc.map((m, li) => `<div class="l${li}"><b>${m[0]}</b><small>${m[1]}</small><p>${esc(c[li + 2])}</p></div>`).join('')}</div>
+      <div class="lienhe"><b>Với đề tài của bạn:</b> ${esc(c[6][0])} <a href="${c[6][1]}">Mở →</a></div></details>`).join('')}
+    <p class="soft" style="font-size:13px;margin:10px 0 0">${esc(r.after)}</p></section>`).join('')}
+  <p class="note mt"><b>Nguồn.</b> ${esc(C.nguonFile)} ${esc(C.nguonMoTa)} Dòng "Với đề tài của bạn" là gợi ý thêm, không phải quy định của Khoa.</p>`;
+  const calc = () => {
+    const g = id => { const v = parseFloat(String($('#' + id).value).replace(',', '.')); return isFinite(v) && v >= 0 && v <= 10 ? v : null; };
+    const a = g('g-gv'), b = g('g-pb'), c = g('g-hd'), out = $('#g-res');
+    if (a == null || b == null || c == null) { out.textContent = 'Nhập điểm từ 0 đến 10 cho cả ba ô.'; return; }
+    let s = 0.25 * a + 0.25 * b + 0.5 * c; if ($('#g-bn').checked) s = Math.min(10, s + 0.5);
+    const r = Math.round(s * 10) / 10;
+    out.innerHTML = `Điểm khóa luận: <b>${r.toFixed(1).replace('.', ',')}</b>` + (r < 5 ? ' · dưới 5,0: được chỉnh sửa và bảo vệ lại trong 03 tháng' : '');
+  };
+  $$('.calc input', app).forEach(x => x.oninput = calc); calc();
 }
 
 /* =========================================================
