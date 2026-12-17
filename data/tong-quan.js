@@ -82,7 +82,7 @@ KL.tongQuan = {
     sec: '5.3.6',
     buoc: [
       ['Làm sạch & mô tả', 'Loại phiếu không đạt, skewness/kurtosis, so sánh nhân khẩu học giữa 4 nhóm (Chi-bình phương, ANOVA một yếu tố)', 'SPSS'],
-      ['Kiểm tra thao túng', 'Khung: kiểm định t hai mẫu độc lập; nhãn AI: Chi-bình phương (Perdue & Summers, 1986)', 'SPSS'],
+      ['Kiểm tra thao túng', 'Khung (MC_F1–F2) và nhãn AI (MC_AI1–AI2): kiểm định t hai mẫu độc lập; câu AC3 về nhãn AI: Chi-bình phương (Perdue & Summers, 1986)', 'SPSS'],
       ['Mô hình đo lường', 'Cronbach’s Alpha, CR ≥ 0,70; tải ngoài ≥ 0,70; AVE > 0,50; HTMT < 0,85; VIF toàn phần < 3,3 (Hair và cộng sự, 2022; Henseler và cộng sự, 2015; Kock, 2015)', 'SmartPLS'],
       ['H1, H2', 'Two-way ANOVA (hoặc ANCOVA): H1 = hiệu ứng chính của khung; H2 = tương tác khung × nhãn AI; hiệu chỉnh Bonferroni (Tabachnick và cộng sự, 2019)', 'SPSS'],
       ['H3, H4', 'PLS-SEM, bootstrapping 5.000 mẫu; H4 bằng phương pháp chỉ báo tích; đối chiếu PROCESS (Hayes, 2018)', 'SmartPLS, PROCESS']
