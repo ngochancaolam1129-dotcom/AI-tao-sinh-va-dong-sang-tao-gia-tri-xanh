@@ -130,7 +130,9 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#
 </head>'''
 s=s.replace('</head>',extra_css,1)
 # Bảng hỏi theo sheet THANG ĐO & CÂU HỎI (17.12)
-R('Tài khoản @songxanhmoingay là giả định;','Video minh họa còn dùng tài khoản @songxanhmoingay của kịch bản cũ; kịch bản mới dùng tài khoản giả định “Góc Xanh Thành Phố” (@gocxanh.thanhpho);')
+R('Bản minh họa dựng bằng code để hội đồng hình dung các điều kiện, không phải video thí nghiệm chính thức. Tài khoản @songxanhmoingay là giả định; số liệu rác nhựa ra biển theo Jambeck và cộng sự (2015).',
+  'Bốn video minh họa giúp hội đồng hình dung các điều kiện, dựng theo kịch bản mới: chủ đề giảm đồ nhựa dùng một lần, tài khoản giả định “Góc Xanh Thành Phố” (@gocxanh.thanhpho). C1 và C3 có dòng “Nội dung do AI tạo ra”; C2 và C4 không có.')
+s=s.replace('.mp4?v=2','.mp4?v=3')
 R('@songxanhmoingay</div>','@gocxanh.thanhpho</div>')
 R('<div class="cta">Mang túi vải khi đi chợ</div>','<div class="cta">Mang bình nước và túi riêng</div>')
 R('<span>Niềm tin vào thông điệp xanh</span><em>→</em><span>Bản sắc xanh cá nhân</span><em>→</em><span>Ý định đồng sáng tạo giá trị xanh</span><em>→</em><span class="k">Kiểm tra thao túng, đánh giá video</span><em>→</em><span>Nhân khẩu học</span><em>→</em><span>Giải thích tính giả định</span>',

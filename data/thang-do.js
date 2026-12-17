@@ -120,8 +120,8 @@ KL.khaoSat = [
 
 /* 4 video minh họa đang có trong thư mục videos/ */
 KL.videos = [
-  { ma: 'C1', khung: 'Lợi ích', nhan: true, file: 'videos/c1-loi-ich-co-nhan-ai.mp4?v=2' },
-  { ma: 'C2', khung: 'Lợi ích', nhan: false, file: 'videos/c2-loi-ich-khong-nhan.mp4?v=2' },
-  { ma: 'C3', khung: 'Mất mát', nhan: true, file: 'videos/c3-mat-mat-co-nhan-ai.mp4?v=2' },
-  { ma: 'C4', khung: 'Mất mát', nhan: false, file: 'videos/c4-mat-mat-khong-nhan.mp4?v=2' }
+  { ma: 'C1', khung: 'Lợi ích', nhan: true, file: 'videos/c1-loi-ich-co-nhan-ai.mp4?v=3' },
+  { ma: 'C2', khung: 'Lợi ích', nhan: false, file: 'videos/c2-loi-ich-khong-nhan.mp4?v=3' },
+  { ma: 'C3', khung: 'Mất mát', nhan: true, file: 'videos/c3-mat-mat-co-nhan-ai.mp4?v=3' },
+  { ma: 'C4', khung: 'Mất mát', nhan: false, file: 'videos/c4-mat-mat-khong-nhan.mp4?v=3' }
 ];
