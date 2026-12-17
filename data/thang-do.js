@@ -19,7 +19,7 @@ KL.thangDo = [
     cauMoDau: "Dựa trên video vừa xem, bạn vui lòng cho biết mức độ đồng ý của mình với các phát biểu sau?",
     ghiChuThay: '',
     cau: [
-      {"ma": "GMT1", "en": "I trust the environmental claims made by this brand.", "vi": "Tôi tin tưởng các tuyên bố về môi trường mà thương hiệu này đưa ra.", "cauHoi": "Tôi tin tưởng những điều mà thông điệp môi trường trong video này khẳng định."},
+      {"ma": "GMT1", "en": "I trust the environmental claims made by this brand.", "vi": "Tôi tin tưởng các tuyên bố về môi trường mà thương hiệu này đưa ra.", "cauHoi": "Tôi tin tưởng những điều mà thông điệp môi trường trong video này đưa ra."},
       {"ma": "GMT2", "en": "This brand appears genuinely committed to environmental sustainability.", "vi": "Thương hiệu này có vẻ thực sự cam kết với sự bền vững về môi trường.", "cauHoi": "Thông điệp môi trường trong video này thể hiện một cam kết bảo vệ môi trường thực sự."},
       {"ma": "GMT3", "en": "I believe the environmental information provided in this advertisement.", "vi": "Tôi tin vào thông tin môi trường được cung cấp trong quảng cáo này.", "cauHoi": "Tôi tin vào các thông tin môi trường mà thông điệp trong video này cung cấp."},
       {"ma": "GMT4", "en": "The brand seems honest about its environmental impact.", "vi": "Thương hiệu có vẻ trung thực về tác động môi trường của mình.", "cauHoi": "Thông điệp môi trường trong video này có vẻ trung thực."}
@@ -98,7 +98,7 @@ KL.thangDo = [
     nguonExcel: '', nguonDeCuong: 'Perdue & Summers (1986); Lelo de Larrea (2025)',
     ghiChuThay: '',
     cau: [
-      {"ma": "MC_AI1", "en": "", "vi": "", "cauHoi": "Khi xem video này, tôi nhận thấy có thông báo rằng nội dung do AI tạo ra.", "kyVong": "C1, C3 cao hơn C2, C4"},
+      {"ma": "MC_AI1", "en": "", "vi": "", "cauHoi": "Khi xem video này, tôi nhận thấy có hiển thị nội dung do AI tạo ra.", "kyVong": "C1, C3 cao hơn C2, C4"},
       {"ma": "MC_AI2", "en": "", "vi": "", "cauHoi": "Video này minh bạch với người xem về cách nội dung được tạo ra.", "kyVong": "C1, C3 cao hơn C2, C4"}
     ]
   }
@@ -115,7 +115,7 @@ KL.khaoSat = [
   {"phan": "PHẦN 4. CÂU HỎI THAO TÚNG", "thangDo": ["MC-KHUNG", "MC-AI"]},
   {"phan": "PHẦN 5. CÂU HỎI ATTENTION", "cau": [{"ma": "AC1", "ten": "Hành động được nhắc đến", "cauHoi": "Video có nhắc đến việc mang theo những vật dụng nào?", "luaChon": ["Bình nước và túi riêng", "Hộp cơm và đũa riêng", "Áo mưa và khẩu trang", "Tôi không nhớ"], "dieuKien": "Đáp án đúng: Bình nước và túi riêng"}, {"ma": "AC2", "ten": "Tài khoản đăng video", "cauHoi": "Tài khoản đăng video có tên là gì?", "luaChon": ["Góc Xanh Thành Phố", "Sống Xanh Mỗi Ngày", "Xanh Sài Gòn", "Tôi không nhớ"], "dieuKien": "Đáp án đúng: Góc Xanh Thành Phố"}, {"ma": "AC3", "ten": "Nhãn AI trong video", "cauHoi": "Trong video bạn vừa xem, có xuất hiện dòng thông báo cho biết nội dung do AI tạo ra không?", "luaChon": ["Có", "Không", "Tôi không nhớ"], "dieuKien": "Đáp án đúng: C1, C3: Có; C2, C4: Không"}]},
   {"phan": "PHẦN 6. NHÂN KHẨU HỌC", "ghiChu": "Độ tuổi lấy từ câu S1.", "cau": [{"ma": "D1", "ten": "Giới tính", "cauHoi": "Giới tính của bạn là?", "luaChon": ["Nam", "Nữ"]}, {"ma": "D2", "ten": "Trình độ học vấn", "cauHoi": "Trình độ học vấn cao nhất bạn đã hoàn thành hoặc đang theo học?", "luaChon": ["Trung học phổ thông", "Trung cấp/ Cao đẳng", "Đại học", "Sau đại học"]}, {"ma": "D3", "ten": "Công việc", "cauHoi": "Công việc hiện tại của bạn là?", "luaChon": ["Đi học", "Đi làm", "Vừa học vừa làm", "Khác"]}, {"ma": "D4", "ten": "Thời gian dùng mạng xã hội", "cauHoi": "Trung bình mỗi ngày bạn dùng mạng xã hội bao lâu?", "luaChon": ["Dưới 1 giờ", "Từ 1 đến dưới 3 giờ", "Từ 3 đến dưới 5 giờ", "Từ 5 giờ trở lên"]}, {"ma": "D5", "ten": "Mức độ xem video AI", "cauHoi": "Bạn có thường xem video do AI tạo ra trên mạng xã hội không?", "luaChon": ["Không bao giờ", "Hiếm khi", "Thỉnh thoảng", "Thường xuyên", "Rất thường xuyên"]}, {"ma": "D6", "ten": "Thái độ với nội dung AI", "cauHoi": "Nhìn chung, thái độ của bạn với nội dung do AI tạo ra là?", "luaChon": ["Rất tiêu cực", "Tiêu cực", "Trung lập", "Tích cực", "Rất tích cực"]}]},
-  {"phan": "KẾT THÚC", "cau": [{"ma": "KT", "ten": "Lời cảm ơn", "vanBan": "Khảo sát đã kết thúc. Cảm ơn bạn đã dành thời gian tham gia và chia sẻ cảm nhận của mình!"}]}
+  {"phan": "KẾT THÚC", "cau": [{"ma": "KT", "ten": "Lời cảm ơn", "vanBan": "Khảo sát đã kết thúc. Cảm ơn bạn đã dành thời gian tham gia và chia sẻ cảm nhận của mình!\n\nThông tin về video bạn vừa xem: Tài khoản “Góc Xanh Thành Phố” (@gocxanh.thanhpho) trong video là tài khoản giả định, được tạo riêng cho nghiên cứu này và không phải một tổ chức có thật. Video được tạo bằng công cụ AI, kể cả hình ảnh nhân vật và giọng đọc. Các lượt thích, bình luận và chia sẻ hiển thị trong video cũng là số liệu mô phỏng. Nếu có thắc mắc về nghiên cứu, bạn có thể liên hệ người thực hiện khảo sát."}]}
 ];
 
 /* 4 video minh họa đang có trong thư mục videos/ */
