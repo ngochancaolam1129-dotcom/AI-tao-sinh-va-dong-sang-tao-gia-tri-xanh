@@ -76,7 +76,7 @@ KL.lyThuyet = [
       ['Nhân tố 2', 'Công khai thông tin AI: có nhãn "Nội dung do AI tạo ra" vs không nhãn (Baek và cộng sự, 2026; Do và cộng sự, 2026b; Gu và cộng sự, 2026; Qadri và cộng sự, 2026; Singu và cộng sự, 2026).'],
       ['Giả thuyết', 'Là cơ sở cho H1 (Khung Lợi ích tạo niềm tin cao hơn Khung Mất mát) và H2 (nhãn AI điều tiết tác động của khung lên niềm tin).']
     ],
-    extra: 'Đề tài dùng "đóng khung mục tiêu" (goal framing): cùng một hành động (bỏ túi nhựa) nhưng nói theo hướng "làm thì được gì" hay "không làm thì mất gì". Bài có tham khảo phân loại đóng khung mục tiêu của Levin và cộng sự (1998) ở mục 5.1.1.',
+    extra: 'Đề tài dùng "đóng khung mục tiêu" (goal framing): cùng một hành động (giảm đồ nhựa dùng một lần: mang bình nước và túi riêng) nhưng nói theo hướng "làm thì được gì" hay "không làm thì mất gì". Bài có tham khảo phân loại đóng khung mục tiêu của Levin và cộng sự (1998) ở mục 5.1.1.',
     hoi: [
       'Entman (1993) định nghĩa đóng khung như thế nào?',
       'Thuyết Triển vọng giải thích vì sao Khung Mất mát có thể có sức nặng?',

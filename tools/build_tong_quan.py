@@ -131,7 +131,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#
 s=s.replace('</head>',extra_css,1)
 # Bảng hỏi theo sheet THANG ĐO & CÂU HỎI (17.12)
 R('Bản minh họa dựng bằng code để hội đồng hình dung các điều kiện, không phải video thí nghiệm chính thức. Tài khoản @songxanhmoingay là giả định; số liệu rác nhựa ra biển theo Jambeck và cộng sự (2015).',
-  'Bốn video minh họa giúp hội đồng hình dung các điều kiện, dựng theo kịch bản mới: chủ đề giảm đồ nhựa dùng một lần, tài khoản giả định “Góc Xanh Thành Phố” (@gocxanh.thanhpho). C1 và C3 có dòng “Nội dung do AI tạo ra”; C2 và C4 không có.')
+  'Bốn video minh họa giúp hội đồng hình dung các điều kiện thí nghiệm; tài khoản “Góc Xanh Thành Phố” (@gocxanh.thanhpho) là giả định.')
 s=s.replace('.mp4?v=2','.mp4?v=3')
 R('@songxanhmoingay</div>','@gocxanh.thanhpho</div>')
 R('<div class="cta">Mang túi vải khi đi chợ</div>','<div class="cta">Mang bình nước và túi riêng</div>')
@@ -142,6 +142,13 @@ R('Ba điều kiện sàng lọc: sinh 1997–2008 và đủ 18 tuổi; thườn
 R('Có câu kiểm tra mức độ chú ý xen giữa các câu thang đo,','Ba câu kiểm tra mức độ chú ý (AC1–AC3: vật dụng được nhắc đến, tên tài khoản, nhãn AI) đặt sau câu hỏi thao túng;')
 R('["Kiểm tra thao túng","Kiểm định t (khung), Chi-bình phương (nhãn AI)","So sánh thêm độ dễ hiểu, chân thực, chất lượng video"]',
   '["Kiểm tra thao túng","Kiểm định t (MC_F1–F2 theo khung, MC_AI1–AI2 theo nhãn), Chi-bình phương (câu AC3 về nhãn AI)","C1, C2 cao hơn C3, C4 ở câu khung; C1, C3 cao hơn C2, C4 ở câu nhãn AI"]')
+# Mô tả 4 video theo đúng video thật và sheet KỊCH BẢN (17.12)
+R('Bấm vào từng video để xem. Cả bốn cùng chủ đề túi nhựa dùng một lần, cùng số liệu, bố cục ba phần, giọng đọc và giao diện. Khung Lợi ích dùng lời và nhạc nền vui tươi, Khung Mất mát dùng lời và nhạc nền trầm, cảnh báo; nhãn “Nội dung do AI tạo ra” chỉ có ở C1 và C3. Nhớ bật tiếng để nghe giọng đọc.',
+  'Bấm vào từng video để xem (nhớ bật tiếng). Cả bốn video dài 30 giây, khổ dọc 9:16, cùng chủ đề giảm đồ nhựa dùng một lần (ly nhựa, ống hút, túi nilon), cùng nhân vật, giọng đọc AI, nhạc nền nhẹ không lời, giao diện và lượt tương tác. Mỗi video có năm đoạn: mở đầu (0–4s), bối cảnh và số liệu nền “~80 tấn rác nhựa và túi nilon mỗi ngày” ở TP.HCM (4–10s), hai đoạn đóng khung (10–25s) và lời kêu gọi chia sẻ mẹo giảm nhựa (25–30s). Hai khung chỉ khác nhau ở đoạn 10–25s: Khung Lợi ích nói “Bớt 1 ly/ngày” sẽ giảm 365 món rác thải nhựa mỗi năm, kênh rạch sạch hơn, bớt ngập; Khung Mất mát nói “Thêm 1 ly/ngày” sẽ thêm 365 món rác thải nhựa, kênh rạch bẩn hơn, ngập nặng hơn. Nhãn “Nội dung do AI tạo ra” dưới tên tài khoản (hiện suốt video) và dòng “Video này được tạo bằng công cụ AI.” trong chú thích chỉ có ở C1 và C3.')
+R('<div class="rail"><div><i></i>12,4K</div><div><i></i>860</div><div><i></i>Chia sẻ</div></div>','<div class="rail"><div><i></i>12,4K</div><div><i></i>386</div><div><i></i>1.205</div></div>')
+R(' g:["Mỗi chiếc túi vải bạn mang theo giúp biển xanh trở lại","Ít túi nhựa hơn, biển sạch hơn, cá về nhiều hơn."],',' g:["Bớt 1 ly/ngày = giảm 365 món rác thải nhựa/năm","Kênh rạch sạch hơn - Bớt ngập hơn"],')
+R(' l:["Mỗi chiếc túi nhựa bạn bỏ đi đang làm biển chết dần","Không đổi thói quen, biển sẽ ngập rác nhựa."]',' l:["Thêm 1 ly/ngày = thêm 365 món rác thải nhựa/năm","Kênh rạch bẩn hơn - Ngập nặng hơn"]')
+R('Minh họa do trang này vẽ, không phải video thí nghiệm. Chủ đề rác thải nhựa dùng một lần mới là dự kiến, tài khoản là giả định.','Hình do trang này vẽ, chữ lấy từ đoạn đóng khung của bốn video minh họa; tài khoản là giả định.')
 open('tong-quan.html','w',encoding='utf8').write(s)
 print('ok',len(s))
 s=open('tong-quan.html',encoding='utf8').read()
