@@ -129,6 +129,17 @@ a.go{display:inline-block;background:#ffd23f;color:#0f1f19;font-weight:800;paddi
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a||a.target==='_top')return;var el=document.querySelector(a.getAttribute('href'));if(el&&parent!==window){e.preventDefault();parent.postMessage({klScroll:el.getBoundingClientRect().top+scrollY},'*')}});})();</script>
 </head>'''
 s=s.replace('</head>',extra_css,1)
+# Bảng hỏi theo sheet THANG ĐO & CÂU HỎI (17.12)
+R('Tài khoản @songxanhmoingay là giả định;','Video minh họa còn dùng tài khoản @songxanhmoingay của kịch bản cũ; kịch bản mới dùng tài khoản giả định “Góc Xanh Thành Phố” (@gocxanh.thanhpho);')
+R('@songxanhmoingay</div>','@gocxanh.thanhpho</div>')
+R('<div class="cta">Mang túi vải khi đi chợ</div>','<div class="cta">Mang bình nước và túi riêng</div>')
+R('<span>Niềm tin vào thông điệp xanh</span><em>→</em><span>Bản sắc xanh cá nhân</span><em>→</em><span>Ý định đồng sáng tạo giá trị xanh</span><em>→</em><span class="k">Kiểm tra thao túng, đánh giá video</span><em>→</em><span>Nhân khẩu học</span><em>→</em><span>Giải thích tính giả định</span>',
+  '<span>Kiểm tra kỹ thuật</span><em>→</em><span>Niềm tin vào thông điệp xanh</span><em>→</em><span>Ý định đồng sáng tạo giá trị xanh</span><em>→</em><span>Bản sắc xanh cá nhân</span><em>→</em><span class="k">Câu hỏi thao túng</span><em>→</em><span>Attention check</span><em>→</em><span>Nhân khẩu học</span><em>→</em><span>Lời cảm ơn</span>')
+R('Ba điều kiện sàng lọc: sinh 1997–2008 và đủ 18 tuổi; thường xuyên dùng ít nhất một mạng xã hội (TikTok, Facebook, Instagram, YouTube); từng tiếp xúc nội dung môi trường hoặc lối sống xanh trên mạng. Người đã dự thảo luận nhóm hoặc pilot bị loại.',
+  'Năm câu sàng lọc (S1–S5): 18–29 tuổi; đang sống tại TP.HCM; thường xuyên dùng ít nhất một mạng xã hội (TikTok, Facebook, Instagram, YouTube); từng xem hoặc tương tác với nội dung môi trường, lối sống xanh; từng tiếp xúc nội dung AI trên mạng xã hội.')
+R('Có câu kiểm tra mức độ chú ý xen giữa các câu thang đo,','Ba câu kiểm tra mức độ chú ý (AC1–AC3: vật dụng được nhắc đến, tên tài khoản, nhãn AI) đặt sau câu hỏi thao túng;')
+R('["Kiểm tra thao túng","Kiểm định t (khung), Chi-bình phương (nhãn AI)","So sánh thêm độ dễ hiểu, chân thực, chất lượng video"]',
+  '["Kiểm tra thao túng","Kiểm định t (MC_F1–F2 theo khung, MC_AI1–AI2 theo nhãn), Chi-bình phương (câu AC3 về nhãn AI)","C1, C2 cao hơn C3, C4 ở câu khung; C1, C3 cao hơn C2, C4 ở câu nhãn AI"]')
 open('tong-quan.html','w',encoding='utf8').write(s)
 print('ok',len(s))
 s=open('tong-quan.html',encoding='utf8').read()
