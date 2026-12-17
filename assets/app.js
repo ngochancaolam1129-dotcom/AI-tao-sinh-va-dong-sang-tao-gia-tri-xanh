@@ -698,37 +698,49 @@ function vMatrix(app, params) {
    THANG ĐO & KHẢO SÁT
    ========================================================= */
 function vScales(app, params) {
-  const tab = params.get('xem') || 'thang';
-  app.innerHTML = head('Thang đo & bảng khảo sát', 'Quy trình khảo sát theo mục 5.3.5. Phần còn thiếu được đánh dấu <span class="tag w">CẦN BỔ SUNG</span>.') +
-    `<div class="tabs">${[['thang', 'Thang đo (bảng)'], ['xem-thu', 'Xem thử như người trả lời'], ['quy-trinh', 'Trình tự bảng hỏi'], ['so-sanh', 'So sánh với bản cũ']].map(t => `<a href="#/thang-do?xem=${t[0]}" class="${tab === t[0] ? 'on' : ''}">${t[1]}</a>`).join('')}</div><div id="sv"></div>`;
+  let tab = params.get('xem') || 'thang';
+  if (tab === 'quy-trinh') tab = 'bang-hoi';
+  const KS = D.khaoSat, TD = ma => D.thangDo.find(x => x.ma === ma);
+  const nLikert = D.thangDo.reduce((a, s) => a + s.cau.length, 0);
+  app.innerHTML = head('Thang đo & bảng khảo sát', `Bảng hỏi gồm ${KS.length} phần, ${D.thangDo.length} thang đo Likert 5 mức (${nLikert} câu) cùng các câu sàng lọc, kiểm tra kỹ thuật, attention check và nhân khẩu học.`) +
+    `<div class="tabs">${[['thang', 'Thang đo (bảng)'], ['bang-hoi', 'Bảng hỏi đầy đủ'], ['xem-thu', 'Xem thử như người trả lời'], ['so-sanh', 'So sánh với bản cũ']].map(t => `<a href="#/thang-do?xem=${t[0]}" class="${tab === t[0] ? 'on' : ''}">${t[1]}</a>`).join('')}</div><div id="sv"></div>`;
   const sv = $('#sv');
-  const badge = s => s.trangThai === 'todo' ? '<span class="tag w">CẦN BỔ SUNG</span>' : '<span class="tag g">Đã có câu hỏi</span>';
+  const optsTxt = c => (c.luaChon || []).map(o => '○ ' + esc(o)).join('<br>');
+  const radios = (name, list, num) => `<div class="lk" style="grid-template-columns:repeat(${Math.min(list.length, 5)},minmax(0,1fr))">${list.map((l, i) => `<label><input type="radio" name="${name}"><span>${num ? (i + 1) + '<br>' : ''}${esc(l)}</span></label>`).join('')}</div>`;
   if (tab === 'thang') {
-    const LOAI = { GMT: 'BIẾN TRUNG GIAN', GSI: 'BIẾN ĐIỀU TIẾT 2', GVCI: 'BIẾN PHỤ THUỘC', 'MC-KHUNG': 'KIỂM TRA THAO TÚNG', 'MC-AI': 'KIỂM TRA THAO TÚNG', 'DG-VIDEO': 'ĐÁNH GIÁ VIDEO' };
     let q = 0;
     const rows = D.thangDo.map(s => {
       const n = s.cau.length;
-      return s.cau.map((c, i) => `<tr class="${c.todo ? 'todo' : c.nhap ? 'nhap' : ''} ${i === 0 ? 'first' : ''}">
-        ${i === 0 ? `<td rowspan="${n}" class="lb">${LOAI[s.ma] || s.vaiTro}</td><td rowspan="${n}" class="tn"><b>${esc(s.ten)}</b><div class="en">(${esc(s.en)})</div>${s.trangThai === 'todo' ? '<span class="tag w">CẦN BỔ SUNG</span>' : ''}</td><td rowspan="${n}" class="ng">${linkCites((s.nguonExcel || '').replace(/; /g, '<br>'))}${s.nguonDeCuong && s.nguonDeCuong !== s.nguonExcel ? `<div class="soft" style="margin-top:6px;font-size:12px">Đề cương ghi: ${linkCites(s.nguonDeCuong)}</div>` : ''}</td>` : ''}
-        <td class="ma">${c.todo ? '' : `<span class="thu-tu">${++q}</span>`}<b>${c.ma}</b></td>
-        <td class="en">${esc(c.en || '')}</td><td>${esc(c.vi || '')}</td><td class="ch">${c.nhap ? '<span class="tag w">NHÁP</span> ' : ''}${esc(c.cauHoi || '')}</td>
+      return s.cau.map((c, i) => `<tr class="${i === 0 ? 'first' : ''}">
+        ${i === 0 ? `<td rowspan="${n}" class="lb">${s.loai || s.vaiTro}</td><td rowspan="${n}" class="tn"><b>${esc(s.ten)}</b><div class="en">(${esc(s.en)})</div></td><td rowspan="${n}" class="ng">${s.nguonExcel ? linkCites(s.nguonExcel.replace(/; /g, '<br>')) : '<span class="soft">—</span>'}${s.nguonDeCuong && s.nguonDeCuong !== s.nguonExcel ? `<div class="soft" style="margin-top:6px;font-size:12px">Đề cương ghi: ${linkCites(s.nguonDeCuong)}</div>` : ''}</td>` : ''}
+        <td class="ma"><span class="thu-tu">${++q}</span><b>${c.ma}</b></td>
+        <td class="en">${esc(c.en || '')}</td><td>${esc(c.vi || '')}</td><td class="ch">${esc(c.cauHoi || '')}${c.kyVong ? `<div class="soft" style="font-size:12.5px;margin-top:4px">Kỳ vọng: ${esc(c.kyVong)}</div>` : ''}</td>
         ${i === 0 ? `<td rowspan="${n}" class="soft">${esc(s.ghiChuThay || '')}</td>` : ''}</tr>`).join('');
     }).join('');
     const notes = D.thangDo.filter(s => s.luuY || s.canLam);
-    sv.innerHTML = `<div class="note" style="margin-bottom:12px">Sắp theo đúng trình tự bảng hỏi ở ${secLink('5.3.5', 'mục 5.3.5')}: xem video → <b>Niềm tin vào thông điệp xanh</b> → <b>Bản sắc xanh cá nhân</b> → <b>Ý định đồng sáng tạo giá trị xanh</b> → <b>kiểm tra thao túng và đánh giá video</b> → nhân khẩu học. Số tròn = thứ tự câu trong bảng hỏi. Thang Likert 5 mức: ${D.likert.map((l, i) => (i + 1) + ' = ' + l).join(' · ')} (Likert, 1932).</div>
+    sv.innerHTML = `<div class="note" style="margin-bottom:12px">Thứ tự trong bảng hỏi: xem video → <b>Phần 3</b>: ${D.thangDo.filter(s => s.phan && s.phan[0] === '3').map(s => `<b>${s.ten}</b>`).join(' → ')} → <b>Phần 4</b>: câu hỏi thao túng → attention check → nhân khẩu học. Số tròn = thứ tự câu Likert. Thang Likert 5 mức: ${D.likert.map((l, i) => (i + 1) + ' = ' + l).join(' · ')} (Likert, 1932).</div>
     <div class="row" style="margin-bottom:12px"><button class="btn" id="cp">Sao chép cả bảng (dán vào Excel/Google Sheets)</button></div>
     <div class="tbl"><table class="t scale"><thead><tr><th>Loại biến</th><th>Tên thang đo (Eng – Vie)</th><th>Nguồn tham khảo</th><th>Mã hóa</th><th>Biến quan sát (Eng)</th><th>Biến quan sát (Vie)</th><th>Câu hỏi khảo sát</th><th>Thầy edit</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="card mt"><h3>Mô tả và câu mở đầu của từng thang đo</h3>${D.thangDo.filter(s => s.cauMoDau).map(s => `<div style="margin:10px 0"><b>${s.phan}. ${esc(s.ten)}</b><div class="soft" style="font-size:14px">Mô tả: ${esc(s.moTa)}</div><div style="font-size:14px">Câu mở đầu: “${esc(s.cauMoDau)}”</div></div>`).join('')}</div>
     ${notes.length ? `<div class="card mt"><h3>Ghi chú cần xử lý</h3>${notes.map(s => `<div style="margin:8px 0"><b>${s.ma}</b>: ${s.luuY ? linkCites(s.luuY) : ''} ${s.canLam ? '<b>Cần làm:</b> ' + linkCites(s.canLam) : ''}</div>`).join('')}</div>` : ''}`;
-    $('#cp').onclick = () => { const t = ['Loại biến\tTên thang đo\tNguồn\tMã hóa\tBiến quan sát (Eng)\tBiến quan sát (Vie)\tCâu hỏi khảo sát'].concat(D.thangDo.flatMap(s => s.cau.map(c => [LOAI[s.ma] || s.vaiTro, s.ten + ' (' + s.en + ')', s.nguonExcel, c.ma, c.en || '', c.vi || '', c.cauHoi || ''].join('\t')))).join('\n'); navigator.clipboard.writeText(t).then(() => toast('Đã sao chép, dán vào Excel là ra bảng')); };
+    $('#cp').onclick = () => { const t = ['Loại biến\tTên thang đo\tNguồn\tMã hóa\tBiến quan sát (Eng)\tBiến quan sát (Vie)\tCâu hỏi khảo sát'].concat(D.thangDo.flatMap(s => s.cau.map(c => [s.loai || s.vaiTro, s.ten + ' (' + s.en + ')', s.nguonExcel, c.ma, c.en || '', c.vi || '', c.cauHoi || ''].join('\t')))).join('\n'); navigator.clipboard.writeText(t).then(() => toast('Đã sao chép, dán vào Excel là ra bảng')); };
+  } else if (tab === 'bang-hoi') {
+    const rowsOf = p => p.thangDo
+      ? p.thangDo.map(TD).map(s => (s.cauMoDau ? `<tr><td class="lb" colspan="2">${s.phan}. ${esc(s.ten.toUpperCase())}</td><td colspan="3" class="soft">Mô tả: ${esc(s.moTa)}<br>Câu mở đầu: “${esc(s.cauMoDau)}”</td></tr>` : `<tr><td class="lb" colspan="2">${esc(s.ten)}</td><td colspan="3"></td></tr>`) +
+          s.cau.map(c => `<tr><td></td><td class="ma"><b>${c.ma}</b></td><td>${esc(c.cauHoi)}</td><td class="soft">Likert 1–5</td><td class="soft">${c.kyVong ? 'Kỳ vọng: ' + esc(c.kyVong) : ''}</td></tr>`).join('')).join('')
+      : p.cau.map(c => `<tr><td>${esc(c.ten || '')}</td><td class="ma"><b>${c.ma}</b></td><td>${esc(c.cauHoi || c.vanBan || '').replace(/\n/g, '<br>')}${c.video ? '<div class="soft">[Chèn video C1 / C2 / C3 / C4]</div>' : ''}</td><td>${optsTxt(c)}</td><td class="soft">${esc(c.dieuKien || '')}</td></tr>`).join('');
+    sv.innerHTML = `<div class="tbl"><table class="t scale" style="table-layout:fixed;min-width:1000px"><thead><tr><th style="width:130px">Nội dung</th><th style="width:80px">Mã</th><th>Thang đo / câu hỏi</th><th style="width:210px">Phương án trả lời</th><th style="width:170px">Điều kiện / đáp án</th></tr></thead><tbody>
+      ${KS.map(p => `<tr class="first"><td colspan="5" style="background:var(--g0);font-weight:800">${esc(p.phan)}${p.ghiChu ? ` <span class="soft" style="font-weight:400">(${esc(p.ghiChu)})</span>` : ''}</td></tr>${rowsOf(p)}`).join('')}</tbody></table></div>
+      <div class="card mt"><h3>Kích thích thí nghiệm: 4 video</h3>${videosHTML()}<p class="soft mt" style="font-size:13.5px">Bản minh họa dựng bằng code; giọng đọc tổng hợp miễn phí.</p></div>`;
   } else if (tab === 'xem-thu') {
     const v = D.videos[Math.floor(Math.random() * 4)];
+    const one = c => c.vanBan
+      ? `<p style="white-space:pre-line">${esc(c.vanBan)}</p>${c.video ? `<div style="max-width:260px"><div class="vids" style="grid-template-columns:1fr"><figure class="${v.nhan ? 'lab' : ''}"><video controls playsinline preload="metadata" src="${v.file}"></video><figcaption><b>${v.ma}</b>Khung ${v.khung}, ${v.nhan ? 'có nhãn AI' : 'không nhãn'}</figcaption></figure></div></div>` : ''}`
+      : `<div class="item" style="grid-template-columns:60px minmax(0,1fr)"><div class="c">${c.ma}</div><div>${esc(c.cauHoi)}${radios(c.ma, c.luaChon || D.likert, !c.luaChon)}</div></div>`;
     sv.innerHTML = `<div class="note" style="margin-bottom:14px">Mô phỏng một lượt trả lời: hệ thống chọn ngẫu nhiên 1 trong 4 video (lần này: <b>${v.ma}</b>). Câu trả lời không được lưu.</div>
-      <div class="card" style="max-width:760px"><h3>Xem video</h3><div style="max-width:260px">${`<div class="vids" style="grid-template-columns:1fr"><figure class="${v.nhan ? 'lab' : ''}"><video controls playsinline preload="metadata" src="${v.file}"></video><figcaption><b>${v.ma}</b>Khung ${v.khung}, ${v.nhan ? 'có nhãn AI' : 'không nhãn'}</figcaption></figure></div>`}</div>
-      ${['GMT', 'GSI', 'GVCI', 'MC-KHUNG', 'MC-AI', 'DG-VIDEO'].map(ma => { const s = D.thangDo.find(x => x.ma === ma);
-        return `<h3 class="mt">${s.ten} ${s.trangThai === 'todo' ? '<span class="tag w">CẦN BỔ SUNG</span>' : ''}</h3>` + s.cau.map(c => `<div class="item ${c.todo ? 'todo' : c.nhap ? 'nhap' : ''}" style="grid-template-columns:60px minmax(0,1fr)"><div class="c">${c.ma}</div><div>${esc(c.cauHoi)}${c.todo ? '' : s.dangCau === 'lua-chon' ? `<div class="lk" style="grid-template-columns:repeat(3,minmax(0,1fr))">${s.luaChon.map(o => `<label><input type="radio" name="${c.ma}"><span>${o}</span></label>`).join('')}</div>` : `<div class="lk">${D.likert.map((l, i) => `<label><input type="radio" name="${c.ma}"><span>${i + 1}<br>${l}</span></label>`).join('')}</div>`}</div></div>`).join(''); }).join('')}</div>`;
-  } else if (tab === 'quy-trinh') {
-    sv.innerHTML = `<div class="flow">${D.bangHoi.map(b => `<div><div><b>${b.buoc}</b><div class="soft" style="font-size:14px">${linkCites(b.moTa)}</div>${b.cau ? `<ul>${b.cau.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}</div><span class="tag ${b.trangThai === 'ok' ? 'g' : b.trangThai === 'nhap' ? 'b' : 'w'}">${b.trangThai === 'ok' ? 'Đã có' : b.trangThai === 'nhap' ? 'Nháp' : 'Cần bổ sung'}</span></div>`).join('')}</div>
-      <div class="card mt"><h3>Kích thích thí nghiệm: 4 video</h3>${videosHTML()}<p class="soft mt" style="font-size:13.5px">Bản minh họa dựng bằng code; giọng đọc tổng hợp miễn phí. Tài khoản @songxanhmoingay là giả định.</p></div>`;
+      <div class="card" style="max-width:760px">${KS.map(p => `<h3 class="mt">${esc(p.phan)}</h3>` + (p.thangDo
+        ? p.thangDo.map(TD).map(s => (s.cauMoDau ? `<h4>${s.phan}. ${esc(s.ten)}</h4><p class="soft" style="font-size:14px">${esc(s.moTa)}</p><p><b>${esc(s.cauMoDau)}</b></p>` : '') + s.cau.map(one).join('')).join('')
+        : p.cau.map(one).join(''))).join('')}</div>`;
   } else {
     sv.innerHTML = `` +
       D.thangDo.filter(s => s.banCu).map(s => `<div class="card sc"><h3>${s.ma} · ${s.ten}</h3><div class="grid g2">
@@ -1086,6 +1098,7 @@ function buildIndex() {
   REFS.forEach(r => L.push({ k: 'Tài liệu', t: r.authors.split(',')[0] + ' (' + r.year + ') ' + r.title, x: r.authors + ' ' + r.journal, h: '#/ma-tran?r=' + r.id }));
   allTasks().forEach(t => L.push({ k: 'Tiến độ', t: t.name, x: t.desc, h: '#/tien-do' }));
   D.thangDo.forEach(s => s.cau.forEach(c => L.push({ k: 'Thang đo · ' + s.ma, t: c.ma + ' ' + c.cauHoi, x: c.en, h: '#/thang-do' })));
+  D.khaoSat.forEach(p => (p.cau || []).forEach(c => L.push({ k: 'Bảng hỏi · ' + p.phan, t: c.ma + ' ' + (c.cauHoi || c.ten), x: (c.luaChon || []).join(' / '), h: '#/thang-do?xem=bang-hoi' })));
   D.raSoat.forEach(i => L.push({ k: 'Rà soát', t: i.tieuDe, x: i.noiDung, h: '#/ra-soat' }));
   D.hoiDong.forEach((g, gi) => g.cau.forEach((c, ci) => L.push({ k: 'Hội đồng', t: c.hoi, x: c.y.join(' '), h: '#/hoi-dong?q=c' + gi + '-' + ci })));
   D.khoaLuan.chuong.forEach(c => L.push({ k: 'Khóa luận', t: (c.so === 'KL' ? '' : 'Chương ' + c.so + ': ') + c.ten, x: c.vaiTro + ' ' + c.muc.map(m => m[1]).join(' ') + ' ' + c.huongDan.join(' '), h: '#/khoa-luan' }));
