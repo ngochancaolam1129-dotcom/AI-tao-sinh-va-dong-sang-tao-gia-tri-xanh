@@ -731,7 +731,7 @@ function vScales(app, params) {
       : p.cau.map(c => `<tr><td>${esc(c.ten || '')}</td><td class="ma"><b>${c.ma}</b></td><td>${esc(c.cauHoi || c.vanBan || '').replace(/\n/g, '<br>')}${c.video ? '<div class="soft">[Chèn video C1 / C2 / C3 / C4]</div>' : ''}</td><td>${optsTxt(c)}</td><td class="soft">${esc(c.dieuKien || '')}</td></tr>`).join('');
     sv.innerHTML = `<div class="tbl"><table class="t scale" style="table-layout:fixed;min-width:1000px"><thead><tr><th style="width:130px">Nội dung</th><th style="width:80px">Mã</th><th>Thang đo / câu hỏi</th><th style="width:210px">Phương án trả lời</th><th style="width:170px">Điều kiện / đáp án</th></tr></thead><tbody>
       ${KS.map(p => `<tr class="first"><td colspan="5" style="background:var(--g0);font-weight:800">${esc(p.phan)}${p.ghiChu ? ` <span class="soft" style="font-weight:400">(${esc(p.ghiChu)})</span>` : ''}</td></tr>${rowsOf(p)}`).join('')}</tbody></table></div>
-      <div class="card mt"><h3>Kích thích thí nghiệm: 4 video</h3>${videosHTML()}<p class="soft mt" style="font-size:13.5px">Bản minh họa dựng bằng code; giọng đọc tổng hợp miễn phí.</p></div>`;
+      <div class="card mt"><h3>Kích thích thí nghiệm: 4 video</h3>${videosHTML()}<p class="soft mt" style="font-size:13.5px">Video minh họa theo kịch bản mới, tài khoản giả định “Góc Xanh Thành Phố” (@gocxanh.thanhpho).</p></div>`;
   } else if (tab === 'xem-thu') {
     const v = D.videos[Math.floor(Math.random() * 4)];
     const one = c => c.vanBan
