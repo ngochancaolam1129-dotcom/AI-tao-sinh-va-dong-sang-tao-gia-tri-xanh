@@ -156,7 +156,7 @@ KL.chamDiem = {
      "Phương pháp chỉ đáp ứng một phần câu hỏi nghiên cứu; mô tả mẫu hoặc công cụ còn thiếu; có lỗi kỹ thuật phân tích nhưng không làm sai kết luận.",
      "Phương pháp không phù hợp với câu hỏi nghiên cứu; không mô tả mẫu, công cụ hoặc không có dữ liệu gốc; lỗi phân tích làm sai kết luận.",
      [
-      "Thí nghiệm 2x2, chọn mẫu, cỡ mẫu 250, pilot (phần 5).",
+      "Thí nghiệm 2x2, chọn mẫu, cỡ mẫu 245, pilot (phần 5).",
       "#/de-cuong/5"
      ]
     ],

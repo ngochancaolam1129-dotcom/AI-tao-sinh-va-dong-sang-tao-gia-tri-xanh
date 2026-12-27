@@ -1,5 +1,5 @@
 /* CÂU HỎI HỘI ĐỒNG HAY HỎI
-   Gợi ý trả lời CHỈ lấy từ nội dung đề cương 13.12 (giữ nguyên trích dẫn như trong bài).
+   Gợi ý trả lời CHỈ lấy từ nội dung đề cương 27.12 (giữ nguyên trích dẫn như trong bài).
    - nhom: nhóm câu hỏi
    - cau: câu hỏi mới của trang này { hoi, y: [ý trả lời], muc: [mục đề cương], luuY }
    - pb: số thứ tự (từ 0) các câu trong KL.phanBien (data/on-tap.js) thuộc nhóm này, hiện kèm bên dưới
@@ -15,7 +15,7 @@ KL.hoiDong = [
           'Mục tiêu chung: nghiên cứu tác động của Video ngắn do AI tạo sinh về thông điệp môi trường đến Ý định đồng sáng tạo giá trị xanh của Gen Z tại TP.HCM, từ đó đề xuất giải pháp, khuyến nghị cho doanh nghiệp, thương hiệu xanh và tổ chức môi trường.',
           'Thiết kế: thí nghiệm định lượng giữa các nhóm 2x2, dựa trên kịch bản. Hai nhân tố thao túng là Khung thông điệp (Khung Lợi ích / Khung Mất mát) và Sự tiết lộ AI (có / không có nhãn AI), tạo 4 điều kiện C1–C4.',
           'Mô hình theo S-O-R (Mehrabian & Russell, 1974): Kích thích là video (khung + nhãn AI), Chủ thể là Niềm tin vào thông điệp xanh, Phản ứng là Ý định đồng sáng tạo giá trị xanh; Bản sắc xanh cá nhân là biến điều tiết. Có 4 giả thuyết H1–H4.',
-          'Quy trình: sơ bộ (phỏng vấn 6–8 chuyên gia, thảo luận 3 nhóm Gen Z, pilot 60–100 đáp viên) rồi chính thức (thí nghiệm trực tuyến, tối thiểu 250 mẫu hợp lệ).'
+          'Quy trình: sơ bộ (phỏng vấn 6–8 chuyên gia, thảo luận 3 nhóm Gen Z, pilot 60–100 đáp viên) rồi chính thức (thí nghiệm trực tuyến, tối thiểu 245 mẫu hợp lệ, dự kiến thu 490 phiếu).'
         ],
         muc: ['3.1.1', '5.1.1', '4.1', '3.3.2'],
         luuY: 'Nên tập nói đúng 4 ý theo thứ tự: vấn đề → mục tiêu → thiết kế → đóng góp. Không đọc thuộc lòng.'
@@ -50,10 +50,10 @@ KL.hoiDong = [
         hoi: 'Đối tượng nghiên cứu và khách thể nghiên cứu khác nhau thế nào?',
         y: [
           'Đối tượng nghiên cứu là vấn đề, mối quan hệ được nghiên cứu: tác động của Khung thông điệp môi trường trong video ngắn do AI tạo sinh đến Ý định đồng sáng tạo giá trị xanh của Gen Z, thông qua Niềm tin vào thông điệp xanh và sự điều tiết của việc tiết lộ AI và Bản sắc xanh cá nhân.',
-          'Khách thể nghiên cứu là người được khảo sát: Gen Z (sinh từ năm 1997 đến 2008) đang sinh sống tại TP.HCM, có dùng mạng xã hội và từng tiếp xúc với video ngắn do AI tạo sinh hoặc thông điệp môi trường trên không gian mạng.'
+          'Khách thể nghiên cứu là người được khảo sát: Gen Z (sinh từ năm 1997 đến 2008) đang sinh sống tại TP.HCM, có dùng mạng xã hội, đã từng tiếp xúc với nội dung do AI tạo ra và với thông điệp về môi trường, lối sống xanh trên không gian mạng.'
         ],
         muc: ['3.3.1'],
-        luuY: 'Mục 1.1 định nghĩa Gen Z sinh 1997–2012, còn khách thể là 1997–2008. Nên chuẩn bị câu giải thích: đề tài chỉ lấy Gen Z đủ 18 tuổi (xem Rà soát).'
+        luuY: 'Gen Z nói chung sinh 1997–2012; mục 1.1 đã nói rõ đề tài chỉ khảo sát nhóm đủ 18 tuổi, sinh 1997–2008.'
       },
       {
         hoi: 'Vì sao chọn không gian nghiên cứu là TP.HCM?',
@@ -74,7 +74,7 @@ KL.hoiDong = [
         hoi: 'Đề tài lấp những khoảng trống nghiên cứu nào?',
         y: [
           'Khoảng trống 1 (khung thông điệp trong video ngắn do AI tạo sinh): nghiên cứu về AI tạo sinh trong tiếp thị tập trung vào nội dung tĩnh như văn bản, hình ảnh (Amrollahi và cộng sự, 2026; Hartmann và cộng sự, 2025); kết quả về video AI môi trường chưa thống nhất; việc kết hợp khung thông điệp với AI chủ yếu ở bối cảnh khác như tuyển dụng, khách sạn (Gong và cộng sự, 2027; Li và cộng sự, 2025).',
-          'Khoảng trống 2 (phương pháp): phần lớn nghiên cứu xem xét riêng khung thông điệp hoặc nhãn AI (Baek và cộng sự, 2026; Salih và cộng sự, 2026; Singu và cộng sự, 2026); chưa kiểm định tác động tương tác của hai yếu tố trong cùng một thiết kế thí nghiệm.',
+          'Khoảng trống 2 (phương pháp): phần lớn nghiên cứu về quảng cáo do AI tạo ra dựa trên khảo sát tại một thời điểm, khó xác định quan hệ nhân quả (Babu và cộng sự, 2026; Hussain và cộng sự, 2027; Jung và cộng sự, 2025; Phan & Truong-Dinh, 2026). Các thí nghiệm đã có thường thao túng riêng khung hoặc nhãn AI (Baek và cộng sự, 2026; Schilke & Reimann, 2025; Yan và cộng sự, 2010). Đề tài dùng thí nghiệm giữa các nhóm 2x2 với video ngắn hoàn chỉnh, phân nhóm ngẫu nhiên và kiểm tra thao túng.',
           'Khoảng trống 3 (bối cảnh Việt Nam): nghiên cứu trong nước về AI chủ yếu xét quảng cáo thương mại và ý định mua (Pho Nguyen và cộng sự, 2026), nghiên cứu truyền thông xanh chủ yếu gắn với ý định, hành vi mua; chưa có công trình kết hợp hai hướng trong video ngắn do AI tạo sinh về môi trường.'
         ],
         muc: ['2.2']
@@ -89,7 +89,7 @@ KL.hoiDong = [
         hoi: 'Mô hình có mấy giả thuyết? Em phát biểu lại từng giả thuyết.',
         y: [
           'H1: Video dùng Khung Lợi ích tạo mức Niềm tin vào thông điệp xanh của Gen Z tại TP.HCM cao hơn video dùng Khung Mất mát.',
-          'H2: So với không tiết lộ AI, sự tiết lộ AI điều tiết tích cực mối quan hệ giữa khung thông điệp môi trường và niềm tin vào thông điệp xanh.',
+          'H2: Sự tiết lộ AI điều tiết tích cực mối quan hệ giữa khung thông điệp môi trường và Niềm tin vào thông điệp xanh của Gen Z tại TP.HCM, theo hướng khi video ngắn do AI tạo sinh có nhãn tiết lộ AI thì Niềm tin vào thông điệp xanh cao hơn so với khi không có nhãn, ở cả Khung Lợi ích và Khung Mất mát.',
           'H3: Niềm tin vào thông điệp xanh tác động tích cực đến Ý định đồng sáng tạo giá trị xanh.',
           'H4: Bản sắc xanh cá nhân điều tiết tích cực mối quan hệ giữa Niềm tin vào thông điệp xanh và Ý định đồng sáng tạo giá trị xanh.'
         ],
@@ -112,11 +112,21 @@ KL.hoiDong = [
         muc: ['5.1.1']
       },
       {
+        hoi: 'Bốn video khác nhau và giống nhau ở những điểm nào?',
+        y: [
+          'Mỗi video dài 30 giây, gồm năm đoạn: mở đầu (0–4 giây), bối cảnh và số liệu nền (4–10 giây), hai đoạn thể hiện khung (10–25 giây) và kêu gọi đồng sáng tạo (25–30 giây). Đoạn mở đầu, số liệu nền và kêu gọi dùng chung cho cả bốn video.',
+          'Khác ở khung (giây 10–25): Khung Lợi ích nói bớt một ly nhựa mỗi ngày giúp giảm 365 món rác thải nhựa mỗi năm; Khung Mất mát nói thêm một ly nhựa mỗi ngày tạo thêm 365 món rác thải nhựa mỗi năm.',
+          'Khác ở nhãn: C1, C3 hiện "Nội dung do AI tạo ra" dưới tên tài khoản suốt video và có thêm dòng chú thích; C2, C4 xuất từ cùng bản dựng nhưng không hiện các thông tin này.',
+          'Cùng số liệu nền và cùng hành động khuyến nghị, chỉ khác cách diễn đạt (Levin và cộng sự, 1998).'
+        ],
+        muc: ['5.2.2', 'PL3']
+      },
+      {
         hoi: 'Quy trình nghiên cứu gồm những bước nào?',
         y: [
           'Kết hợp năm bước phát triển, kiểm định kịch bản thí nghiệm của Lelo de Larrea (2025) với quy trình hiệu chỉnh công cụ đo lường của Creswell và Creswell (2018).',
           'Sơ bộ: tổng quan lý thuyết, kế thừa và dịch ngược thang đo, xây kịch bản và sản xuất 4 video dự thảo → vòng 1 phỏng vấn sâu chuyên gia → vòng 2 thảo luận nhóm Gen Z → vòng 3 khảo sát thử nghiệm.',
-          'Chính thức: thí nghiệm trực tuyến 2x2, phân ngẫu nhiên vào 4 điều kiện, tối thiểu 250 quan sát hợp lệ → làm sạch dữ liệu → kiểm tra thao túng → đánh giá thang đo → kiểm định giả thuyết.'
+          'Chính thức: thí nghiệm trực tuyến 2x2, phân ngẫu nhiên vào 4 điều kiện, tối thiểu 245 quan sát hợp lệ (dự kiến thu 490 phiếu) → làm sạch dữ liệu → kiểm tra thao túng → đánh giá thang đo → kiểm định giả thuyết.'
         ],
         muc: ['5.1.2', '5.2', '5.3']
       }
@@ -130,7 +140,7 @@ KL.hoiDong = [
         hoi: 'Đóng góp khoa học của đề tài là gì?',
         y: [
           'Mở rộng cách vận dụng Mô hình S-O-R: tiếp cận kích thích từ cách xây dựng thông điệp (Khung Lợi ích / Khung Mất mát) trong video ngắn do AI tạo sinh, kiểm định trong thí nghiệm có kiểm soát.',
-          'Mở rộng Lý thuyết Đóng khung sang nội dung do AI tạo ra, vì kết quả trước về hai khung còn chưa thống nhất và chủ yếu ở nội dung do con người làm (König & Maier, 2024; Spence & Pidgeon, 2010).',
+          'Mở rộng Thuyết Đóng khung sang nội dung do AI tạo ra, vì kết quả trước về hai khung còn chưa thống nhất và chủ yếu ở nội dung do con người làm (König & Maier, 2024; Spence & Pidgeon, 2010).',
           'Làm rõ vai trò điều tiết của sự tiết lộ AI, vốn đang có kết quả trái chiều (Baek và cộng sự, 2026; Schilke & Reimann, 2025).',
           'Vận dụng Thuyết Bản sắc xã hội (Tajfel & Turner, 1986) để giải thích khi nào niềm tin chuyển thành ý định đồng sáng tạo giá trị xanh.',
           'Bổ sung bằng chứng thí nghiệm ở bối cảnh nền kinh tế đang phát triển (Gen Z tại TP.HCM).'

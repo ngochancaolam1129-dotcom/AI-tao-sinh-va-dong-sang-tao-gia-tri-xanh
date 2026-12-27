@@ -6,8 +6,11 @@ Cách chạy (cần pandoc + python3 có bs4, lxml):
 
 Script sinh ra:
     data/de-cuong.js   nội dung đề cương, giữ đúng các mục như trong file Word
+                       (kèm phần Phụ lục, nếu file Word có)
     data/tai-lieu.js   danh mục tài liệu tham khảo + gợi ý ma trận (từ khóa, nhóm, mức liên quan)
-    assets/img/mo-hinh.png  hình mô hình nghiên cứu trong file Word
+    assets/img/mo-hinh.png, quy-trinh.png  các hình trong file Word (nhận theo chú thích "Hình x.y")
+
+Mã tài liệu (r1, r2...) được giữ nguyên giữa các lần chạy, để ghi chú ma trận trên web không bị lệch.
 
 Phần bạn tự sửa trên web (mức liên quan, link PDF, ghi chú) nằm trong data/ma-tran-ghi-chu.js
 nên chạy lại script này KHÔNG làm mất phần đó.
@@ -25,19 +28,24 @@ subprocess.run(['pandoc', docx, '-t', 'html', '--wrap=none', '--extract-media', 
 soup = BeautifulSoup(open(html_path, encoding='utf-8').read(), 'lxml')
 blocks = [c for c in soup.body.children if getattr(c, 'name', None)]
 
-# hình mô hình (ảnh lớn nhất ngoài logo)
-imgs = []
-for dp, _, fs in os.walk(tmp):
-    for f in fs:
-        if f.lower().endswith(('.png', '.jpg', '.jpeg')):
-            imgs.append(os.path.join(dp, f))
-imgs.sort(key=os.path.getsize, reverse=True)
-os.makedirs(os.path.join(ROOT, 'assets', 'img'), exist_ok=True)
-if imgs:
-    shutil.copy(imgs[0], os.path.join(ROOT, 'assets', 'img', 'mo-hinh.png'))
-
 def htext(el):
     return re.sub(r'\s+', ' ', el.get_text()).strip()
+
+# ---------- Hình trong bài: lấy ảnh đứng ngay trước (hoặc cùng đoạn với) chú thích "Hình x.y" ----------
+FIGS = [('mô hình nghiên cứu', 'mo-hinh.png'), ('quy trình nghiên cứu', 'quy-trinh.png')]
+os.makedirs(os.path.join(ROOT, 'assets', 'img'), exist_ok=True)
+
+def figure(k):
+    """blocks[k] có ảnh -> (html, số đoạn đã dùng làm chú thích phía sau)"""
+    el, cap, used = blocks[k], htext(blocks[k]), 0
+    if not cap.startswith('Hình') and k + 1 < len(blocks) and htext(blocks[k + 1]).startswith('Hình'):
+        cap, used = htext(blocks[k + 1]), 1
+    name = next((f for key, f in FIGS if key in cap.lower()), None)
+    if not name:
+        print('!! hình chưa có tên file:', cap[:80]); return '', used
+    src = el.find('img')['src']
+    shutil.copy(src if os.path.isabs(src) else os.path.join(tmp, src), os.path.join(ROOT, 'assets', 'img', name))
+    return '<figure><img src="assets/img/%s" alt="%s"><figcaption>%s</figcaption></figure>' % (name, cap, cap), used
 
 start = next(k for k, c in enumerate(blocks) if c.name == 'h1' and 'Lý do chọn đề tài' in htext(c))
 iref = next(k for k, c in enumerate(blocks) if c.name == 'h1' and 'THAM KHẢO' in htext(c).upper())
@@ -81,11 +89,45 @@ for el in blocks[iref + 1:iapp]:
     refs.append(dict(id='r%d' % (len(refs) + 1), lang=lang, authors=authors, first=first, year=year,
                      title=re.sub(r"^[\s,]+|[\s,”“]+$", "", title).replace("“", ""), journal=journal, url=url.rstrip('.'), html=el.decode_contents()))
 
+# giữ mã cũ cho tài liệu đã có (khớp theo link/DOI, hoặc theo tác giả đầu + tên bài); tài liệu mới nhận mã mới
+def doi(r):
+    m = re.search(r'10\.\d{4,}/\S+', r['url'])
+    return m.group(0).lower().rstrip('.') if m else (r['url'].rstrip('./') or None)
+
+def tkey(r):
+    return (fold(r['authors'].split(',')[0]), re.sub(r'\W+', '', fold(r['title']))[:60])
+
+old_path = os.path.join(ROOT, 'data', 'tai-lieu.js')
+if os.path.exists(old_path):
+    raw = open(old_path, encoding='utf-8').read()
+    old = json.loads(raw[raw.index('KL.taiLieu = ') + len('KL.taiLieu = '):].rstrip().rstrip(';'))
+    by_doi = {doi(r): r['id'] for r in old['refs'] if doi(r)}
+    by_title = {tkey(r): r['id'] for r in old['refs']}
+    # mã đã từng dùng không cấp lại cho tài liệu khác, kể cả khi tài liệu cũ đã bị bỏ
+    last = max(old.get('lastId', 0), max(int(r['id'][1:]) for r in old['refs']))
+    taken = set()
+    for r in refs:
+        i = by_doi.get(doi(r)) if doi(r) else None
+        i = i or by_title.get(tkey(r))
+        if i and i not in taken:
+            r['id'] = i
+        else:
+            last += 1; r['id'] = 'r%d' % last
+            print('  tài liệu mới:', r['id'], r['authors'][:50], r['year'])
+        taken.add(r['id'])
+    for r in old['refs']:
+        if r['id'] not in taken:
+            print('  đã bỏ:', r['id'], r['authors'][:50], r['year'])
+else:
+    last = len(refs)
+
 # chỉ mục tra cứu: (họ tác giả đầu, năm) -> ref
 idx = {}
 for r in refs:
     idx.setdefault((fold(r['first']), r['year']), []).append(r)
     idx.setdefault((fold(r['authors'].rstrip('.')), r['year']), []).append(r)
+    if '[@' in r['authors']:  # kênh mạng xã hội: "Tên kênh [@tài khoản]"
+        idx.setdefault((fold(r['authors'].split('[@')[0]), r['year']), []).append(r)
 # vài cách viết khác nhau giữa trích dẫn và danh mục
 ALIAS = {
     'usina-usina-bascones': 'usina-bascones',
@@ -98,6 +140,12 @@ ambiguous = {}
 def lookup(name, year):
     n = fold(name).strip(' ,.')
     n = ALIAS.get(n, n)
+    ini = re.match(r'^((?:[a-z]\. )+)(?=[a-z]{2})', n)  # "H. Zhao và cộng sự": chữ cái đầu của tên để phân biệt
+    if ini:
+        n = n[ini.end():]
+        last_name = re.split(r' & | va |,', n)[0].strip()
+        hit = [r for r in idx.get((last_name, year), []) if fold(r['authors']).startswith(last_name + ', ' + ini.group(1).strip())]
+        return hit[0] if hit else None
     cands = [n]
     for sep in [' va cong su', ' và cộng sự', ' & ', ' va ', ' và ', ',']:
         if sep in n:
@@ -172,7 +220,10 @@ def renumber_09_12(n):
 
 sections = []
 cur = None
-for el in blocks[start:iref]:
+skip = 0
+for k, el in enumerate(blocks[start:iref], start):
+    if skip:
+        skip -= 1; continue
     if el.name in ('h1', 'h2', 'h3', 'h4', 'h5'):
         t = htext(el)
         m = NUM.match(t)
@@ -184,7 +235,7 @@ for el in blocks[start:iref]:
     elif cur is not None:
         h = el.decode() if el.name != 'p' else '<p>' + el.decode_contents() + '</p>'
         if el.find('img'):
-            h = '<figure><img src="assets/img/mo-hinh.png" alt="Mô hình nghiên cứu"><figcaption>' + htext(el) + '</figcaption></figure>'
+            h, skip = figure(k)
         cur['html'].append(h)
         cur['text'].append(htext(el))
 for s in sections:
@@ -263,6 +314,24 @@ def _wrap(html, secnum):
 for s in body_sections:
     s['html'] = wrap_citations('\n'.join(s['html']), s['num'])
 
+# ---------- Phụ lục ----------
+phu_luc = []
+for el in blocks[iapp + 1:]:
+    m = re.match(r'^Phụ lục (\d+)\.?\s+(.*)$', htext(el)) if el.name in ('h1', 'h2') else None
+    if m:
+        phu_luc.append(dict(num='PL' + m.group(1), title=m.group(2), level=2, html=[]))
+    elif phu_luc and (htext(el) or el.find('img')):
+        for t in el.find_all('table') + ([el] if el.name == 'table' else []):
+            t.attrs = {}
+        for c in el.find_all('colgroup'):
+            c.decompose()
+        for t in el.find_all(['td', 'th', 'tr']):
+            t.attrs = {k: v for k, v in t.attrs.items() if k in ('colspan', 'rowspan')}
+        h = str(el)
+        phu_luc[-1]['html'].append('<div class="tbl">' + h + '</div>' if el.name == 'table' else h)
+for s in phu_luc:
+    s['html'] = wrap_citations('\n'.join(s['html']), s['num'])
+
 # ---------- 5. Gợi ý ma trận ----------
 TITLE_KW = {
     'tdmt': r'fram|gain|loss|message|environmental (?:communication|advert|claim)|green advert|thông điệp|quảng cáo xanh|climate|prospect',
@@ -293,6 +362,9 @@ GROUPS = ['Lý thuyết nền', 'AI tạo sinh & sự tiết lộ AI', 'Đóng k
           'Đồng sáng tạo giá trị xanh', 'Bản sắc xanh cá nhân', 'Gen Z, video ngắn & mạng xã hội',
           'Phương pháp & phân tích dữ liệu', 'Bối cảnh, số liệu & báo cáo']
 THEORY = r'mehrabian|entman|kahneman|tajfel|stryker|goffman|friestad|vargo|prahalad|donovan|eroglu|jacoby|scheufele|woodworth|bagozzi|ashforth|mannheim|howe|twenge|prensky|gronroos|sparks|cook|levin'
+
+def seckey(x):  # mục phụ lục (PL1...) xếp sau các mục 1–5
+    return [99, int(x[2:])] if x.startswith('PL') else [int(i) for i in x.split('.')]
 
 matrix = []
 for r in refs:
@@ -330,7 +402,7 @@ for r in refs:
         + (2.5 if core else 0) + (1 if any(s.startswith('4.2') for s in secs) else 0) \
         + (1 if kw.get('video') == 2 and (kw.get('tdmt') == 2 or kw.get('niemtin') == 2 or kw.get('gvci') == 2) else 0)
     matrix.append(dict(id=r['id'], score=round(score, 2), kw=kw, group=grp, core=core,
-                       sections=sorted(set(secs), key=lambda x: [int(i) for i in x.split('.')]), count=len(secs)))
+                       sections=sorted(set(secs), key=seckey), count=len(secs)))
 
 # chia mức 1–5 theo phân vị điểm
 sc = sorted(m['score'] for m in matrix)
@@ -354,17 +426,20 @@ for s in body_sections:
         parts.append(dict(num=s['num'], title=s['title'], intro=s['html'], sections=[]))
     elif parts:
         parts[-1]['sections'].append(dict(num=s['num'], title=s['title'], level=s['level'], html=s['html']))
-out = dict(source=os.path.basename(docx), parts=parts)
+out = dict(parts=parts)
+if phu_luc:
+    out['phuLuc'] = dict(num='PL', title='Phụ lục', intro='', sections=phu_luc)
 os.makedirs(os.path.join(ROOT, 'data'), exist_ok=True)
 with open(os.path.join(ROOT, 'data', 'de-cuong.js'), 'w', encoding='utf-8') as f:
     f.write('// TỰ SINH bởi tools/build_data.py từ file Word — đừng sửa tay, hãy sửa Word rồi chạy lại script.\n')
     f.write('window.KL = window.KL || {};\nKL.deCuong = ' + json.dumps(out, ensure_ascii=False) + ';\n')
-for r in refs:
+for k, r in enumerate(refs, 1):
     r.pop('first', None)
+    r['stt'] = k  # số thứ tự trong danh mục hiện tại (mã id thì giữ nguyên qua các bản)
 with open(os.path.join(ROOT, 'data', 'tai-lieu.js'), 'w', encoding='utf-8') as f:
     f.write('// TỰ SINH bởi tools/build_data.py — danh mục tài liệu tham khảo của đề cương và gợi ý ma trận.\n')
     f.write('// Muốn sửa mức liên quan / link PDF / ghi chú: sửa file data/ma-tran-ghi-chu.js (không bị ghi đè).\n')
-    f.write('window.KL = window.KL || {};\nKL.taiLieu = ' + json.dumps(dict(refs=refs, matrix=matrix, groups=GROUPS,
+    f.write('window.KL = window.KL || {};\nKL.taiLieu = ' + json.dumps(dict(refs=refs, lastId=last, matrix=matrix, groups=GROUPS,
             secTitles=secmeta, uncited=uncited,
             ambiguous=[dict(cite=k, refs=v) for k, v in ambiguous.items()],
             missing=sorted([dict(cite=k, sections=sorted(v)) for k, v in missing.items()], key=lambda x: x['cite'])),

@@ -668,8 +668,8 @@ KL.keHoach = {
     },
     {
      "id": "2.13",
-     "name": "Thí nghiệm chính thức trực tuyến (N ≥ 250)",
-     "desc": "Phân nhóm ngẫu nhiên 2x2 đối tượng Gen Z tại Thành phố Hồ Chí Minh, thu thập tối thiểu 250 mẫu hợp lệ",
+     "name": "Thí nghiệm chính thức trực tuyến (N ≥ 245, thu 490 phiếu)",
+     "desc": "Phân nhóm ngẫu nhiên 2x2 đối tượng Gen Z tại Thành phố Hồ Chí Minh, dự kiến thu 490 phiếu để có tối thiểu 245 mẫu hợp lệ",
      "status": "Chưa bắt đầu",
      "marks": [
       {
