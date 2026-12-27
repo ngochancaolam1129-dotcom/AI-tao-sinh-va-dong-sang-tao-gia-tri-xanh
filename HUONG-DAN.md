@@ -21,9 +21,13 @@ Mỗi file là một đoạn `KL.xxx = ...` dạng JSON, sửa trực tiếp b�
 ## Cập nhật khi có bản Word / Excel mới
 
 ```
-python3 tools/build_data.py "13.12 - ĐỀ CƯƠNG CHÍNH THỨC.docx"
+python3 tools/build_data.py "27.12 - ĐỀ CƯƠNG CHÍNH THỨC.docx"
 python3 tools/build_tien_do.py "THỦ KHOA KHÓA LUẬN.xlsx"
 ```
+Script lấy cả các phụ lục và hai hình có chú thích “Hình 4.1”, “Hình 5.1”. Mã tài liệu (r1, r2…) giữ nguyên qua các bản nên ghi chú ma trận không bị lệch.
+
+Sau khi chạy: đọc lại các file viết tay (`data/kien-thuc.js`, `on-tap.js`, `hoi-dong.js`, `tong-quan.js`, `ra-soat.js`, `thang-do.js`), sửa `tools/build_tong_quan.py` rồi chạy lại nó, và đổi số `?v=` trong `index.html` để trình duyệt tải bản mới.
+
 Cần `pandoc`, `pip install beautifulsoup4 lxml openpyxl`.
 
 ## Dữ liệu bấm trên web

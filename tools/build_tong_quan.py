@@ -1,11 +1,11 @@
-# Sinh tong-quan.html từ ban-trinh-bay.html (giao diện web cũ) và cập nhật nội dung theo đề cương 13.12.
+# Sinh tong-quan.html từ ban-trinh-bay.html (giao diện web cũ) và cập nhật nội dung theo đề cương 27.12.
 # Chạy từ thư mục gốc repo: python3 tools/build_tong_quan.py
 import re
 s=open('ban-trinh-bay.html',encoding='utf8').read()
 def R(a,b,cnt=1):
     global s
     n=s.count(a); assert n>=1,('missing',a[:80]); s=s.replace(a,b) if cnt==0 else s.replace(a,b,cnt)
-R('<title>Thông điệp xanh trong video AI</title>','<title>Tổng quan đề tài (đề cương 13.12)</title>')
+R('<title>Thông điệp xanh trong video AI</title>','<title>Tổng quan đề tài (đề cương 27.12)</title>')
 # remove QA section (html)
 a=s.index('<section class="band dark" id="phan-bien">'); b=s.index('</section>',a)+len('</section>')
 s=s[:a]+'''<section class="band dark" id="phan-bien">
@@ -58,7 +58,7 @@ R("$('concepts').innerHTML=cc.map(c=>`<div class=\"card cc\"><h3><span class=\"d
 R('<div><b>O</b>Niềm tin xanh</div>','<div><b>O</b>Niềm tin vào thông điệp xanh</div>')
 # model svg
 a=s.index('<svg id="msvg"'); b=s.index('</svg>',a)+6
-s=s[:a]+'''<svg id="msvg" viewbox="0 0 900 470" role="img" aria-label="Mô hình nghiên cứu với bốn giả thuyết H1 đến H4 (đề cương 13.12)">
+s=s[:a]+'''<svg id="msvg" viewbox="0 0 900 470" role="img" aria-label="Mô hình nghiên cứu với bốn giả thuyết H1 đến H4 (đề cương 27.12)">
      <defs><marker id="m" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"></path></marker></defs>
      <rect class="sor" x="10" y="424" width="880" height="36" rx="18"></rect>
      <text class="sorx" x="135" y="447">Kích thích (S)</text><text class="sorx" x="470" y="447">Chủ thể (O)</text><text class="sorx" x="785" y="447">Phản hồi (R)</text>
@@ -79,17 +79,17 @@ s=s[:a]+'''<svg id="msvg" viewbox="0 0 900 470" role="img" aria-label="Mô hình
       <line class="ar" id="a3" x1="570" y1="210" x2="676" y2="210" marker-end="url(#m)"></line>
       <line class="ar dash" id="a4" x1="625" y1="330" x2="625" y2="215" marker-end="url(#m)"></line>
      </g>
-     <text class="hl" id="t1" x="300" y="240">H1</text>
-     <text class="hl" id="t2" x="333" y="145">H2</text>
-     <text class="hl" id="t3" x="625" y="196">H3</text>
-     <text class="hl" id="t4" x="655" y="290">H4</text>
+     <text class="hl" id="t1" x="300" y="240">H1(+)</text>
+     <text class="hl" id="t2" x="342" y="145">H2(+)</text>
+     <text class="hl" id="t3" x="625" y="196">H3(+)</text>
+     <text class="hl" id="t4" x="664" y="290">H4(+)</text>
     </svg>'''+s[b:]
 R('Theo Hình 3.1 của đề cương (tác giả đề xuất).','')
 # hypotheses
 a=s.index('const H={'); b=s.index('};',a)+2
 s=s[:a]+'''const H={
  H1:{a:['a1'],b:['bxF','bxT'],s:"Video ngắn do AI tạo sinh về thông điệp môi trường sử dụng Khung Lợi ích tạo ra mức độ Niềm tin vào thông điệp xanh của Gen Z tại TP.HCM cao hơn so với video sử dụng Khung Mất mát.",k:"Kiểm định: hiệu ứng chính của Khung thông điệp trong Two-way ANOVA (hoặc ANCOVA nếu có biến kiểm soát). Mục 4.2.1."},
- H2:{a:['a2','a1'],b:['bxA','bxF','bxT'],s:"So với điều kiện không tiết lộ AI, sự tiết lộ AI điều tiết tích cực mối quan hệ giữa khung thông điệp môi trường (Khung Lợi ích và Khung Mất mát) và niềm tin của Gen Z tại TP.HCM vào thông điệp xanh trong video ngắn do AI tạo sinh.",k:"Kiểm định: hiệu ứng tương tác Khung × Nhãn AI; nếu có ý nghĩa thì phân tích hiệu ứng đơn giản, hiệu chỉnh Bonferroni, báo cáo partial eta squared. Mục 4.2.2."},
+ H2:{a:['a2','a1'],b:['bxA','bxF','bxT'],s:"Sự tiết lộ AI điều tiết tích cực mối quan hệ giữa khung thông điệp môi trường và Niềm tin vào thông điệp xanh của Gen Z tại TP.HCM, theo hướng khi video ngắn do AI tạo sinh có nhãn tiết lộ AI thì Niềm tin vào thông điệp xanh cao hơn so với khi không có nhãn, ở cả Khung Lợi ích và Khung Mất mát.",k:"Kiểm định: hiệu ứng chính của nhãn AI và hiệu ứng đơn giản của nhãn trong từng khung; ủng hộ khi C1 cao hơn C2 và C3 cao hơn C4. Hiệu chỉnh Bonferroni, báo cáo partial eta squared và tương tác Khung × Nhãn. Mục 4.2.2, 5.3.6."},
  H3:{a:['a3'],b:['bxT','bxI'],s:"Niềm tin vào thông điệp xanh có tác động tích cực đến Ý định đồng sáng tạo giá trị xanh của Gen Z trên mạng xã hội tại TP.HCM.",k:"Kiểm định: PLS-SEM trên SmartPLS, bootstrapping 5.000 mẫu lặp. Mục 4.2.3."},
  H4:{a:['a4','a3'],b:['bxG','bxT','bxI'],s:"Bản sắc xanh cá nhân điều tiết tích cực mối quan hệ giữa Niềm tin vào thông điệp xanh và Ý định đồng sáng tạo giá trị xanh của Gen Z tại TP.HCM.",k:"Kiểm định: biến tương tác bằng phương pháp chỉ báo tích trong PLS-SEM, ước lượng lại bằng PROCESS (Hayes, 2018) để kiểm tra độ vững. Mục 4.2.4."}
 };'''+s[b:]
@@ -149,6 +149,22 @@ R('<div class="rail"><div><i></i>12,4K</div><div><i></i>860</div><div><i></i>Chi
 R(' g:["Mỗi chiếc túi vải bạn mang theo giúp biển xanh trở lại","Ít túi nhựa hơn, biển sạch hơn, cá về nhiều hơn."],',' g:["Bớt 1 ly/ngày = giảm 365 món rác thải nhựa/năm","Kênh rạch sạch hơn - Bớt ngập hơn"],')
 R(' l:["Mỗi chiếc túi nhựa bạn bỏ đi đang làm biển chết dần","Không đổi thói quen, biển sẽ ngập rác nhựa."]',' l:["Thêm 1 ly/ngày = thêm 365 món rác thải nhựa/năm","Kênh rạch bẩn hơn - Ngập nặng hơn"]')
 R('Minh họa do trang này vẽ, không phải video thí nghiệm. Chủ đề rác thải nhựa dùng một lần mới là dự kiến, tài khoản là giả định.','Hình do trang này vẽ, chữ lấy từ đoạn đóng khung của bốn video minh họa; tài khoản là giả định.')
+# Đề cương 27.12: cỡ mẫu, H2, khoảng trống 2, chuyên gia, video
+R('<h3>Lý thuyết Đóng khung</h3>','<h3>Thuyết Đóng khung</h3>')
+R('Nhãn AI cũng được xem là một dấu hiệu đóng khung về nguồn gốc nội dung.','Nhãn AI được xem là một dạng <b>đóng khung về tính minh bạch</b>: gắn nhãn là làm nổi bật thông tin về nguồn gốc, không gắn nhãn là lược bỏ thông tin đó.')
+R('cấu trúc ba phần (mở đầu, thông tin, kêu gọi hành động)','cấu trúc năm đoạn')
+R('Video 15–60 giây, khung dọc,','Video dài 30 giây, khung dọc 9:16,')
+R('Chủ đề dự kiến: rác thải nhựa dùng một lần, chốt sau góp ý chuyên gia.','30 giây, năm đoạn; chủ đề giảm đồ nhựa dùng một lần, chỉnh lại sau góp ý chuyên gia và Gen Z.')
+R('45–60 phút, chấm phù hợp 1–4, tính chỉ số giá trị nội dung.','45–60 phút; với từng câu chọn giữ nguyên, chỉnh sửa hoặc loại bỏ, kèm lý do; nhận xét bốn video.')
+R('Kiểm tra thao túng (để chỉnh video trước khi chạy mẫu lớn), chất lượng video,','Kiểm tra thao túng (để chỉnh video trước khi chạy mẫu lớn), tỷ lệ xem trọn và nghe rõ, câu hỏi mở về video,')
+R('<div><b>≥ 250</b>quan sát hợp lệ, khoảng 60–63 người mỗi điều kiện</div>','<div><b>≥ 245</b>quan sát hợp lệ, khoảng 61–62 người mỗi điều kiện (G*Power 3.1, two-way ANOVA, f = 0,18, α = 0,05, công suất 0,80)</div>')
+R('<div><b>0,81–0,88</b>công suất thống kê (G*Power, two-way ANOVA, f = 0,18–0,20, α = 0,05)</div>','<div><b>490</b>phiếu dự kiến thu (245 × 2) để bù phiếu bị loại, khoảng 122–123 người mỗi điều kiện</div>')
+R('Bộ NN&MT, 2025','Trung Hiếu, 2025')
+R('biết nhãn AI làm tăng hay giảm hiệu quả từng khung để','biết nhãn AI làm tăng hay giảm niềm tin ở từng khung để')
+a=s.index(' ["2","Về phương pháp"'); b=s.index('\n',a)
+s=s[:a]+' ["2","Về phương pháp","Phần lớn nghiên cứu về quảng cáo AI dùng khảo sát tại một thời điểm nên khó xác định nhân quả (Babu và cộng sự, 2026; Jung và cộng sự, 2025). Thí nghiệm thì thường thao túng riêng khung hoặc riêng nhãn AI (Baek và cộng sự, 2026; Schilke & Reimann, 2025). Thí nghiệm giữa các nhóm dùng video ngắn hoàn chỉnh, chỉ thay đổi khung và nhãn AI, vẫn còn ít."],'+s[b:]
+R('sai câu chú ý, quá nhanh, trùng lặp;','không nghe rõ âm thanh, sai câu chú ý, quá nhanh, trùng lặp;')
+R('["H1, H2","Two-way ANOVA / ANCOVA","Levene, simple effects, Bonferroni, partial η²"]','["H1, H2","Two-way ANOVA / ANCOVA","H1: hiệu ứng chính của khung. H2: hiệu ứng chính của nhãn và so sánh C1–C2, C3–C4. Levene, Bonferroni, partial η²"]')
 open('tong-quan.html','w',encoding='utf8').write(s)
 print('ok',len(s))
 s=open('tong-quan.html',encoding='utf8').read()

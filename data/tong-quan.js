@@ -1,4 +1,4 @@
-/* TỔNG QUAN dạng trình chiếu: tóm gọn đề cương 12.12 (bản 13/12).
+/* TỔNG QUAN dạng trình chiếu: tóm gọn đề cương 27.12.
    Mọi số liệu và trích dẫn lấy từ đề cương; "sec" = mục trong file Word để bấm xem đoạn gốc.
    Muốn sửa chữ trên slide: sửa file này. Thứ tự slide = thứ tự trong mảng. */
 window.KL = window.KL || {};
@@ -27,7 +27,7 @@ KL.tongQuan = {
     sec: '1.2',
     y: 'Hướng nghiên cứu đi từ "người nhận tin" sang "người cùng tạo giá trị"',
     giaiDoan: [
-      ['1990 – đầu 2010', 'Tìm hiểu yếu tố tâm lý khi tiếp nhận thông điệp xanh: TPB (Ajzen, 1991), TRA (Fishbein & Ajzen, 1975); so sánh Khung Lợi ích / Mất mát theo Lý thuyết Đóng khung (Entman, 1993) và Lý thuyết Triển vọng (Kahneman & Tversky, 1979).'],
+      ['1990 – đầu 2010', 'Tìm hiểu yếu tố tâm lý khi tiếp nhận thông điệp xanh: TPB (Ajzen, 1991), TRA (Fishbein & Ajzen, 1975); so sánh Khung Lợi ích / Mất mát theo Thuyết Đóng khung (Entman, 1993) và Thuyết Triển vọng (Kahneman & Tversky, 1979).'],
       ['2015 – 2023', 'Mạng xã hội Web 2.0: chuyển sang tương tác và đóng góp chủ động; mở rộng Mô hình S-O-R (Mehrabian & Russell, 1974), S-D Logic (Vargo & Lusch, 2004, 2016) và mô hình DART (Prahalad & Ramaswamy, 2004).'],
       ['2023 – 2026', 'AI tạo sinh và video ngắn: khả năng tạo nội dung trực quan, cá nhân hóa và ảnh hưởng tới Gen Z (Lu, 2026; Duong & Vo, 2025; Usiña-Báscones và cộng sự, 2026); phản ứng khác nhau theo loại thông điệp khi nguồn là AI (Zhou & Yu, 2027).']
     ]
@@ -38,7 +38,7 @@ KL.tongQuan = {
     y: 'Ba khoảng trống đề tài lấp vào',
     ds: [
       ['Khung thông điệp trong video ngắn do AI', 'Nghiên cứu về khung Lợi ích / Mất mát chủ yếu với nội dung do con người làm; nghiên cứu AI tạo sinh lại tập trung vào văn bản, hình ảnh tĩnh (Amrollahi và cộng sự, 2026; Hartmann và cộng sự, 2025; Smith & Hutson, 2024).'],
-      ['Phương pháp và mô hình', 'Chưa kết hợp khung thông điệp với có / không nhãn AI trong cùng một thí nghiệm, chưa giải thích đủ niềm tin xanh, ý định đồng sáng tạo và vai trò điều tiết của bản sắc xanh cá nhân.'],
+      ['Phương pháp nghiên cứu', 'Phần lớn nghiên cứu về quảng cáo AI dựa trên khảo sát tại một thời điểm, khó xác định nhân quả (Babu và cộng sự, 2026; Jung và cộng sự, 2025); thí nghiệm thì thường thao túng riêng khung hoặc nhãn AI (Baek và cộng sự, 2026; Schilke & Reimann, 2025). Thí nghiệm giữa các nhóm dùng video ngắn hoàn chỉnh, chỉ thay đổi khung và nhãn AI, còn ít trong truyền thông môi trường.'],
       ['Bối cảnh Việt Nam', 'Phần lớn công trình về nhãn AI và quảng cáo xanh làm ngoài Việt Nam, trong khi phản ứng của công chúng có thể khác theo văn hóa.']
     ]
   },
@@ -58,7 +58,7 @@ KL.tongQuan = {
   thietKe: {
     sec: '5.1.1',
     y: 'Thí nghiệm 2x2 giữa các nhóm: mỗi người chỉ xem một video',
-    moTa: 'Bốn video giống nhau về số liệu nền, bố cục ba phần (mở đầu, thông tin, kêu gọi hành động), giọng đọc AI, phong cách hình ảnh và giao diện; chỉ khác ở hai yếu tố được thao túng. Bản sắc xanh cá nhân được đo, không thao túng.',
+    moTa: 'Bốn video giống nhau về số liệu nền, cấu trúc năm đoạn trong 30 giây, giọng đọc AI, phong cách hình ảnh và giao diện; chỉ khác ở hai yếu tố được thao túng. Bản sắc xanh cá nhân được đo, không thao túng.',
     o: { C1: 'Lợi ích + có nhãn AI', C2: 'Lợi ích + không nhãn', C3: 'Mất mát + có nhãn AI', C4: 'Mất mát + không nhãn' }
   },
 
@@ -67,12 +67,12 @@ KL.tongQuan = {
     soBo: [
       ['Xây thang đo', 'Kế thừa thang đo quốc tế, dịch ngược (Brislin, 1970), Likert 5 mức (Likert, 1932)'],
       ['Làm 4 video AI', 'Theo quy trình xây kịch bản thí nghiệm (Lelo de Larrea, 2025)'],
-      ['Phỏng vấn chuyên gia', '6–8 người, đánh giá giá trị nội dung thang đo và kịch bản'],
+      ['Phỏng vấn chuyên gia', '6–8 người, đánh giá từng câu (giữ, sửa, bỏ) và bốn kịch bản'],
       ['Thảo luận nhóm Gen Z', '3 nhóm × 5–7 người, kiểm tra độ dễ hiểu và độ chân thực'],
       ['Khảo sát thử (pilot)', '60–100 người, kiểm tra thao túng và độ tin cậy sơ bộ']
     ],
     chinhThuc: [
-      ['≥ 250', 'quan sát hợp lệ (G*Power, two-way ANOVA, f ≈ 0,18–0,20, α = 0,05, 1 − β = 0,80; Cohen, 1988; Faul và cộng sự, 2007)'],
+      ['≥ 245', 'quan sát hợp lệ (G*Power, two-way ANOVA, f = 0,18, α = 0,05, 1 − β = 0,80; Cohen, 1988; Faul và cộng sự, 2007); dự kiến thu 490 phiếu'],
       ['~3 tuần', 'thu thập trực tuyến qua link và mã QR'],
       ['Phi xác suất', 'chọn mẫu thuận tiện, phân ngẫu nhiên vào 4 điều kiện']
     ]
@@ -84,7 +84,7 @@ KL.tongQuan = {
       ['Làm sạch & mô tả', 'Loại phiếu không đạt, skewness/kurtosis, so sánh nhân khẩu học giữa 4 nhóm (Chi-bình phương, ANOVA một yếu tố)', 'SPSS'],
       ['Kiểm tra thao túng', 'Khung (MC_F1–F2) và nhãn AI (MC_AI1–AI2): kiểm định t hai mẫu độc lập; câu AC3 về nhãn AI: Chi-bình phương (Perdue & Summers, 1986)', 'SPSS'],
       ['Mô hình đo lường', 'Cronbach’s Alpha, CR ≥ 0,70; tải ngoài ≥ 0,70; AVE > 0,50; HTMT < 0,85; VIF toàn phần < 3,3 (Hair và cộng sự, 2022; Henseler và cộng sự, 2015; Kock, 2015)', 'SmartPLS'],
-      ['H1, H2', 'Two-way ANOVA (hoặc ANCOVA): H1 = hiệu ứng chính của khung; H2 = tương tác khung × nhãn AI; hiệu chỉnh Bonferroni (Tabachnick và cộng sự, 2019)', 'SPSS'],
+      ['H1, H2', 'Two-way ANOVA (hoặc ANCOVA): H1 = hiệu ứng chính của khung; H2 = hiệu ứng chính của nhãn AI và hiệu ứng đơn giản trong từng khung; hiệu chỉnh Bonferroni (Tabachnick và cộng sự, 2019)', 'SPSS'],
       ['H3, H4', 'PLS-SEM, bootstrapping 5.000 mẫu; H4 bằng phương pháp chỉ báo tích; đối chiếu PROCESS (Hayes, 2018)', 'SmartPLS, PROCESS']
     ]
   },
@@ -93,14 +93,14 @@ KL.tongQuan = {
     sec: '1.3',
     khoaHoc: [
       'Mở rộng Mô hình S-O-R: kích thích là cách xây dựng thông điệp, được thao túng trong thí nghiệm có kiểm soát (Mehrabian & Russell, 1974).',
-      'Mở rộng Lý thuyết Đóng khung sang nội dung do AI tạo ra trên cùng định dạng video ngắn.',
+      'Mở rộng Thuyết Đóng khung sang nội dung do AI tạo ra trên cùng định dạng video ngắn.',
       'Làm rõ vai trò điều tiết của tiết lộ AI, vốn đang cho kết quả trái chiều (Baek và cộng sự, 2026; Schilke & Reimann, 2025).',
       'Dùng Thuyết Bản sắc xã hội (Tajfel & Turner, 1986) giải thích khi nào niềm tin chuyển thành ý định đồng sáng tạo.',
       'Bổ sung bằng chứng thí nghiệm từ một nền kinh tế đang phát triển.'
     ],
     thucTien: [
       ['Người làm truyền thông', 'Chọn Khung Lợi ích hay Mất mát dựa trên bằng chứng thay vì cảm tính; dùng AI như công cụ hỗ trợ có con người kiểm duyệt.'],
-      ['Doanh nghiệp, thương hiệu', 'Biết nhãn AI làm tăng hay giảm hiệu quả từng khung để gắn nhãn đúng quy định mà không mất niềm tin.'],
+      ['Doanh nghiệp, thương hiệu', 'Biết nhãn AI làm tăng hay giảm niềm tin ở từng khung để gắn nhãn đúng quy định mà không mất niềm tin.'],
       ['Tổ chức môi trường', 'Chuyển Gen Z từ người xem sang người cùng tạo giá trị; điều chỉnh chiến dịch theo mức bản sắc xanh.'],
       ['Cơ quan quản lý', 'Thêm căn cứ cho quy định công khai nội dung AI và hạn chế tuyên bố môi trường thiếu căn cứ.']
     ]

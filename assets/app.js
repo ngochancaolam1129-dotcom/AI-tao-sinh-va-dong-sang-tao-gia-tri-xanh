@@ -72,7 +72,13 @@ REFS.forEach(r => {
   (refIdx[fold(r.authors.replace(/\.$/, '')) + '|' + r.year] = refIdx[fold(r.authors) + '|' + r.year] || []).push(r);
 });
 function findRef(name, year) {
-  let n = fold(name).replace(/[.,\s]+$/, '');
+  let n = fold(name).replace(/[.,\s]+$/, '').replace(/'/g, '’').replace(/ \[.*\]$/, '');
+  const ini = n.match(/^((?:[a-z]\. )+)(?=[a-z]{2})/); // "H. Zhao và cộng sự": phân biệt bằng chữ cái đầu của tên
+  if (ini) {
+    n = n.slice(ini[0].length);
+    const ho = n.split(/ & | va |,/)[0].trim();
+    return (refIdx[ho + '|' + year] || []).find(r => fold(r.authors).startsWith(ho + ', ' + ini[1].trim())) || null;
+  }
   const tries = [n, n.split(' va cong su')[0], n.split(/ & | va /)[0], n.split(',')[0]];
   for (const t of tries) {
     const c = refIdx[t.trim() + '|' + year];
@@ -108,7 +114,7 @@ function linkCites(html) {
     const s = segs[i];
     if (s.startsWith('<')) { if (/^<span class="cite"/.test(s)) inCite++; else if (s === '</span>' && inCite) inCite--; continue; }
     if (inCite) continue;
-    segs[i] = s.replace(/(^|[^\p{L}\-])((?:de |van der |Van der )?\p{Lu}[\p{L}'’\-]+(?: \p{Lu}[\p{L}'’\-]+)*(?: và cộng sự| (?:và|&amp;|&) \p{Lu}[\p{L}'’\-]+(?: \p{Lu}[\p{L}'’\-]+)*)?) \((\d{4}[a-z]?(?:, \d{4}[a-z]?)*)\)/gu,
+    segs[i] = s.replace(/(^|[^\p{L}\-])((?:de |Lelo de |van der |Van der |(?:\p{Lu}\. )+)?\p{Lu}[\p{L}'’\-]+(?: \p{Lu}[\p{L}'’\-]+)*(?: và cộng sự| (?:và|&amp;|&) \p{Lu}[\p{L}'’\-]+(?: \p{Lu}[\p{L}'’\-]+)*)?) \((\d{4}[a-z]?(?:, \d{4}[a-z]?)*)\)/gu,
       (all, pre, name, years) => {
         const nm = name.replace('&amp;', '&');
         const ids = years.split(',').map(y => findRef(nm, y.trim()) || findRef(nm.split(' ').slice(1).join(' '), y.trim())).filter(Boolean).map(r => r.id);
@@ -235,7 +241,7 @@ const NAV = [
   ['ma-tran', 'Ma trận nghiên cứu', 'list'],
   ['thang-do', 'Thang đo & khảo sát', 'doc'],
   ['#Bài làm'],
-  ['de-cuong', 'Đề cương (bản 13.12)', 'doc'],
+  ['de-cuong', 'Đề cương (bản 27.12)', 'doc'],
   ['khoa-luan', 'Khóa luận (theo chương)', 'book'],
   ['cham-diem', 'Tỉ trọng & chấm điểm', 'star'],
   ['#Ôn tập'],
@@ -272,7 +278,13 @@ function renderNav(cur) {
 function head(title, sub, crumb) {
   return `<div class="pagehead">${crumb ? `<div class="crumb">${crumb}</div>` : ''}<h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>`;
 }
-const secLink = (s, label) => `<a class="num" href="#/de-cuong/${s.split('.')[0]}?muc=${s}" title="Mở đoạn gốc trong đề cương">${label || 'Mục ' + s}</a>`;
+const secPart = s => /^PL/.test(s) ? 'PL' : s.split('.')[0];
+const secLink = (s, label) => `<a class="num" href="#/de-cuong/${secPart(s)}?muc=${s}" title="Mở đoạn gốc trong đề cương">${label || (/^PL/.test(s) ? 'Phụ lục ' + s.slice(2) : 'Mục ' + s)}</a>`;
+/* các phần của đề cương kèm phụ lục; deCuong.parts chỉ gồm 5 phần chính (dùng cho ôn tập) */
+const dcParts = () => D.deCuong.parts.concat(D.deCuong.phuLuc || []);
+const secName = s => /^PL/.test(s.num) ? 'Phụ lục ' + s.num.slice(2) : s.num;
+const partName = p => p.num === 'PL' ? 'Phụ lục' : 'Phần ' + p.num;
+const partHead = p => p.num === 'PL' ? 'Phụ lục' : p.num + '. ' + p.title;
 
 /* ---------- router ---------- */
 function route() {
@@ -299,8 +311,8 @@ window.addEventListener('hashchange', route);
    TỔNG QUAN
    ========================================================= */
 function modelSVG() {
-  // Vẽ lại theo hình mô hình trong đề cương 13.12 (mục 4.1)
-  return `<div class="model"><svg viewBox="0 0 1000 540" role="img" aria-label="Mô hình nghiên cứu (đề cương 13.12, mục 4.1)">
+  // Vẽ lại theo hình mô hình trong đề cương 27.12 (mục 4.1)
+  return `<div class="model"><svg viewBox="0 0 1000 540" role="img" aria-label="Mô hình nghiên cứu (đề cương 27.12, mục 4.1)">
   <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f7a55"/></marker>
   <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker>
   <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b46c1"/></marker></defs>
@@ -321,14 +333,14 @@ function modelSVG() {
   <text x="849" y="266" text-anchor="middle" font-size="15.5" font-weight="700" fill="#145c40">Giá Trị Xanh</text>
   <line x1="282" y1="250" x2="396" y2="250" stroke="#1f7a55" stroke-width="2.5" marker-end="url(#ar)"/>
   <line x1="618" y1="250" x2="734" y2="250" stroke="#1f7a55" stroke-width="2.5" marker-end="url(#ar)"/>
-  <text x="330" y="282" text-anchor="middle" font-size="17" font-weight="800" fill="#1f7a55">H1</text>
-  <text x="676" y="232" text-anchor="middle" font-size="17" font-weight="800" fill="#1f7a55">H3</text>
+  <text x="330" y="282" text-anchor="middle" font-size="17" font-weight="800" fill="#1f7a55">H1(+)</text>
+  <text x="676" y="232" text-anchor="middle" font-size="17" font-weight="800" fill="#1f7a55">H3(+)</text>
   <line x1="330" y1="118" x2="330" y2="244" stroke="#c2410c" stroke-width="2" stroke-dasharray="3 4" marker-end="url(#ar2)"/>
-  <text x="356" y="186" text-anchor="middle" font-size="17" font-weight="800" fill="#c2410c">H2</text>
+  <text x="362" y="186" text-anchor="middle" font-size="17" font-weight="800" fill="#c2410c">H2(+)</text>
   <rect x="568" y="396" width="216" height="70" rx="12" fill="#f1ecfb" stroke="#6b46c1" stroke-width="1.6"/>
   <text x="676" y="437" text-anchor="middle" font-size="15.5" font-weight="700" fill="#6b46c1">Bản Sắc Xanh Cá Nhân</text>
   <line x1="676" y1="394" x2="676" y2="256" stroke="#6b46c1" stroke-width="2" stroke-dasharray="3 4" marker-end="url(#ar3)"/>
-  <text x="650" y="334" text-anchor="middle" font-size="17" font-weight="800" fill="#6b46c1">H4</text>
+  <text x="644" y="334" text-anchor="middle" font-size="17" font-weight="800" fill="#6b46c1">H4(+)</text>
   <rect x="40" y="488" width="920" height="36" rx="18" fill="#f6faf8" stroke="#17251f" stroke-width="1.6"/>
   <g font-size="14.5" font-weight="700" fill="#17251f" text-anchor="middle"><text x="160" y="511">Kích thích (S)</text><text x="508" y="511">Chủ thể (O)</text><text x="849" y="511">Phản hồi (R)</text></g>
   </svg></div>`;
@@ -360,7 +372,7 @@ function vHome(app) {
   </div>
   <div class="card dlw"><div class="row"><h3 class="mb0">Đếm ngược các mốc quan trọng của Khoa</h3><span class="sp"></span>${wk ? `<a class="tag g" href="#/timeline" style="text-decoration:none;font-size:13.5px">Tuần này: W${wk.w} (${+wk.start.slice(8)}–${+wk.end.slice(8)}/${+ym.slice(5)})</a>` : ''}${soon.length ? `<a class="tag w" href="#/tien-do?xem=check" style="text-decoration:none;font-size:13.5px">${soon.length} việc checklist đến hạn trong 7 ngày</a>` : ''}</div>
     <div class="dlg">${dl.slice(0, 4).map(dlCard).join('') || '<div class="soft">Không còn mốc nào.</div>'}</div></div>
-  <div class="row deckbar"><h2 class="mb0">Tổng quan đề tài</h2><span class="soft" style="font-size:13.5px">Tóm gọn đề cương 13.12, trình bày như bản thuyết trình</span><span class="sp"></span><a class="btn" href="tong-quan.html?in=1&v=${KL_VER}" target="_blank" rel="noopener">In / Xuất PDF</a><a class="btn pri" href="tong-quan.html?v=${KL_VER}" target="_blank" rel="noopener">${icon('play')} Mở toàn màn hình</a></div>
+  <div class="row deckbar"><h2 class="mb0">Tổng quan đề tài</h2><span class="soft" style="font-size:13.5px">Tóm gọn đề cương 27.12, trình bày như bản thuyết trình</span><span class="sp"></span><a class="btn" href="tong-quan.html?in=1&v=${KL_VER}" target="_blank" rel="noopener">In / Xuất PDF</a><a class="btn pri" href="tong-quan.html?v=${KL_VER}" target="_blank" rel="noopener">${icon('play')} Mở toàn màn hình</a></div>
   <iframe id="tqf" class="tqframe" src="tong-quan.html?v=${KL_VER}" title="Tổng quan đề tài" loading="eager"></iframe>`;
   const f = $('#tqf');
   window.onmessage = e => {
@@ -580,11 +592,11 @@ function vKnow(app, tab, params) {
     </div>`).join('');
     const k = params.get('k'); if (k) setTimeout(() => { const el = $('#kn-' + k); el && el.scrollIntoView({ behavior: 'smooth' }); }, 30);
   } else {
-    kv.innerHTML = `<div class="card" style="margin-bottom:16px"><h3>Quy trình tổng thể</h3><div class="row" style="gap:6px;font-size:14px">${['Tổng quan + kế thừa thang đo', 'Làm 4 video dự thảo', 'Phỏng vấn 6–8 chuyên gia', '3 nhóm thảo luận Gen Z', 'Pilot 60–100', 'Thí nghiệm chính thức ≥ 250', 'Làm sạch + kiểm tra thao túng', 'Mô hình đo lường', 'ANOVA (H1, H2) + PLS-SEM (H3, H4)'].map((s, i) => `<span class="tag ${i < 5 ? 'b' : 'g'}" style="font-size:13px">${i + 1}. ${s}</span>`).join('<span class="soft">→</span>')}</div></div>` +
+    kv.innerHTML = `<div class="card" style="margin-bottom:16px"><h3>Quy trình tổng thể</h3><div class="row" style="gap:6px;font-size:14px">${['Tổng quan + kế thừa thang đo', 'Làm 4 video dự thảo', 'Phỏng vấn 6–8 chuyên gia', '3 nhóm thảo luận Gen Z', 'Pilot 60–100', 'Thí nghiệm chính thức: thu 490, ≥ 245 hợp lệ', 'Làm sạch + kiểm tra thao túng', 'Mô hình đo lường', 'ANOVA (H1, H2) + PLS-SEM (H3, H4)'].map((s, i) => `<span class="tag ${i < 5 ? 'b' : 'g'}" style="font-size:13px">${i + 1}. ${s}</span>`).join('<span class="soft">→</span>')}</div></div>` +
     D.phuongPhap.map(g => `<h2 class="mt2">${g.nhom}</h2>` + g.items.map(m => `<details class="acc" id="pp-${m.id}"><summary>${m.ten}<span class="tag" style="font-weight:500">${m.en}</span></summary><div class="in">
       <div class="row" style="margin-bottom:8px">${m.so.map(s => `<span class="num">${esc(s)}</span>`).join('')}<span class="sp"></span>${secLink(m.sec)}</div>
       <div class="m3"><div class="a"><h4>Là gì</h4>${linkCites(m.la)}</div><div class="b"><h4>Dùng thế nào</h4>${linkCites(m.cach)}</div><div class="c"><h4>Áp dụng trong bài</h4>${linkCites(m.apDung)}</div></div>
-      ${extra(m.extra)}${noteBox('pp:' + m.id, 'Phương pháp: ' + m.ten)}</div></details>`).join('')).join('');
+      ${m.hinh ? `<figure class="ppfig"><a href="${m.hinh[0]}" target="_blank" rel="noopener"><img src="${m.hinh[0]}?v=${KL_VER}" alt="${esc(m.hinh[1])}" loading="lazy"></a><figcaption>${esc(m.hinh[1])}</figcaption></figure>` : ''}${extra(m.extra)}${noteBox('pp:' + m.id, 'Phương pháp: ' + m.ten)}</div></details>`).join('')).join('');
   }
 }
 
@@ -595,7 +607,7 @@ const KW = [['tdmt', 'Thông điệp MT / Khung'], ['video', 'Video ngắn do AI
 function vMatrix(app, params) {
   const S = store.get('mtView', { view: 'bang', grp: '', kw: '', lv: '', q: '', sort: 'asc', read: '' });
   const notes = mtNotes();
-  app.innerHTML = head('Ma trận nghiên cứu', 'Toàn bộ ' + REFS.length + ' tài liệu trong danh mục tham khảo của đề cương 13.12. Cột từ khóa là các khái niệm của bài. Nhóm chủ đề và mức liên quan (1 = ít nhất, 5 = nhiều nhất) là <b>gợi ý tự động</b> dựa trên tiêu đề bài và chỗ bài được trích; bạn chỉnh lại trực tiếp trong từng dòng.') + `
+  app.innerHTML = head('Ma trận nghiên cứu', 'Toàn bộ ' + REFS.length + ' tài liệu trong danh mục tham khảo của đề cương 27.12. Cột từ khóa là các khái niệm của bài. Nhóm chủ đề và mức liên quan (1 = ít nhất, 5 = nhiều nhất) là <b>gợi ý tự động</b> dựa trên tiêu đề bài và chỗ bài được trích; bạn chỉnh lại trực tiếp trong từng dòng.') + `
   <div class="card" style="padding:12px 14px;margin-bottom:12px"><div class="filters mb0" style="margin:0">
     <div class="seg"><button data-v="bang" class="${S.view === 'bang' ? 'on' : ''}">Bảng</button><button data-v="nhom" class="${S.view === 'nhom' ? 'on' : ''}">Theo nhóm chủ đề</button></div>
     <input type="search" id="mq" placeholder="Tìm tác giả, tên bài, tạp chí…" value="${esc(S.q)}" style="flex:1;min-width:180px">
@@ -635,7 +647,7 @@ function vMatrix(app, params) {
   const lvBar = n => `<span class="lv" title="Mức ${n}/5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`;
   const short = r => { const a = r.authors.split(',')[0]; const many = (r.authors.match(/,/g) || []).length >= 3 || r.authors.includes('&') && (r.authors.match(/,/g) || []).length > 2; return a + (many ? ' và cộng sự' : r.authors.includes('&') ? ' & ' + r.authors.split('&')[1].trim().split(',')[0] : '') + ' (' + r.year + ')'; };
   const detail = r => { const m = MAT[r.id], n = notes[r.id] || {};
-    return `<div class="box"><div><div class="soft" style="font-size:12.5px;margin-bottom:4px">Tài liệu số ${r.id.slice(1)} trong danh mục tài liệu tham khảo (${r.lang === 'Việt' ? 'phần tiếng Việt' : 'phần tiếng Anh'})</div><div style="font-size:14px">${r.html}</div>
+    return `<div class="box"><div><div class="soft" style="font-size:12.5px;margin-bottom:4px">Tài liệu số ${r.stt} trong danh mục tài liệu tham khảo (${r.lang === 'Việt' ? 'phần tiếng Việt' : 'phần tiếng Anh'})</div><div style="font-size:14px">${r.html}</div>
       ${m.core ? `<div class="tag g" style="margin-top:8px">${m.core}</div>` : ''}
       <div style="margin-top:10px;font-size:13.5px"><b>Được trích ở:</b> ${m.sections.length ? m.sections.map(s => secLink(s, s + ' ' + (D.taiLieu.secTitles[s] || '').slice(0, 40))).join(' ') : '<span class="soft">không được trích trong bài (chỉ có trong danh mục)</span>'}</div></div>
       <div class="grid" style="gap:8px;font-size:14px">
@@ -682,7 +694,7 @@ function vMatrix(app, params) {
     const L = rows(); const q = s => '"' + String(s ?? '').replace(/"/g, '""') + '"';
     const head = ['STT trong danh mục TLTK', 'Mức liên quan', 'Nhóm', 'Năm', 'Tác giả', 'Tên bài', 'Tạp chí/Nguồn', ...KW.map(k => k[1]), 'Số lần trích', 'Được trích ở mục', 'Vai trò', 'Link', 'PDF', 'Đã đọc', 'Ghi chú'];
     const lines = [head.map(q).join(',')].concat(L.map(r => { const m = MAT[r.id], n = notes[r.id] || {};
-      return [r.id.slice(1), mucOf(r.id), nhomOf(r.id), r.year, r.authors, r.title, r.journal, ...KW.map(k => m.kw[k[0]] === 2 ? 'x' : m.kw[k[0]] === 1 ? '(x)' : ''), m.count, m.sections.join('; '), m.core, r.url, n.pdf || '', n.doc ? 'x' : '', n.note || ''].map(q).join(','); }));
+      return [r.stt, mucOf(r.id), nhomOf(r.id), r.year, r.authors, r.title, r.journal, ...KW.map(k => m.kw[k[0]] === 2 ? 'x' : m.kw[k[0]] === 1 ? '(x)' : ''), m.count, m.sections.join('; '), m.core, r.url, n.pdf || '', n.doc ? 'x' : '', n.note || ''].map(q).join(','); }));
     download('ma-tran-nghien-cuu.csv', '﻿' + lines.join('\n'), 'text/csv');
   };
   $('#mjs').onclick = () => { const t = 'KL.maTranGhiChu = ' + JSON.stringify(store.get('mt', {}), null, 1) + ';'; navigator.clipboard && navigator.clipboard.writeText(t); download('ma-tran-ghi-chu.txt', t); toast('Đã sao chép và tải file ghi chú'); };
@@ -731,7 +743,7 @@ function vScales(app, params) {
       : p.cau.map(c => `<tr><td>${esc(c.ten || '')}</td><td class="ma"><b>${c.ma}</b></td><td>${esc(c.cauHoi || c.vanBan || '').replace(/\n/g, '<br>')}${c.video ? '<div class="soft">[Chèn video C1 / C2 / C3 / C4]</div>' : ''}</td><td>${optsTxt(c)}</td><td class="soft">${esc(c.dieuKien || '')}</td></tr>`).join('');
     sv.innerHTML = `<div class="tbl"><table class="t scale" style="table-layout:fixed;min-width:1000px"><thead><tr><th style="width:130px">Nội dung</th><th style="width:80px">Mã</th><th>Thang đo / câu hỏi</th><th style="width:210px">Phương án trả lời</th><th style="width:170px">Điều kiện / đáp án</th></tr></thead><tbody>
       ${KS.map(p => `<tr class="first"><td colspan="5" style="background:var(--g0);font-weight:800">${esc(p.phan)}${p.ghiChu ? ` <span class="soft" style="font-weight:400">(${esc(p.ghiChu)})</span>` : ''}</td></tr>${rowsOf(p)}`).join('')}</tbody></table></div>
-      <div class="card mt"><h3>Kích thích thí nghiệm: 4 video</h3>${videosHTML()}<p class="soft mt" style="font-size:13.5px">Video minh họa theo kịch bản mới, tài khoản giả định “Góc Xanh Thành Phố” (@gocxanh.thanhpho).</p></div>`;
+      <div class="card mt"><h3>Kích thích thí nghiệm: 4 video</h3>${videosHTML()}<p class="soft mt" style="font-size:13.5px">Video minh họa theo kịch bản mới, tài khoản giả định “Góc Xanh Thành Phố” (@gocxanh.thanhpho). Kịch bản từng đoạn: ${secLink('PL3')}</p></div>`;
   } else if (tab === 'xem-thu') {
     const v = D.videos[Math.floor(Math.random() * 4)];
     const one = c => c.vanBan
@@ -754,11 +766,11 @@ function vScales(app, params) {
    NỘI DUNG 4 CHƯƠNG
    ========================================================= */
 function vOutline(app, n, params) {
-  const P = D.deCuong.parts;
+  const P = dcParts();
   if (n === 'tat-ca') {
     app.innerHTML = head('Đề cương (toàn bộ)', 'Bản in toàn bộ đề cương. Bấm nút bên dưới, chọn máy in "Lưu dưới dạng PDF" để xuất file PDF.', 'Bài làm') +
       `<div class="row noprint" style="margin-bottom:14px"><button class="btn pri" id="pr">In / Xuất PDF</button><a class="btn" href="#/de-cuong/1">← Về chế độ đọc</a></div>
-      <article class="doc">${P.map(p => `<h1 class="parth">${p.num}. ${esc(p.title)}</h1>${[].concat(p.intro).join('')}${p.sections.map(s => `<h${Math.min(5, s.level)}>${s.num}. ${esc(s.title)}</h${Math.min(5, s.level)}>${[].concat(s.html).join('')}`).join('')}`).join('')}</article>`;
+      <article class="doc">${P.map(p => `<h1 class="parth">${esc(partHead(p))}</h1>${[].concat(p.intro).join('')}${p.sections.map(s => `<h${Math.min(5, s.level)}>${secName(s)}. ${esc(s.title)}</h${Math.min(5, s.level)}>${[].concat(s.html).join('')}`).join('')}`).join('')}</article>`;
     $('#pr').onclick = () => window.print();
     if (params.get('in') === '1') setTimeout(() => window.print(), 600);
     return;
@@ -772,16 +784,16 @@ function vOutline(app, n, params) {
   const body = (intro ? mark(intro) : '') + part.sections.map(s => {
     const lv = Math.min(5, s.level);
     const h = [].concat(s.html).join('');
-    return `<h${lv} id="${sid(s.num)}">${s.num}. ${esc(s.title)}</h${lv}>${mark(h)}${h ? noteBox('dc:' + s.num, 'Đề cương ' + s.num + '. ' + s.title) : ''}`;
+    return `<h${lv} id="${sid(s.num)}">${secName(s)}. ${esc(s.title)}</h${lv}>${mark(h)}${h ? noteBox('dc:' + s.num, 'Đề cương ' + secName(s) + '. ' + s.title) : ''}`;
   }).join('');
   const short = t => t.replace(/, đối tượng và phạm vi nghiên cứu$/, ', phạm vi').replace(/^Cách tiếp cận, phương pháp nghiên cứu$/, 'Phương pháp nghiên cứu');
   app.innerHTML = head('Đề cương', `Giữ nguyên các mục như trong đề cương. Bấm vào trích dẫn (gạch chân chấm) để xem tài liệu.`, 'Bài làm') + `
   <div class="row noprint" style="margin:-6px 0 12px"><button class="btn sm" id="prp">In / Xuất PDF phần này</button><a class="btn sm" href="#/de-cuong/tat-ca">In / Xuất PDF toàn bộ đề cương</a></div>
-  <div class="tabs">${P.map(p => `<a href="#/de-cuong/${p.num}" class="${p === part ? 'on' : ''}">${p.num}. ${esc(short(p.title))}</a>`).join('')}</div>
+  <div class="tabs">${P.map(p => `<a href="#/de-cuong/${p.num}" class="${p === part ? 'on' : ''}">${p.num === 'PL' ? 'Phụ lục' : p.num + '. ' + esc(short(p.title))}</a>`).join('')}</div>
   <div class="read"><nav class="toc" id="toc"><div class="row" style="padding:4px 8px 8px"><input type="search" id="cq" placeholder="Tìm trong phần này…" value="${esc(hq)}" style="width:100%"></div>
-    ${part.sections.map(s => `<a href="#/de-cuong/${part.num}?muc=${s.num}" data-s="${sid(s.num)}" class="l${s.level}">${s.num} ${esc(s.title)}</a>`).join('')}</nav>
-  <div><article class="doc"><h1 class="parth" id="top">${part.num}. ${esc(part.title)}</h1>${body}</article>
-  <div class="chnav">${idx > 0 ? `<a class="btn" href="#/de-cuong/${P[idx - 1].num}">← Phần ${P[idx - 1].num}</a>` : '<span></span>'}${idx < P.length - 1 ? `<a class="btn pri" href="#/de-cuong/${P[idx + 1].num}">Phần ${P[idx + 1].num}: ${esc(short(P[idx + 1].title))} →</a>` : `<a class="btn" href="#/ma-tran">Tài liệu tham khảo →</a>`}</div></div></div>`;
+    ${part.sections.map(s => `<a href="#/de-cuong/${part.num}?muc=${s.num}" data-s="${sid(s.num)}" class="l${s.level}">${s.num.replace('PL', 'PL ')} ${esc(s.title)}</a>`).join('')}</nav>
+  <div><article class="doc"><h1 class="parth" id="top">${esc(partHead(part))}</h1>${body}</article>
+  <div class="chnav">${idx > 0 ? `<a class="btn" href="#/de-cuong/${P[idx - 1].num}">← ${partName(P[idx - 1])}</a>` : '<span></span>'}${idx < P.length - 1 ? `<a class="btn pri" href="#/de-cuong/${P[idx + 1].num}">${P[idx + 1].num === 'PL' ? 'Phụ lục' : 'Phần ' + P[idx + 1].num + ': ' + esc(short(P[idx + 1].title))} →</a>` : `<a class="btn" href="#/ma-tran">Tài liệu tham khảo →</a>`}</div></div></div>`;
   $('#prp').onclick = () => window.print();
   $('#cq').onchange = e => location.hash = `#/de-cuong/${part.num}` + (e.target.value ? '?tim=' + encodeURIComponent(e.target.value) : '');
   const m = params.get('muc');
@@ -891,7 +903,7 @@ function statsHTML() {
 }
 function vStudy(app, params) {
   const tab = params.get('xem') || 'phan-bien';
-  app.innerHTML = head('Ôn tập', 'Luyện để nắm chắc bài: câu hỏi phản biện, bài kiểm tra theo từng phần và bài tổng hợp, flashcard, trắc nghiệm và thuật ngữ. Nội dung cập nhật theo đề cương 13.12.') +
+  app.innerHTML = head('Ôn tập', 'Luyện để nắm chắc bài: câu hỏi phản biện, bài kiểm tra theo từng phần và bài tổng hợp, flashcard, trắc nghiệm và thuật ngữ. Nội dung cập nhật theo đề cương 27.12.') +
     `<div class="tabs">${[['phan-bien', 'Câu hỏi phản biện'], ['kiem-tra', 'Bài kiểm tra'], ['flashcard', 'Flashcard'], ['trac-nghiem', 'Luyện trắc nghiệm'], ['thuat-ngu', 'Thuật ngữ Anh – Việt']].map(t => `<a href="#/on-tap?xem=${t[0]}" class="${tab === t[0] ? 'on' : ''}">${t[1]}</a>`).join('')}</div><div id="ov"></div>`;
   const ov = $('#ov');
   if (tab === 'phan-bien') {
@@ -934,7 +946,7 @@ function vStudy(app, params) {
     const shuffle = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
     const res = k => kt[k] ? `<div class="soft" style="font-size:13px;margin-top:6px">Lần gần nhất: <b>${kt[k].last}</b> · Cao nhất: <b>${kt[k].best}</b></div>` : '<div class="soft" style="font-size:13px;margin-top:6px">Chưa làm</div>';
     if (!de) {
-      ov.innerHTML = `<p class="note">Bài kiểm tra lấy câu hỏi từ ngân hàng trắc nghiệm (${D.tracNghiem.length} câu, cập nhật theo đề cương 13.12). Làm hết rồi bấm <b>Nộp bài</b> mới hiện đáp án và giải thích. Điểm lưu trên trình duyệt của bạn.</p>
+      ov.innerHTML = `<p class="note">Bài kiểm tra lấy câu hỏi từ ngân hàng trắc nghiệm (${D.tracNghiem.length} câu, cập nhật theo đề cương 27.12). Làm hết rồi bấm <b>Nộp bài</b> mới hiện đáp án và giải thích. Điểm lưu trên trình duyệt của bạn.</p>
       <div class="grid g3">${parts.map(p => { const n = pool(p.num).length; return `<a class="card ktc" href="#/on-tap?xem=kiem-tra&de=${p.num}"><div class="tag">Phần ${p.num}</div><h3 style="margin:8px 0 4px">${esc(p.title)}</h3><div class="soft" style="font-size:13.5px">${Math.min(10, n)} câu ngẫu nhiên / ${n} câu trong ngân hàng</div>${res(p.num)}</a>`; }).join('')}
       <a class="card ktc tong" href="#/on-tap?xem=kiem-tra&de=tong"><div class="tag g">Tổng hợp</div><h3 style="margin:8px 0 4px">Bài kiểm tra tổng hợp</h3><div class="soft" style="font-size:13.5px">20 câu trộn đều cả 5 phần</div>${res('tong')}</a></div>${statsHTML()}`;
       const kr = $('#kreset'); if (kr) kr.onclick = () => { if (!kr.dataset.sure) { kr.dataset.sure = 1; kr.textContent = 'Bấm lần nữa để xóa'; return; } localStorage.removeItem('kl.kts'); rerender(); };
@@ -1036,7 +1048,7 @@ function vCouncil(app, params) {
   const secs = arr => arr.map(s => secLink(s, s)).join(' ');
   const card = (key, hoi, body, tag) => `<div class="card hq ${done[key] ? 'ok' : ''}" id="hq-${key}"><div class="hqh"><label class="hqd" title="Đánh dấu đã luyện"><input type="checkbox" data-hd="${key}" ${done[key] ? 'checked' : ''}></label><b>${esc(hoi)}</b>${tag ? `<span class="tag">${tag}</span>` : ''}</div>
     <details class="acc"><summary>Gợi ý trả lời</summary><div class="in">${body}</div></details>${noteBox('hd:' + key, 'Hội đồng: ' + hoi)}</div>`;
-  app.innerHTML = head('Câu hỏi hội đồng hay hỏi', 'Gợi ý trả lời lấy từ nội dung đề cương 13.12, có số mục để mở đoạn gốc. Tự trả lời thành tiếng trước, rồi mới mở gợi ý; luyện xong thì tick ô vuông.', 'Ôn tập') + `
+  app.innerHTML = head('Câu hỏi hội đồng hay hỏi', 'Gợi ý trả lời lấy từ nội dung đề cương 27.12, có số mục để mở đoạn gốc. Tự trả lời thành tiếng trước, rồi mới mở gợi ý; luyện xong thì tick ô vuông.', 'Ôn tập') + `
   <div class="card row" style="margin-bottom:14px"><b>Đã luyện ${nd}/${items.length} câu</b><div class="bar" style="flex:1;min-width:120px"><i style="width:${Math.round(nd / items.length * 100)}%"></i></div><button class="btn pri sm" id="rnd">Hỏi ngẫu nhiên 1 câu</button><button class="btn sm" id="oa">Mở tất cả gợi ý</button>${nd ? '<button class="btn sm" id="hreset">Bỏ đánh dấu tất cả</button>' : ''}</div>
   ${H.map((g, gi) => `<h2 class="mt2">${gi + 1}. ${esc(g.nhom)}</h2>
     ${g.cau.map((c, ci) => card('c' + gi + '-' + ci, c.hoi, `<ul>${c.y.map(y => `<li>${linkCites(esc(y).replace(/&amp;/g, '&'))}</li>`).join('')}</ul><div class="row">${secs(c.muc)}</div>${c.luuY ? `<div class="warnbox">${esc(c.luuY)}</div>` : ''}`)).join('')}
@@ -1089,7 +1101,7 @@ let SIDX;
 function buildIndex() {
   const L = [];
   const strip = h => String(h).replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
-  D.deCuong.parts.forEach(p => [{ num: p.num, title: p.title, html: [].concat(p.intro).join('') }].concat(p.sections).forEach(s => L.push({ k: 'Đề cương · Phần ' + p.num, t: s.num + '. ' + s.title, x: strip([].concat(s.html).join('')), h: `#/de-cuong/${p.num}?muc=${s.num}` })));
+  dcParts().forEach(p => [{ num: p.num, title: p.title, html: [].concat(p.intro).join('') }].concat(p.sections).forEach(s => L.push({ k: 'Đề cương · ' + partName(p), t: s.num === 'PL' ? 'Phụ lục' : secName(s) + '. ' + s.title, x: strip([].concat(s.html).join('')), h: `#/de-cuong/${p.num}?muc=${s.num}` })));
   D.khaiNiem.forEach(k => L.push({ k: 'Khái niệm', t: k.ten + ' (' + k.en + ')', x: strip(k.dinhNghia + ' ' + k.giaiDoan.map(g => g[1]).join(' ')), h: '#/kien-thuc/khai-niem?k=' + k.id }));
   D.lyThuyet.forEach(t => L.push({ k: 'Lý thuyết', t: t.ten, x: strip(t.en + ' ' + t.tacGia + ' ' + t.goc.join(' ') + t.apDung.map(a => a[1]).join(' ')), h: '#/kien-thuc/ly-thuyet' }));
   D.phuongPhap.forEach(g => g.items.forEach(m => L.push({ k: 'Phương pháp', t: m.ten, x: strip(m.en + ' ' + m.la + ' ' + m.cach + ' ' + m.apDung), h: '#/kien-thuc/phuong-phap' })));
