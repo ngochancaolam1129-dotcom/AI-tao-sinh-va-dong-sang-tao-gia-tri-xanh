@@ -9,7 +9,7 @@ Làm một lần, khoảng 5 phút, trên máy tính, bằng tài khoản Google
    - Thực thi bằng tên: **Tôi**
    - Người có quyền truy cập: **Bất kỳ ai** (không chọn "Bất kỳ ai có Tài khoản Google")
 5. Bấm **Triển khai**, sao chép **URL ứng dụng web** (kết thúc bằng `/exec`).
-6. Dán URL vào giữa hai dấu nháy trong `khao-sat/cau-hinh.js`, đổi `cau-hinh.js?v=1` thành `?v=2` trong `khao-sat/index.html`.
+6. Dán URL vào giữa hai dấu nháy trong `cau-hinh.js` của kho `thong-diep-moi-truong`, đổi `cau-hinh.js?v=1` thành `?v=2` trong `index.html` của kho đó.
 
 Người làm khảo sát không mở được trang tính của bạn; họ chỉ gửi câu trả lời vào đó. Đừng chia sẻ trang tính công khai.
 
