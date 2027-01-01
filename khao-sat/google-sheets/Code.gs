@@ -1,9 +1,9 @@
 /* Phần chạy trong Google Sheets của khảo sát: chia điều kiện và lưu câu trả lời.
    Cách cài: xem HUONG-DAN.md cùng thư mục. */
 
-var TONG = 150;           // đủ tổng số phiếu này thì khảo sát đóng
-var IT_NHAT = 30;         // mỗi điều kiện có ít nhất từng này phiếu
-var NHIEU_NHAT = 45;      // đủ từng này phiếu thì điều kiện tự đóng
+var TONG = 200;           // đủ tổng số phiếu này thì khảo sát đóng
+var IT_NHAT = 40;         // mỗi điều kiện có ít nhất từng này phiếu
+var NHIEU_NHAT = 60;      // đủ từng này phiếu thì điều kiện tự đóng
 var LECH = 10;            // điều kiện nhiều phiếu nhất không vượt điều kiện ít phiếu nhất quá số này
 var GIU_CHO_PHUT = 30;    // người bỏ dở sau từng này phút thì trả chỗ lại
 var DIEU_KIEN = ['C1', 'C2', 'C3', 'C4'];
@@ -60,7 +60,7 @@ function doPost(e) {
   return json_(kq);
 }
 
-function doGet() { return json_({ ok: true, trangThai: 'Đang chạy', phienBan: 3 }); }
+function doGet() { return json_({ ok: true, trangThai: 'Đang chạy', phienBan: 4 }); }
 
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
