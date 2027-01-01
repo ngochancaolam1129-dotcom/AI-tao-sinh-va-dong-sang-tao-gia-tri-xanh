@@ -17,6 +17,17 @@ Người làm khảo sát không mở được trang tính của bạn; họ ch�
 
 Tự làm thử vài phiếu, xem trang **Tong_quan** có tăng số không, rồi vào menu **Khảo sát → Xóa dữ liệu thử** để đếm lại từ 0 (tải lại trang tính nếu chưa thấy menu).
 
+## Câu trả lời vào 4 Google Form
+
+Mỗi phiếu nộp xong được lưu vào Google Sheets trước, rồi gửi tiếp vào form PT_C1–PT_C4 đúng điều kiện. Cột `form` ở trang Phan_bo ghi `da_gui` hoặc lý do lỗi. Nếu có phiếu lỗi, vào menu **Khảo sát → Gửi bù phiếu vào Form**.
+
+- Đừng đổi chữ trong câu hỏi hay đáp án của form khi đang thu: đoạn mã ghép theo đúng chữ. Lỡ đổi thì phiếu vẫn còn trong Google Sheets.
+- Đừng gửi link form cho người tham gia: phiếu điền thẳng vào form không được tính vào phần chia đều.
+- Mã phiên và số giây làm bài chỉ có trong Google Sheets.
+- **Xóa dữ liệu thử** không xóa phiếu trong form; xóa ở tab **Câu trả lời** của từng form.
+
+Cập nhật đoạn mã: dán `Code.gs` mới, lưu, chạy `caiDat` (cho phép thêm quyền Google Biểu mẫu), rồi **Triển khai → Quản lý các tùy chọn triển khai → bút chì → Phiên bản mới → Triển khai**.
+
 ## Cách chia
 
 - Người tham gia được chia sau khi qua các câu sàng lọc, ngay trước khi xem video. Người không đạt sàng lọc không chiếm chỗ.
