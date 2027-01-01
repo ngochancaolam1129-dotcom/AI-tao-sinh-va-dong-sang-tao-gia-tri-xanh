@@ -49,3 +49,7 @@ Trang Tổng quan (dạng thuyết trình giống web cũ) nằm ở `tong-quan.
 
 ## Câu hỏi hội đồng
 - `data/hoi-dong.js`: nhóm câu hỏi, gợi ý trả lời lấy từ đề cương (giữ trích dẫn như trong bài); `pb` trỏ tới câu trong `KL.phanBien`.
+
+## Trang khảo sát
+
+Nằm riêng ở `khao-sat/`, không có liên kết từ web này. Nội dung phiếu ở `khao-sat/cau-hoi.js`, video ở `khao-sat/video/` (v1–v4 ứng với C1–C4, chép từ `videos/`; đổi video thì chép lại cả hai nơi). Cách cài phần lưu dữ liệu: `khao-sat/google-sheets/HUONG-DAN.md`.

@@ -1,0 +1,163 @@
+/* Phần chạy trong Google Sheets của khảo sát: chia điều kiện và lưu câu trả lời.
+   Cách cài: xem HUONG-DAN.md cùng thư mục. */
+
+var MUC_TIEU = 45;        // đủ số phiếu này thì điều kiện tự đóng
+var GIU_CHO_PHUT = 30;    // người bỏ dở sau từng này phút thì trả chỗ lại
+var DIEU_KIEN = ['C1', 'C2', 'C3', 'C4'];
+var TEN_DK = { C1: 'Lợi ích, có nhãn AI', C2: 'Lợi ích, không nhãn AI', C3: 'Mất mát, có nhãn AI', C4: 'Mất mát, không nhãn AI' };
+var LIKERT = ['Hoàn toàn không đồng ý', 'Không đồng ý', 'Trung lập', 'Đồng ý', 'Hoàn toàn đồng ý'];
+
+var CAU_HOI = [
+  ['DT', 'Bạn có đồng ý tham gia khảo sát không?', ['Tôi đồng ý', 'Tôi không đồng ý']],
+  ['S1', 'Bạn hiện bao nhiêu tuổi?', ['Dưới 18 tuổi', '18–21 tuổi', '22–25 tuổi', '26–29 tuổi', 'Trên 29 tuổi']],
+  ['S2', 'Nơi sinh sống hiện tại của bạn?', ['TP.HCM', 'Khác']],
+  ['S3', 'Bạn có thường xuyên sử dụng ít nhất một nền tảng mạng xã hội (TikTok, Facebook, Instagram, YouTube…) không?', ['Có', 'Không']],
+  ['S4', 'Bạn đã từng xem, theo dõi hoặc tương tác với nội dung về môi trường hoặc lối sống xanh trên mạng xã hội chưa?', ['Đã từng', 'Chưa từng']],
+  ['V0', 'Xác nhận đã xem video', ['Đã xem']],
+  ['MC_F1', 'Thông điệp trong video này nhấn mạnh những kết quả tích cực đạt được khi giảm sử dụng đồ nhựa dùng một lần.', LIKERT],
+  ['MC_F2', 'Hình ảnh trong video này cho thấy kênh rạch và đường phố của thành phố sạch sẽ, thông thoáng.', LIKERT],
+  ['MC_AI1', 'Khi xem video này, tôi nhận thấy có hiển thị nội dung do AI tạo ra.', LIKERT],
+  ['MC_AI2', 'Video này minh bạch với người xem về cách nội dung được tạo ra.', LIKERT],
+  ['VD1', 'Video vừa xem dễ theo dõi và dễ hiểu.', LIKERT],
+  ['VD2', 'Video vừa xem giống với những video ngắn về môi trường mà tôi thường thấy trên mạng xã hội.', LIKERT],
+  ['AC1', 'Video có nhắc đến việc mang theo những vật dụng nào?', ['Bình nước và túi riêng', 'Hộp cơm và đũa riêng', 'Áo mưa và khẩu trang', 'Tôi không nhớ']],
+  ['AC2', 'Tài khoản đăng video có tên là gì?', ['Góc Xanh Thành Phố', 'Sống Xanh Mỗi Ngày', 'Xanh Sài Gòn', 'Tôi không nhớ']],
+  ['AC3', 'Trong video bạn vừa xem, có xuất hiện dòng thông báo cho biết nội dung do AI tạo ra không?', ['Có', 'Không', 'Tôi không nhớ']],
+  ['D1', 'Giới tính của bạn là?', ['Nam', 'Nữ']],
+  ['D2', 'Trình độ học vấn cao nhất bạn đã hoàn thành hoặc đang theo học?', ['Trung học phổ thông', 'Trung cấp/ Cao đẳng', 'Đại học', 'Sau đại học']],
+  ['D3', 'Công việc hiện tại của bạn là?', ['Đi học', 'Đi làm', 'Vừa học vừa làm', 'Khác']],
+  ['D4', 'Trung bình mỗi ngày bạn dùng mạng xã hội bao lâu?', ['Dưới 1 giờ', 'Từ 1 đến dưới 3 giờ', 'Từ 3 đến dưới 5 giờ', 'Từ 5 giờ trở lên']],
+  ['D5', 'Bạn có thường xem video do AI tạo ra trên mạng xã hội không?', ['Không bao giờ', 'Hiếm khi', 'Thỉnh thoảng', 'Thường xuyên', 'Rất thường xuyên']],
+  ['D6', 'Nhìn chung, thái độ của bạn với nội dung do AI tạo ra là?', ['Rất tiêu cực', 'Tiêu cực', 'Trung lập', 'Tích cực', 'Rất tích cực']]
+];
+
+/* ---------- Trang khảo sát gọi vào đây ---------- */
+
+function doPost(e) {
+  var khoa = LockService.getScriptLock();
+  try {
+    khoa.waitLock(25000);   // mỗi lúc chỉ xử lý một người, nên hai người bấm cùng lúc không bị đếm trùng
+    var yc = JSON.parse(e.postData.contents);
+    if (!/^p[0-9a-f]{24}$/.test(yc.id || '')) throw new Error('Mã phiên không hợp lệ');
+    var kq = yc.viec === 'phan' ? phanDieuKien_(yc.id) : yc.viec === 'nop' ? nopPhieu_(yc.id, yc.traLoi || {}) : { loi: 'Yêu cầu lạ' };
+    SpreadsheetApp.flush();
+    return json_(kq);
+  } catch (loi) {
+    return json_({ loi: String(loi.message || loi) });
+  } finally {
+    khoa.releaseLock();
+  }
+}
+
+function doGet() { return json_({ ok: true, trangThai: 'Đang chạy' }); }
+
+function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+
+/* Trang Phan_bo: id | điều kiện | lúc phân | trạng thái | lúc nộp */
+function docPhanBo_() {
+  var s = trang_('Phan_bo'), n = s.getLastRow() - 1;
+  return n > 0 ? s.getRange(2, 1, n, 5).getValues() : [];
+}
+
+function phanDieuKien_(id) {
+  var s = trang_('Phan_bo'), dong = docPhanBo_(), bayGio = new Date(), han = bayGio.getTime() - GIU_CHO_PHUT * 60000;
+  var dem = {}, viTri = -1;
+  DIEU_KIEN.forEach(function (c) { dem[c] = 0; });
+  dong.forEach(function (d, i) {
+    if (d[0] === id) { viTri = i; return; }
+    if (d[3] === 'xong' || new Date(d[2]).getTime() > han) dem[d[1]]++;
+  });
+  if (viTri >= 0) {                       // tải lại trang: giữ nguyên điều kiện cũ
+    var cu = dong[viTri];
+    if (cu[3] !== 'xong') {
+      if (dem[cu[1]] >= MUC_TIEU) return { het: true };
+      s.getRange(viTri + 2, 3).setValue(bayGio);
+    }
+    return { ok: true, dieuKien: cu[1] };
+  }
+  var it = Math.min.apply(null, DIEU_KIEN.map(function (c) { return dem[c]; }));
+  if (it >= MUC_TIEU) return { het: true };
+  var ung = DIEU_KIEN.filter(function (c) { return dem[c] === it; });
+  var dk = ung[Math.floor(Math.random() * ung.length)];   // bằng nhau thì bốc ngẫu nhiên
+  s.appendRow([id, dk, bayGio, 'dang_lam', '']);
+  return { ok: true, dieuKien: dk };
+}
+
+function nopPhieu_(id, tl) {
+  var dong = docPhanBo_(), i = dong.findIndex(function (d) { return d[0] === id; });
+  if (i < 0) return { loi: 'Không tìm thấy phiên' };
+  if (dong[i][3] === 'xong') return { ok: true };   // gửi lại do mạng chập chờn: không ghi trùng
+  var ma = CAU_HOI.map(function (c) {
+    var x = tl[c[0]];
+    if (typeof x !== 'number' || x % 1 !== 0 || x < 1 || x > c[2].length) throw new Error('Thiếu câu ' + c[0]);
+    return x;
+  });
+  var dk = dong[i][1], luc = new Date(dong[i][2]), xong = new Date();
+  var hang = [id, dk, dk === 'C1' || dk === 'C2' ? 1 : 0, dk === 'C1' || dk === 'C3' ? 1 : 0, luc, xong, Math.round((xong - luc) / 1000)];
+  // Lần trước có thể đã ghi phiếu nhưng dừng trước khi đánh dấu xong.
+  var d = trang_('Du_lieu'), n = d.getLastRow() - 1;
+  var daGhi = n > 0 && d.getRange(2, 1, n, 1).getValues().some(function (r) { return r[0] === id; });
+  if (!daGhi) d.appendRow(hang.concat(ma));
+  trang_('Phan_bo').getRange(i + 2, 4, 1, 2).setValues([['xong', xong]]);
+  return { ok: true };
+}
+
+/* ---------- Menu và cài đặt ---------- */
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Khảo sát')
+    .addItem('Xóa dữ liệu thử', 'xoaDuLieuThu').addToUi();
+}
+
+function trang_(ten) {
+  var s = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ten);
+  if (!s) throw new Error('Chưa chạy hàm caiDat');
+  return s;
+}
+
+/* Chạy một lần khi cài. Chạy lại cũng không mất dữ liệu đã có. */
+function caiDat() {
+  var f = SpreadsheetApp.getActiveSpreadsheet();
+  function tao(ten, tieuDe) {
+    var s = f.getSheetByName(ten) || f.insertSheet(ten);
+    s.getRange(1, 1, 1, tieuDe.length).setValues([tieuDe]).setFontWeight('bold').setBackground('#e7f4ed');
+    s.setFrozenRows(1);
+    return s;
+  }
+  var tq = tao('Tong_quan', ['Điều kiện', 'Nội dung video', 'Đã nộp', 'Mục tiêu', 'Đúng cả AC1 và AC2', 'Đang làm hoặc bỏ dở']);
+  tao('Du_lieu', ['id', 'dieu_kien', 'khung_loi_ich', 'nhan_AI', 'bat_dau_xem', 'luc_nop', 'so_giay'].concat(CAU_HOI.map(function (c) { return c[0]; })));
+  tao('Phan_bo', ['id', 'dieu_kien', 'luc_phan', 'trang_thai', 'luc_nop']);
+  var mh = tao('Ma_hoa', ['Mã', 'Câu hỏi', 'Ý nghĩa các số']);
+
+  var cot1 = cotChu_(8 + viTriCau_('AC1')), cot2 = cotChu_(8 + viTriCau_('AC2'));
+  tq.getRange(2, 1, 4, 6).setValues(DIEU_KIEN.map(function (c, i) {
+    var o = 'A' + (i + 2);
+    return [c, TEN_DK[c], '=COUNTIF(Du_lieu!B:B,' + o + ')', MUC_TIEU,
+      '=COUNTIFS(Du_lieu!B:B,' + o + ',Du_lieu!' + cot1 + ':' + cot1 + ',1,Du_lieu!' + cot2 + ':' + cot2 + ',1)',
+      '=COUNTIFS(Phan_bo!B:B,' + o + ',Phan_bo!D:D,"dang_lam")'];
+  }));
+  tq.getRange(6, 1, 1, 6).setValues([['Tổng', '', '=SUM(C2:C5)', '=SUM(D2:D5)', '=SUM(E2:E5)', '=SUM(F2:F5)']]).setFontWeight('bold');
+  tq.autoResizeColumns(1, 6);
+
+  var giaiThich = [
+    ['dieu_kien', 'Điều kiện thí nghiệm', DIEU_KIEN.map(function (c) { return c + ' = ' + TEN_DK[c]; }).join('; ')],
+    ['khung_loi_ich', 'Khung thông điệp', '1 = Lợi ích; 0 = Mất mát'],
+    ['nhan_AI', 'Nhãn AI', '1 = có nhãn; 0 = không nhãn'],
+    ['so_giay', 'Số giây từ lúc được chia video đến lúc nộp', '']
+  ].concat(CAU_HOI.map(function (c) { return [c[0], c[1], c[2].map(function (t, i) { return (i + 1) + ' = ' + t; }).join('; ')]; }));
+  mh.getRange(2, 1, giaiThich.length, 3).setValues(giaiThich);
+  f.setActiveSheet(tq);
+}
+
+function viTriCau_(ma) { return CAU_HOI.findIndex(function (c) { return c[0] === ma; }); }
+function cotChu_(n) { var s = ''; while (n > 0) { var r = (n - 1) % 26; s = String.fromCharCode(65 + r) + s; n = (n - 1 - r) / 26; } return s; }
+
+/* Dùng sau khi thử xong, trước khi gửi link cho người tham gia. */
+function xoaDuLieuThu() {
+  var ui = SpreadsheetApp.getUi();
+  if (ui.alert('Xóa toàn bộ phiếu đã thu?', 'Mọi dòng trong Du_lieu và Phan_bo sẽ bị xóa để đếm lại từ 0. Chỉ dùng trước khi khảo sát thật.', ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
+  ['Du_lieu', 'Phan_bo'].forEach(function (t) {
+    var s = trang_(t), n = s.getLastRow() - 1;
+    if (n > 0) s.getRange(2, 1, n, s.getLastColumn()).clearContent();
+  });
+}
