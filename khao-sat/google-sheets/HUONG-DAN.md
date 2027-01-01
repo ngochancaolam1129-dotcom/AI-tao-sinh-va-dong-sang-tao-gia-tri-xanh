@@ -4,7 +4,7 @@ Làm một lần, khoảng 5 phút, trên máy tính, bằng tài khoản Google
 
 1. Mở <https://sheets.new> để tạo trang tính trống, đặt tên, ví dụ "Dữ liệu khảo sát sơ bộ".
 2. Vào **Tiện ích mở rộng → Apps Script**. Xóa hết chữ có sẵn, dán toàn bộ nội dung file `Code.gs`, bấm biểu tượng **Lưu**.
-3. Ở thanh trên, chọn hàm **caiDat** rồi bấm **Chạy**. Google hỏi quyền: chọn tài khoản của bạn. Nếu hiện "Google chưa xác minh ứng dụng này", bấm **Nâng cao → Đi tới … (không an toàn) → Cho phép**. Cảnh báo này hiện vì đoạn mã do chính bạn tạo, chưa qua Google duyệt. Xong thì trang tính có 4 trang: Tong_quan, Du_lieu, Phan_bo, Ma_hoa.
+3. Ở thanh trên, bấm vào ô tên hàm (thường đang ghi **doPost**), chọn **caiDat**, rồi bấm **Chạy**. Chạy nhầm doPost vẫn báo hoàn tất nhưng không tạo gì. Google hỏi quyền: chọn tài khoản của bạn. Nếu hiện "Google chưa xác minh ứng dụng này", bấm **Nâng cao → Đi tới … (không an toàn) → Cho phép**. Cảnh báo này hiện vì đoạn mã do chính bạn tạo, chưa qua Google duyệt. Xong thì trang tính có 4 trang: Tong_quan, Du_lieu, Phan_bo, Ma_hoa.
 4. Bấm **Triển khai → Tùy chọn triển khai mới**, bấm bánh răng, chọn **Ứng dụng web**:
    - Thực thi bằng tên: **Tôi**
    - Người có quyền truy cập: **Bất kỳ ai** (không chọn "Bất kỳ ai có Tài khoản Google")
