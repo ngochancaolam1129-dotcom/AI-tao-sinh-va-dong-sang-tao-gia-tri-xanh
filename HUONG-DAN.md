@@ -52,4 +52,4 @@ Trang Tổng quan (dạng thuyết trình giống web cũ) nằm ở `tong-quan.
 
 ## Trang khảo sát
 
-Nằm riêng ở `khao-sat/`, không có liên kết từ web này. Nội dung phiếu ở `khao-sat/cau-hoi.js`, video ở `khao-sat/video/` (v1–v4 ứng với C1–C4, chép từ `videos/`; đổi video thì chép lại cả hai nơi). Cách cài phần lưu dữ liệu: `khao-sat/google-sheets/HUONG-DAN.md`.
+Nằm ở kho riêng `thong-diep-moi-truong` để đường link không lộ chủ đề. Câu hỏi ở `cau-hoi.js`, video ở `video/` của kho đó (v1–v4 ứng với C1–C4). Đoạn mã lưu dữ liệu và cách cài: `khao-sat/google-sheets/` trong kho này.

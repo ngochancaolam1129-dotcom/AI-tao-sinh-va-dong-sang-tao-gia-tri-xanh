@@ -9,7 +9,7 @@ Làm một lần, khoảng 5 phút, trên máy tính, bằng tài khoản Google
    - Thực thi bằng tên: **Tôi**
    - Người có quyền truy cập: **Bất kỳ ai** (không chọn "Bất kỳ ai có Tài khoản Google")
 5. Bấm **Triển khai**, sao chép **URL ứng dụng web** (kết thúc bằng `/exec`).
-6. Dán URL vào giữa hai dấu nháy trong `khao-sat/cau-hinh.js`, đổi `cau-hinh.js?v=1` thành `?v=2` trong `khao-sat/index.html`.
+6. Dán URL vào giữa hai dấu nháy trong `cau-hinh.js` của kho `thong-diep-moi-truong`, đổi `cau-hinh.js?v=1` thành `?v=2` trong `index.html` của kho đó.
 
 Người làm khảo sát không mở được trang tính của bạn; họ chỉ gửi câu trả lời vào đó. Đừng chia sẻ trang tính công khai.
 
@@ -32,7 +32,7 @@ Cập nhật đoạn mã: dán `Code.gs` mới, lưu, chạy `caiDat` (cho phép
 
 - Người tham gia được chia sau khi qua các câu sàng lọc, ngay trước khi xem video. Người không đạt sàng lọc không chiếm chỗ.
 - Mỗi người được bốc ngẫu nhiên vào một trong 4 điều kiện, nên số phiếu chênh nhau tự nhiên. Điều kiện nào nhiều hơn điều kiện ít nhất 10 người thì tạm nghỉ để không lệch quá.
-- Khảo sát đóng khi đủ 150 phiếu, mỗi điều kiện từ 30 đến 45 phiếu. Người bỏ dở được giữ chỗ 30 phút rồi trả chỗ. Ai quay lại nộp trễ vẫn được nhận, nên có thể dư vài phiếu.
+- Khảo sát đóng khi đủ 200 phiếu, mỗi điều kiện từ 40 đến 60 phiếu, để còn dư khi loại phiếu lỗi (sơ bộ cần 30–45 phiếu dùng được mỗi điều kiện). Người bỏ dở được giữ chỗ 30 phút rồi trả chỗ. Ai quay lại nộp trễ vẫn được nhận, nên có thể dư vài phiếu.
 - Các số này đếm mọi phiếu đã nộp, kể cả phiếu trả lời sai câu kiểm tra chú ý. Cột "Đúng cả AC1 và AC2" cho biết số phiếu trả lời đúng hai câu đó.
 - Khi viết phần phương pháp: "phân bổ ngẫu nhiên có giới hạn độ lệch giữa các nhóm (tối đa 10)".
 
