@@ -31,11 +31,12 @@ Cập nhật đoạn mã: dán `Code.gs` mới, lưu, chạy `caiDat` (cho phép
 ## Cách chia
 
 - Người tham gia được chia sau khi qua các câu sàng lọc, ngay trước khi xem video. Người không đạt sàng lọc không chiếm chỗ.
-- Ai vào cũng được gán điều kiện đang ít người nhất; nếu bằng nhau thì bốc ngẫu nhiên.
-- Điều kiện đủ 45 phiếu đã nộp thì đóng. Người bỏ dở được giữ chỗ 30 phút rồi trả chỗ. Ai quay lại nộp trễ vẫn được nhận, nên có thể dư vài phiếu.
-- Số 45 đếm mọi phiếu đã nộp, kể cả phiếu trả lời sai câu kiểm tra chú ý. Cột "Đúng cả AC1 và AC2" cho biết số phiếu trả lời đúng hai câu đó.
+- Mỗi người được bốc ngẫu nhiên vào một trong 4 điều kiện, nên số phiếu chênh nhau tự nhiên. Điều kiện nào nhiều hơn điều kiện ít nhất 10 người thì tạm nghỉ để không lệch quá.
+- Khảo sát đóng khi đủ 150 phiếu, mỗi điều kiện từ 30 đến 45 phiếu. Người bỏ dở được giữ chỗ 30 phút rồi trả chỗ. Ai quay lại nộp trễ vẫn được nhận, nên có thể dư vài phiếu.
+- Các số này đếm mọi phiếu đã nộp, kể cả phiếu trả lời sai câu kiểm tra chú ý. Cột "Đúng cả AC1 và AC2" cho biết số phiếu trả lời đúng hai câu đó.
+- Khi viết phần phương pháp: "phân bổ ngẫu nhiên có giới hạn độ lệch giữa các nhóm (tối đa 10)".
 
-Đổi số 45 hoặc 30 phút: sửa `MUC_TIEU`, `GIU_CHO_PHUT` ở đầu `Code.gs`, lưu, chạy lại `caiDat`, rồi vào **Triển khai → Quản lý các tùy chọn triển khai → biểu tượng bút chì → Phiên bản mới → Triển khai**. Làm cách này thì URL giữ nguyên.
+Đổi các số này: sửa `TONG`, `IT_NHAT`, `NHIEU_NHAT`, `LECH`, `GIU_CHO_PHUT` ở đầu `Code.gs`, lưu, chạy lại `caiDat`, rồi vào **Triển khai → Quản lý các tùy chọn triển khai → biểu tượng bút chì → Phiên bản mới → Triển khai**. Làm cách này thì URL giữ nguyên.
 
 ## Đưa vào R hoặc SPSS
 

@@ -3,7 +3,7 @@
    Nếu thêm, bớt hoặc đổi câu hỏi: sửa cả danh sách CAU_HOI trong google-sheets/Code.gs.
    - diTiep: các đáp án (số thứ tự) được làm tiếp; chọn đáp án khác thì khảo sát dừng. */
 window.KS = {
-  tieuDe: 'Nghiên cứu về thông điệp môi trường và đồng sáng tạo giá trị xanh',
+  tieuDe: 'NGHIÊN CỨU VỀ THÔNG ĐIỆP MÔI TRƯỜNG VÀ ĐỒNG SÁNG TẠO GIÁ TRỊ XANH',
   likert: ['Hoàn toàn không đồng ý', 'Không đồng ý', 'Trung lập', 'Đồng ý', 'Hoàn toàn đồng ý'],
   trang: [
     {

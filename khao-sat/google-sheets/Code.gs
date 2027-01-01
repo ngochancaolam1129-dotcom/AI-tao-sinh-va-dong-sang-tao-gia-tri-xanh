@@ -1,7 +1,10 @@
 /* Phần chạy trong Google Sheets của khảo sát: chia điều kiện và lưu câu trả lời.
    Cách cài: xem HUONG-DAN.md cùng thư mục. */
 
-var MUC_TIEU = 45;        // đủ số phiếu này thì điều kiện tự đóng
+var TONG = 150;           // đủ tổng số phiếu này thì khảo sát đóng
+var IT_NHAT = 30;         // mỗi điều kiện có ít nhất từng này phiếu
+var NHIEU_NHAT = 45;      // đủ từng này phiếu thì điều kiện tự đóng
+var LECH = 10;            // điều kiện nhiều phiếu nhất không vượt điều kiện ít phiếu nhất quá số này
 var GIU_CHO_PHUT = 30;    // người bỏ dở sau từng này phút thì trả chỗ lại
 var DIEU_KIEN = ['C1', 'C2', 'C3', 'C4'];
 var TEN_DK = { C1: 'Lợi ích, có nhãn AI', C2: 'Lợi ích, không nhãn AI', C3: 'Mất mát, có nhãn AI', C4: 'Mất mát, không nhãn AI' };
@@ -57,7 +60,7 @@ function doPost(e) {
   return json_(kq);
 }
 
-function doGet() { return json_({ ok: true, trangThai: 'Đang chạy', phienBan: 2 }); }
+function doGet() { return json_({ ok: true, trangThai: 'Đang chạy', phienBan: 3 }); }
 
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
@@ -78,17 +81,25 @@ function phanDieuKien_(id) {
   if (viTri >= 0) {                       // tải lại trang: giữ nguyên điều kiện cũ
     var cu = dong[viTri];
     if (cu[3] !== 'xong') {
-      if (dem[cu[1]] >= MUC_TIEU) return { het: true };
+      if (chonDuoc_(dem).indexOf(cu[1]) < 0) return { het: true };
       s.getRange(viTri + 2, 3).setValue(bayGio);
     }
     return { ok: true, dieuKien: cu[1] };
   }
-  var it = Math.min.apply(null, DIEU_KIEN.map(function (c) { return dem[c]; }));
-  if (it >= MUC_TIEU) return { het: true };
-  var ung = DIEU_KIEN.filter(function (c) { return dem[c] === it; });
-  var dk = ung[Math.floor(Math.random() * ung.length)];   // bằng nhau thì bốc ngẫu nhiên
+  var ung = chonDuoc_(dem);
+  if (!ung.length) return { het: true };
+  var dk = ung[Math.floor(Math.random() * ung.length)];
   s.appendRow([id, dk, bayGio, 'dang_lam', '']);
   return { ok: true, dieuKien: dk };
+}
+
+/* Những điều kiện còn được bốc. Bốc ngẫu nhiên nên số phiếu chênh nhau tự nhiên, chỉ chặn khi lệch nhiều. */
+function chonDuoc_(dem) {
+  var so = DIEU_KIEN.map(function (c) { return dem[c]; });
+  var it = Math.min.apply(null, so), tong = so.reduce(function (a, b) { return a + b; }, 0);
+  return DIEU_KIEN.filter(function (c) {
+    return tong >= TONG ? dem[c] < IT_NHAT : dem[c] < NHIEU_NHAT && dem[c] < it + LECH;
+  });
 }
 
 function nopPhieu_(id, tl) {
@@ -196,12 +207,12 @@ function caiDat() {
   // Ngăn cách bằng dấu chấm phẩy: trang tính đặt vùng Việt Nam không nhận dấu phẩy trong công thức.
   tq.getRange(2, 1, 4, 7).setValues(DIEU_KIEN.map(function (c, i) {
     var o = 'A' + (i + 2);
-    return [c, TEN_DK[c], '=COUNTIF(Du_lieu!B:B;' + o + ')', MUC_TIEU,
+    return [c, TEN_DK[c], '=COUNTIF(Du_lieu!B:B;' + o + ')', IT_NHAT + '–' + NHIEU_NHAT,
       '=COUNTIFS(Du_lieu!B:B;' + o + ';Du_lieu!' + cot1 + ':' + cot1 + ';1;Du_lieu!' + cot2 + ':' + cot2 + ';1)',
       '=COUNTIFS(Phan_bo!B:B;' + o + ';Phan_bo!D:D;"dang_lam")',
       '=COUNTIFS(Phan_bo!B:B;' + o + ';Phan_bo!F:F;"da_gui")'];
   }));
-  tq.getRange(6, 1, 1, 7).setValues([['Tổng', '', '=SUM(C2:C5)', '=SUM(D2:D5)', '=SUM(E2:E5)', '=SUM(F2:F5)', '=SUM(G2:G5)']]).setFontWeight('bold');
+  tq.getRange(6, 1, 1, 7).setValues([['Tổng', '', '=SUM(C2:C5)', TONG, '=SUM(E2:E5)', '=SUM(F2:F5)', '=SUM(G2:G5)']]).setFontWeight('bold');
   tq.autoResizeColumns(1, 7);
 
   var giaiThich = [
