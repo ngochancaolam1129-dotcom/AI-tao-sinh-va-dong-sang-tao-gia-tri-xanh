@@ -130,11 +130,12 @@ function caiDat() {
   var mh = tao('Ma_hoa', ['Mã', 'Câu hỏi', 'Ý nghĩa các số']);
 
   var cot1 = cotChu_(8 + viTriCau_('AC1')), cot2 = cotChu_(8 + viTriCau_('AC2'));
+  // Ngăn cách bằng dấu chấm phẩy: trang tính đặt vùng Việt Nam không nhận dấu phẩy trong công thức.
   tq.getRange(2, 1, 4, 6).setValues(DIEU_KIEN.map(function (c, i) {
     var o = 'A' + (i + 2);
-    return [c, TEN_DK[c], '=COUNTIF(Du_lieu!B:B,' + o + ')', MUC_TIEU,
-      '=COUNTIFS(Du_lieu!B:B,' + o + ',Du_lieu!' + cot1 + ':' + cot1 + ',1,Du_lieu!' + cot2 + ':' + cot2 + ',1)',
-      '=COUNTIFS(Phan_bo!B:B,' + o + ',Phan_bo!D:D,"dang_lam")'];
+    return [c, TEN_DK[c], '=COUNTIF(Du_lieu!B:B;' + o + ')', MUC_TIEU,
+      '=COUNTIFS(Du_lieu!B:B;' + o + ';Du_lieu!' + cot1 + ':' + cot1 + ';1;Du_lieu!' + cot2 + ':' + cot2 + ';1)',
+      '=COUNTIFS(Phan_bo!B:B;' + o + ';Phan_bo!D:D;"dang_lam")'];
   }));
   tq.getRange(6, 1, 1, 6).setValues([['Tổng', '', '=SUM(C2:C5)', '=SUM(D2:D5)', '=SUM(E2:E5)', '=SUM(F2:F5)']]).setFontWeight('bold');
   tq.autoResizeColumns(1, 6);
