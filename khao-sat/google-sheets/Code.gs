@@ -26,8 +26,8 @@ var CAU_HOI = [
   ['V0', 'Xác nhận đã xem video', ['Đã xem']],
   ['MC_F1', 'Thông điệp trong video này nhấn mạnh những kết quả tích cực đạt được khi giảm sử dụng đồ nhựa dùng một lần.', LIKERT],
   ['MC_F2', 'Hình ảnh trong video này cho thấy kênh rạch và đường phố của thành phố sạch sẽ, thông thoáng.', LIKERT],
-  ['MC_AI1', 'Khi xem video này, tôi nhận thấy có hiển thị nội dung do AI tạo ra.', LIKERT],
-  ['MC_AI2', 'Video này minh bạch với người xem về cách nội dung được tạo ra.', LIKERT],
+  ['MC_AI1', 'Video này có gắn nhãn thông báo nội dung do AI tạo ra.', LIKERT],
+  ['MC_AI2', 'Thông tin về việc sử dụng AI được hiển thị rõ ràng trên video này.', LIKERT],
   ['VD1', 'Video vừa xem dễ theo dõi và dễ hiểu.', LIKERT],
   ['VD2', 'Video vừa xem giống với những video ngắn về môi trường mà tôi thường thấy trên mạng xã hội.', LIKERT],
   ['AC1', 'Video có nhắc đến việc mang theo những vật dụng nào?', ['Bình nước và túi riêng', 'Hộp cơm và đũa riêng', 'Áo mưa và khẩu trang', 'Tôi không nhớ']],
@@ -61,7 +61,7 @@ function doPost(e) {
   return json_(kq);
 }
 
-function doGet() { return json_({ ok: true, trangThai: 'Đang chạy', phienBan: 5 }); }
+function doGet() { return json_({ ok: true, trangThai: 'Đang chạy', phienBan: 6 }); }
 
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
