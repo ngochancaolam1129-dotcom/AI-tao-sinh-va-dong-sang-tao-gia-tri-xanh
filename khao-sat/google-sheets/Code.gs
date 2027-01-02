@@ -14,6 +14,7 @@ var FORM = {              // mỗi phiếu nộp xong được gửi tiếp vào
   C3: '13wpB2A5cT5RJJGiP5HMZr6lBmsDLFcca59y_EITVk7M',
   C4: '1idgmroG9RWmqG3xdSeGu5PdgqnFxNOh84Td8OARwm_s'
 };
+var BAN_CAU_HOI = 2;      // khớp với số ban trong khao-sat.js; tăng cả hai khi đổi nghĩa một câu
 var LIKERT = ['Hoàn toàn không đồng ý', 'Không đồng ý', 'Trung lập', 'Đồng ý', 'Hoàn toàn đồng ý'];
 
 var CAU_HOI = [
@@ -25,13 +26,13 @@ var CAU_HOI = [
   ['V0', 'Xác nhận đã xem video', ['Đã xem']],
   ['MC_F1', 'Thông điệp trong video này nhấn mạnh những kết quả tích cực đạt được khi giảm sử dụng đồ nhựa dùng một lần.', LIKERT],
   ['MC_F2', 'Hình ảnh trong video này cho thấy kênh rạch và đường phố của thành phố sạch sẽ, thông thoáng.', LIKERT],
-  ['MC_AI1', 'Khi xem video này, tôi nhận thấy có hiển thị nội dung do AI tạo ra.', LIKERT],
-  ['MC_AI2', 'Video này minh bạch với người xem về cách nội dung được tạo ra.', LIKERT],
+  ['MC_AI1', 'Video này có gắn nhãn thông báo nội dung do AI tạo ra.', LIKERT],
+  ['MC_AI2', 'Thông tin về việc sử dụng AI được hiển thị rõ ràng trên video này.', LIKERT],
   ['VD1', 'Video vừa xem dễ theo dõi và dễ hiểu.', LIKERT],
   ['VD2', 'Video vừa xem giống với những video ngắn về môi trường mà tôi thường thấy trên mạng xã hội.', LIKERT],
   ['AC1', 'Video có nhắc đến việc mang theo những vật dụng nào?', ['Bình nước và túi riêng', 'Hộp cơm và đũa riêng', 'Áo mưa và khẩu trang', 'Tôi không nhớ']],
   ['AC2', 'Tài khoản đăng video có tên là gì?', ['Góc Xanh Thành Phố', 'Sống Xanh Mỗi Ngày', 'Xanh Sài Gòn', 'Tôi không nhớ']],
-  ['AC3', 'Trong video bạn vừa xem, có xuất hiện dòng thông báo cho biết nội dung do AI tạo ra không?', ['Có', 'Không', 'Tôi không nhớ']],
+  ['AC3', 'Ở cuối video, người xem được kêu gọi làm gì?', ['Chia sẻ mẹo giảm rác thải nhựa ở phần bình luận', 'Đăng ký tham gia buổi nhặt rác', 'Quyên góp cho quỹ môi trường', 'Tôi không nhớ']],
   ['D1', 'Giới tính của bạn là?', ['Nam', 'Nữ']],
   ['D2', 'Trình độ học vấn cao nhất bạn đã hoàn thành hoặc đang theo học?', ['Trung học phổ thông', 'Trung cấp/ Cao đẳng', 'Đại học', 'Sau đại học']],
   ['D3', 'Công việc hiện tại của bạn là?', ['Đi học', 'Đi làm', 'Vừa học vừa làm', 'Khác']],
@@ -48,7 +49,7 @@ function doPost(e) {
     khoa.waitLock(25000);   // mỗi lúc chỉ xử lý một người, nên hai người bấm cùng lúc không bị đếm trùng
     var yc = JSON.parse(e.postData.contents);
     if (!/^p[0-9a-f]{24}$/.test(yc.id || '')) throw new Error('Mã phiên không hợp lệ');
-    kq = yc.viec === 'phan' ? phanDieuKien_(yc.id) : yc.viec === 'nop' ? nopPhieu_(yc.id, yc.traLoi || {}) : { loi: 'Yêu cầu lạ' };
+    kq = yc.viec === 'phan' ? phanDieuKien_(yc.id) : yc.viec === 'nop' ? nopPhieu_(yc.id, yc.traLoi || {}, yc.ban) : { loi: 'Yêu cầu lạ' };
     SpreadsheetApp.flush();
   } catch (loi) {
     return json_({ loi: String(loi.message || loi) });
@@ -60,7 +61,7 @@ function doPost(e) {
   return json_(kq);
 }
 
-function doGet() { return json_({ ok: true, trangThai: 'Đang chạy', phienBan: 4 }); }
+function doGet() { return json_({ ok: true, trangThai: 'Đang chạy', phienBan: 6 }); }
 
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
@@ -102,7 +103,9 @@ function chonDuoc_(dem) {
   });
 }
 
-function nopPhieu_(id, tl) {
+function nopPhieu_(id, tl, ban) {
+  // Trang mở từ trước khi đổi câu AC3 gửi đáp án của câu cũ: không nhận để khỏi lẫn.
+  if (ban !== BAN_CAU_HOI) return { loi: 'Trang khảo sát đã đổi, cần tải lại trang' };
   var dong = docPhanBo_(), i = dong.findIndex(function (d) { return d[0] === id; });
   if (i < 0) return { loi: 'Không tìm thấy phiên' };
   if (dong[i][3] === 'xong') return { ok: true };   // gửi lại do mạng chập chờn: không ghi trùng
@@ -198,17 +201,17 @@ function caiDat() {
     s.setFrozenRows(1);
     return s;
   }
-  var tq = tao('Tong_quan', ['Điều kiện', 'Nội dung video', 'Đã nộp', 'Mục tiêu', 'Đúng cả AC1 và AC2', 'Đang làm hoặc bỏ dở', 'Đã vào Form']);
+  var tq = tao('Tong_quan', ['Điều kiện', 'Nội dung video', 'Đã nộp', 'Mục tiêu', 'Đúng cả AC1, AC2, AC3', 'Đang làm hoặc bỏ dở', 'Đã vào Form']);
   tao('Du_lieu', ['id', 'dieu_kien', 'khung_loi_ich', 'nhan_AI', 'bat_dau_xem', 'luc_nop', 'so_giay'].concat(CAU_HOI.map(function (c) { return c[0]; })));
   tao('Phan_bo', ['id', 'dieu_kien', 'luc_phan', 'trang_thai', 'luc_nop', 'form']);
   var mh = tao('Ma_hoa', ['Mã', 'Câu hỏi', 'Ý nghĩa các số']);
 
-  var cot1 = cotChu_(8 + viTriCau_('AC1')), cot2 = cotChu_(8 + viTriCau_('AC2'));
+  var cot1 = cotChu_(8 + viTriCau_('AC1')), cot2 = cotChu_(8 + viTriCau_('AC2')), cot3 = cotChu_(8 + viTriCau_('AC3'));
   // Ngăn cách bằng dấu chấm phẩy: trang tính đặt vùng Việt Nam không nhận dấu phẩy trong công thức.
   tq.getRange(2, 1, 4, 7).setValues(DIEU_KIEN.map(function (c, i) {
     var o = 'A' + (i + 2);
     return [c, TEN_DK[c], '=COUNTIF(Du_lieu!B:B;' + o + ')', IT_NHAT + '–' + NHIEU_NHAT,
-      '=COUNTIFS(Du_lieu!B:B;' + o + ';Du_lieu!' + cot1 + ':' + cot1 + ';1;Du_lieu!' + cot2 + ':' + cot2 + ';1)',
+      '=COUNTIFS(Du_lieu!B:B;' + o + ';Du_lieu!' + cot1 + ':' + cot1 + ';1;Du_lieu!' + cot2 + ':' + cot2 + ';1;Du_lieu!' + cot3 + ':' + cot3 + ';1)',
       '=COUNTIFS(Phan_bo!B:B;' + o + ';Phan_bo!D:D;"dang_lam")',
       '=COUNTIFS(Phan_bo!B:B;' + o + ';Phan_bo!F:F;"da_gui")'];
   }));
