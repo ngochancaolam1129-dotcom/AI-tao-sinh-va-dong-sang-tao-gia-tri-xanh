@@ -33,7 +33,7 @@ Cập nhật đoạn mã: dán `Code.gs` mới, lưu, chạy `caiDat` (cho phép
 - Người tham gia được chia sau khi qua các câu sàng lọc, ngay trước khi xem video. Người không đạt sàng lọc không chiếm chỗ.
 - Mỗi người được bốc ngẫu nhiên vào một trong 4 điều kiện, nên số phiếu chênh nhau tự nhiên. Điều kiện nào nhiều hơn điều kiện ít nhất 10 người thì tạm nghỉ để không lệch quá.
 - Khảo sát đóng khi đủ 200 phiếu, mỗi điều kiện từ 40 đến 60 phiếu, để còn dư khi loại phiếu lỗi (sơ bộ cần 30–45 phiếu dùng được mỗi điều kiện). Người bỏ dở được giữ chỗ 30 phút rồi trả chỗ. Ai quay lại nộp trễ vẫn được nhận, nên có thể dư vài phiếu.
-- Các số này đếm mọi phiếu đã nộp, kể cả phiếu trả lời sai câu kiểm tra chú ý. Cột "Đúng cả AC1 và AC2" cho biết số phiếu trả lời đúng hai câu đó.
+- Các số này đếm mọi phiếu đã nộp, kể cả phiếu trả lời sai câu kiểm tra chú ý. Cột "Đúng cả AC1, AC2, AC3" cho biết số phiếu trả lời đúng cả ba câu.
 - Khi viết phần phương pháp: "phân bổ ngẫu nhiên có giới hạn độ lệch giữa các nhóm (tối đa 10)".
 
 Đổi các số này: sửa `TONG`, `IT_NHAT`, `NHIEU_NHAT`, `LECH`, `GIU_CHO_PHUT` ở đầu `Code.gs`, lưu, chạy lại `caiDat`, rồi vào **Triển khai → Quản lý các tùy chọn triển khai → biểu tượng bút chì → Phiên bản mới → Triển khai**. Làm cách này thì URL giữ nguyên.
